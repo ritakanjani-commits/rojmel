@@ -342,51 +342,153 @@
   }
   .ledger-stat.inc strong { color: var(--plus); }
   .ledger-stat.exp strong { color: var(--minus); }
-  .ledger-table {
-    border: 1px solid var(--border);
-    border-radius: 12px;
+  .ledger-sheet {
+    border: 1.5px solid #374151;
+    border-radius: 8px;
     overflow: hidden;
     background: #fff;
-  }
-  .ledger-row {
-    display: grid;
-    grid-template-columns: 82px 1fr 90px;
-    padding: 10px 12px;
-    border-bottom: 1px solid #eef2ef;
     font-size: 13px;
-    align-items: center;
-    gap: 6px;
   }
-  .ledger-row.head {
-    background: #f1f5f9;
-    font-weight: 700;
-    color: #334155;
+  .ledger-top-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1.5px solid #374151;
+    font-weight: 800;
+    text-align: center;
     font-size: 12px;
   }
-  .ledger-row:last-child { border-bottom: none; }
-  .ledger-row .amt {
+  .ledger-top-head .inc-h {
+    background: var(--plus-bg);
+    color: var(--plus);
+    padding: 7px 6px;
+    border-right: 1.5px solid #374151;
+  }
+  .ledger-top-head .exp-h {
+    background: var(--minus-bg);
+    color: var(--minus);
+    padding: 7px 6px;
+  }
+  .ledger-sub-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1.5px solid #374151;
+    background: #f1f5f9;
+    font-weight: 700;
+    font-size: 11px;
+    color: #334155;
+  }
+  .ledger-sub-cell {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-right: 1.5px solid #374151;
+  }
+  .ledger-sub-cell:last-child { border-right: none; }
+  .ledger-sub-cell div {
+    padding: 6px 8px;
+  }
+  .ledger-sub-cell div:first-child {
+    border-right: 1px solid #cbd5e1;
+  }
+  .ledger-sub-cell div:last-child {
+    text-align: right;
+  }
+  .ledger-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .ledger-col {
+    border-right: 1.5px solid #374151;
+  }
+  .ledger-col:last-child { border-right: none; }
+  .ledger-cell-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid #e2e8f0;
+    min-height: 30px;
+    align-items: center;
+  }
+  .ledger-cell-row:last-child { border-bottom: none; }
+  .ledger-cell-row .dt {
+    padding: 6px 7px;
+    font-size: 12px;
+    color: #334155;
+    border-right: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+  .ledger-cell-row .amt {
+    padding: 6px 8px;
     text-align: right;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
-  .pill-inc {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 700;
-    background: var(--plus-bg);
-    color: var(--plus);
+  .ledger-cell-row .amt.inc { color: var(--plus); }
+  .ledger-cell-row .amt.exp { color: var(--minus); }
+  .ledger-totals-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1.5px solid #374151;
+    background: #f8fafc;
+    font-weight: 800;
   }
-  .pill-exp {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 700;
-    background: var(--minus-bg);
-    color: var(--minus);
+  .ledger-tot-cell {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-right: 1.5px solid #374151;
   }
+  .ledger-tot-cell:last-child { border-right: none; }
+  .ledger-tot-cell div {
+    padding: 7px 8px;
+  }
+  .ledger-tot-cell div:first-child {
+    font-size: 11px;
+    color: #475569;
+    border-right: 1px solid #cbd5e1;
+  }
+  .ledger-tot-cell div:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .ledger-diff-box {
+    margin-top: 12px;
+    background: #f8faf8;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+  .ledger-diff-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    font-weight: 600;
+  }
+  .ledger-diff-line.net {
+    border-top: 1px solid var(--border);
+    margin-top: 4px;
+    padding-top: 6px;
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .share-fab-wrap {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+  }
+  .share-wa-btn {
+    background: #16a34a;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .share-wa-btn:active { transform: scale(0.97); }
 
   /* Rojmel View */
   .date-bar {
@@ -619,22 +721,34 @@
         <button class="small-btn" onclick="openAccounts()">All Accounts</button>
       </div>
 
-      <div class="ledger-summary">
-        <div class="ledger-stat inc">
-          <span>INCOME (+)</span>
-          <strong id="ledgerTotalInc">0.0</strong>
+      <div class="ledger-sheet">
+        <div class="ledger-top-head">
+          <div class="inc-h">INCOME (+)</div>
+          <div class="exp-h">EXPENSE (&minus;)</div>
         </div>
-        <div class="ledger-stat exp">
-          <span>EXPENSE (&minus;)</span>
-          <strong id="ledgerTotalExp">0.0</strong>
+        <div class="ledger-sub-head">
+          <div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div>
+          <div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div>
         </div>
-        <div class="ledger-stat">
-          <span>NET BALANCE</span>
-          <strong id="ledgerNetBal">0.0</strong>
+        <div class="ledger-cols">
+          <div class="ledger-col" id="ledgerIncCol"></div>
+          <div class="ledger-col" id="ledgerExpCol"></div>
+        </div>
+        <div class="ledger-totals-row">
+          <div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalInc" style="color:var(--plus)">0.0</div></div>
+          <div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalExp" style="color:var(--minus)">0.0</div></div>
         </div>
       </div>
 
-      <div class="ledger-table" id="ledgerTable"></div>
+      <div class="ledger-diff-box">
+        <div class="ledger-diff-line"><span>Total Income (+)</span><span id="ledgerSumInc" style="color:var(--plus)">0.0</span></div>
+        <div class="ledger-diff-line"><span>Total Expense (&minus;)</span><span id="ledgerSumExp" style="color:var(--minus)">0.0</span></div>
+        <div class="ledger-diff-line net"><span>Balance / Difference</span><span id="ledgerNetBal">0.0</span></div>
+      </div>
+
+      <div class="share-fab-wrap">
+        <button class="share-wa-btn" onclick="shareLedgerWhatsApp()">&#128228; WhatsApp Share</button>
+      </div>
     </div>
   </section>
 
@@ -976,43 +1090,81 @@ document.getElementById("accountSearch").addEventListener("keydown", (e) => {
   }
 });
 
+let currentLedgerAccount = "";
+
 function openLedger(accountName) {
   const clean = normalizeName(accountName);
+  currentLedgerAccount = clean;
   const entries = getEntries()
     .filter(e => normalizeName(e.detail) === clean)
     .sort((a, b) => a.date.localeCompare(b.date) || (a.id - b.id));
 
-  let totalInc = 0;
-  let totalExp = 0;
-  entries.forEach(e => {
-    const amt = Number(e.amount) || 0;
-    if (e.type === "+") totalInc += amt;
-    else totalExp += amt;
-  });
+  const incItems = entries.filter(e => e.type === "+");
+  const expItems = entries.filter(e => e.type === "-");
+
+  const totalInc = incItems.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+  const totalExp = expItems.reduce((s, e) => s + (Number(e.amount) || 0), 0);
   const net = totalInc - totalExp;
 
   document.getElementById("ledgerAccountTitle").textContent = clean;
   document.getElementById("ledgerTotalInc").textContent = totalInc.toFixed(1);
   document.getElementById("ledgerTotalExp").textContent = totalExp.toFixed(1);
+  document.getElementById("ledgerSumInc").textContent = totalInc.toFixed(1);
+  document.getElementById("ledgerSumExp").textContent = totalExp.toFixed(1);
+
   const netEl = document.getElementById("ledgerNetBal");
   netEl.textContent = net.toFixed(1);
   netEl.style.color = net >= 0 ? "var(--plus)" : "var(--minus)";
 
-  const table = document.getElementById("ledgerTable");
-  table.innerHTML = '<div class="ledger-row head"><div>DATE</div><div>TYPE</div><div class="amt">AMOUNT</div></div>';
-  if (entries.length === 0) {
-    table.innerHTML += '<div class="ledger-row" style="grid-template-columns:1fr;text-align:center;color:var(--muted)">Abhi koi entry nahi hai</div>';
-  } else {
-    entries.forEach(e => {
-      const isInc = e.type === "+";
-      const pill = isInc
-        ? '<span class="pill-inc">INCOME (+)</span>'
-        : '<span class="pill-exp">EXPENSE (&minus;)</span>';
-      table.innerHTML += `<div class="ledger-row"><div>${escapeHTML(formatShortDate(e.date))}</div><div>${pill}</div><div class="amt" style="color:${isInc ? 'var(--plus)' : 'var(--minus)'}">${Number(e.amount).toFixed(1)}</div></div>`;
-    });
+  const incCol = document.getElementById("ledgerIncCol");
+  const expCol = document.getElementById("ledgerExpCol");
+  incCol.innerHTML = "";
+  expCol.innerHTML = "";
+
+  const rowCount = Math.max(incItems.length, expItems.length, 6);
+  for (let i = 0; i < rowCount; i++) {
+    const inc = incItems[i];
+    const exp = expItems[i];
+    incCol.innerHTML += `<div class="ledger-cell-row"><div class="dt">${inc ? escapeHTML(formatShortDate(inc.date)) : ""}</div><div class="amt inc">${inc ? Number(inc.amount).toFixed(1) : ""}</div></div>`;
+    expCol.innerHTML += `<div class="ledger-cell-row"><div class="dt">${exp ? escapeHTML(formatShortDate(exp.date)) : ""}</div><div class="amt exp">${exp ? Number(exp.amount).toFixed(1) : ""}</div></div>`;
   }
 
   openScreen("ledgerScreen");
+}
+
+function shareLedgerWhatsApp() {
+  if (!currentLedgerAccount) return;
+  const clean = currentLedgerAccount;
+  const entries = getEntries()
+    .filter(e => normalizeName(e.detail) === clean)
+    .sort((a, b) => a.date.localeCompare(b.date) || (a.id - b.id));
+
+  const incItems = entries.filter(e => e.type === "+");
+  const expItems = entries.filter(e => e.type === "-");
+  const totalInc = incItems.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+  const totalExp = expItems.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+  const net = totalInc - totalExp;
+
+  let lines = [`*PARTY LEDGER: ${clean}*`, ""];
+  lines.push("*INCOME (+)*");
+  if (incItems.length === 0) {
+    lines.push("No income entries");
+  } else {
+    incItems.forEach(e => lines.push(`${formatShortDate(e.date)} : ${Number(e.amount).toFixed(1)}`));
+  }
+  lines.push(`Total Income: ${totalInc.toFixed(1)}`, "");
+
+  lines.push("*EXPENSE (-)*");
+  if (expItems.length === 0) {
+    lines.push("No expense entries");
+  } else {
+    expItems.forEach(e => lines.push(`${formatShortDate(e.date)} : ${Number(e.amount).toFixed(1)}`));
+  }
+  lines.push(`Total Expense: ${totalExp.toFixed(1)}`, "");
+  lines.push(`*Balance: ${net.toFixed(1)}*`);
+
+  const text = encodeURIComponent(lines.join("\n"));
+  window.open("https://wa.me/?text=" + text, "_blank");
 }
 
 async function saveEntry() {
