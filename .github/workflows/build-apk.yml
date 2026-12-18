@@ -251,6 +251,13 @@ jobs:
       - name: Rename APK
         run: cp android-app/app/build/outputs/apk/debug/app-debug.apk Rojmel.apk
 
+      - name: Commit APK to repo for GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Rojmel.apk
+          git diff --staged --quiet || (git commit -m "Update Rojmel.apk [skip ci]" && git push)
+
       - name: Upload APK to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
