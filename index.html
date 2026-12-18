@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1e3a2f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Rojmel</title>
+<style>
+  :root {
+    --bg: #f4f6f4;
+    --card: #ffffff;
+    --text: #18221d;
+    --muted: #64746b;
+    --plus: #15803d;
+    --plus-bg: #dcfce7;
+    --minus: #b91c1c;
+    --minus-bg: #fee2e2;
+    --view: #1d4ed8;
+    --view-bg: #dbeafe;
+    --acct: #6d28d9;
+    --acct-bg: #ede9fe;
+    --border: #d5ddd7;
+    --rojmel-header: #d9e6d5;
+    --rojmel-date: #6b7280;
+    --rojmel-bal: #f3d5c0;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background: #1e3a2f;
+    color: #fff;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+  }
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .icon-btn {
+    background: rgba(255,255,255,0.14);
+    border: none;
+    color: #fff;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  main {
+    flex: 1;
+    padding: 16px;
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .screen { display: none; flex-direction: column; flex: 1; }
+  .screen.active { display: flex; }\n\n  /* Home Screen */\n  .summary-strip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .summary-item span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .summary-item strong {
+    display: block;
+    font-size: 20px;
+    margin-top: 2px;
+  }
+  .summary-item.bal strong { color: var(--minus); }
+
+  .home-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    justify-content: center;
+  }
+  .big-btn {
+    border: none;
+    border-radius: 20px;
+    padding: 20px 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    text-align: left;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    transition: transform 0.08s ease;
+  }
+  .big-btn:active { transform: scale(0.98); }
+  .big-btn .symbol {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .big-btn .label {
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .big-btn .sub {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-top: 3px;
+  }
+  .btn-plus { background: var(--plus-bg); color: var(--plus); border: 2px solid #86efac; }
+  .btn-plus .symbol { background: var(--plus); color: #fff; }
+  .btn-minus { background: var(--minus-bg); color: var(--minus); border: 2px solid #fca5a5; }
+  .btn-minus .symbol { background: var(--minus); color: #fff; }
+  .btn-view { background: var(--view-bg); color: var(--view); border: 2px solid #93c5fd; }
+  .btn-view .symbol { background: var(--view); color: #fff; font-size: 24px; }
+  .btn-acct { background: var(--acct-bg); color: var(--acct); border: 2px solid #c4b5fd; }
+  .btn-acct .symbol { background: var(--acct); color: #fff; font-size: 24px; }
+
+  /* Entry Form */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .badge.plus { background: var(--plus-bg); color: var(--plus); }
+  .badge.minus { background: var(--minus-bg); color: var(--minus); }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+    margin-top: 12px;
+  }
+  input {
+    width: 100%;
+    padding: 13px 14px;
+    font-size: 17px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--text);
+  }
+  input:focus { outline: none; border-color: #1e3a2f; }
+
+  /* Autocomplete Dropdown */
+  .autocomplete-wrap {
+    position: relative;
+  }
+  .autocomplete-wrap.open input {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-color: #1e3a2f;
+  }
+  .autocomplete-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1.5px solid #1e3a2f;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    max-height: 230px;
+    overflow-y: auto;
+    z-index: 30;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+    display: none;
+  }
+  .autocomplete-wrap.open .autocomplete-list {
+    display: block;
+  }
+  .ac-item {
+    padding: 12px 14px;
+    font-size: 15px;
+    font-weight: 600;
+    border-top: 1px solid #eef2ef;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-transform: uppercase;
+  }
+  .ac-item:first-child { border-top: none; }
+  .ac-item:active, .ac-item.active { background: #ecfdf5; }
+  .ac-item.ac-new {
+    background: #f0fdf4;
+    color: #15803d;
+  }
+  .ac-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #15803d;
+    flex-shrink: 0;
+  }
+  .ac-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+
+  .primary-btn {
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    background: #1e3a2f;
+    cursor: pointer;
+  }
+  .primary-btn.plus { background: var(--plus); }
+  .primary-btn.minus { background: var(--minus); }
+
+  /* Accounts & Ledger Screen */
+  .account-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 14px;
+    border-bottom: 1px solid #eef2ef;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    gap: 8px;
+  }
+  .account-row:last-child { border-bottom: none; }
+  .account-row:active { background: #f5f3ff; }
+  .account-row .arrow {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .accounts-list-box {
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    max-height: 400px;
+    overflow-y: auto;
+    background: #fff;
+  }
+  .ledger-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .ledger-title {
+    font-size: 18px;
+    font-weight: 800;
+    text-transform: uppercase;
+    word-break: break-word;
+  }
+  .small-btn {
+    background: #ede9fe;
+    color: var(--acct);
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .ledger-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .ledger-stat {
+    background: #f8faf8;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .ledger-stat span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .ledger-stat strong {
+    display: block;
+    font-size: 15px;
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .ledger-stat.inc strong { color: var(--plus); }
+  .ledger-stat.exp strong { color: var(--minus); }
+  .ledger-table {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .ledger-row {
+    display: grid;
+    grid-template-columns: 82px 1fr 90px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #eef2ef;
+    font-size: 13px;
+    align-items: center;
+    gap: 6px;
+  }
+  .ledger-row.head {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: #334155;
+    font-size: 12px;
+  }
+  .ledger-row:last-child { border-bottom: none; }
+  .ledger-row .amt {
+    text-align: right;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .pill-inc {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--plus-bg);
+    color: var(--plus);
+  }
+  .pill-exp {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--minus-bg);
+    color: var(--minus);
+  }
+
+  /* Rojmel View */
+  .date-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .date-bar button {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .date-bar input[type="date"] {
+    flex: 1;
+    padding: 9px 12px;
+    font-size: 15px;
+    text-align: center;
+  }
+  .rojmel-sheet {
+    background: #fff;
+    border: 1.5px solid #374151;
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 13px;
+  }
+  .rojmel-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    border-bottom: 1.5px solid #374151;
+    font-weight: 700;
+    text-align: center;
+  }
+  .rojmel-top div {
+    padding: 8px 6px;
+    border-right: 1px solid #9ca3af;
+  }
+  .rojmel-top div:last-child { border-right: none; }
+  .rojmel-top .title { background: var(--rojmel-header); }
+  .rojmel-top .datelbl { background: var(--rojmel-header); }
+  .rojmel-top .dateval { background: var(--rojmel-date); color: #fff; }
+
+  .rojmel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .rojmel-col {
+    border-right: 1.5px solid #374151;
+  }
+  .rojmel-col:last-child { border-right: none; }
+  .rojmel-row {
+    display: grid;
+    grid-template-columns: 82px 1fr;
+    border-bottom: 1px solid #d1d5db;
+    min-height: 30px;
+    align-items: center;
+  }
+  .rojmel-row .amt {
+    padding: 5px 6px;
+    text-align: right;
+    border-right: 1px solid #d1d5db;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .rojmel-row .name {
+    padding: 5px 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .silak-row { color: #dc2626; font-weight: 700; }
+  .rojmel-totals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1.5px solid #374151;
+    background: #d1d5db;
+    font-weight: 700;
+  }
+  .rojmel-totals .tot-cell {
+    display: grid;
+    grid-template-columns: 82px 1fr;
+    border-right: 1.5px solid #374151;
+  }
+  .rojmel-totals .tot-cell:last-child { border-right: none; }
+  .rojmel-totals .amt {
+    padding: 7px 6px;
+    text-align: right;
+    border-right: 1px solid #9ca3af;
+  }
+  .rojmel-totals .lbl { padding: 7px 6px; color: #374151; }
+  .rojmel-balance {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1.5px solid #374151;
+    font-weight: 800;
+  }
+  .rojmel-balance .bal-box {
+    display: grid;
+    grid-template-columns: 82px 1fr;
+    background: var(--rojmel-bal);
+    color: #dc2626;
+  }
+  .rojmel-balance .amt {
+    padding: 7px 6px;
+    text-align: right;
+    border-right: 1px solid #d1d5db;
+  }
+  .rojmel-balance .lbl { padding: 7px 6px; text-align: center; }
+
+  .status-msg {
+    margin-top: 12px;
+    font-size: 13px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .sync-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+    background: #f59e0b;
+  }
+  .sync-dot.ok { background: #22c55e; }
+</style>
+</head>
+<body>
+<header>
+  <h1 onclick="goHome()">ROJMEL</h1>
+  <div class="header-actions">
+    <button class="icon-btn" id="backBtn" style="display:none" onclick="goHome()">Back</button>
+    <button class="icon-btn" onclick="openScreen('settingsScreen')">Setup</button>
+  </div>
+</header>
+
+<main>
+  <!-- HOME SCREEN -->
+  <section id="homeScreen" class="screen active">
+    <div class="summary-strip">
+      <div class="summary-item">
+        <span>AAJ KI SILAK</span>
+        <strong id="homeSilak">0.0</strong>
+      </div>
+      <div class="summary-item bal">
+        <span>AAJ KA BALANCE</span>
+        <strong id="homeBalance">0.0</strong>
+      </div>
+    </div>
+
+    <div class="home-buttons">
+      <button class="big-btn btn-plus" onclick="openEntry('+')">
+        <div class="symbol">+</div>
+        <div>
+          <div class="label">JAMA (+)</div>
+          <div class="sub">Cash aaya / Income entry</div>
+        </div>
+      </button>
+
+      <button class="big-btn btn-minus" onclick="openEntry('-')">
+        <div class="symbol">&minus;</div>
+        <div>
+          <div class="label">KHARCH (&minus;)</div>
+          <div class="sub">Expense / Payment entry</div>
+        </div>
+      </button>
+
+      <button class="big-btn btn-view" onclick="openView()">
+        <div class="symbol">&#128202;</div>
+        <div>
+          <div class="label">EXPENSES VIEW</div>
+          <div class="sub">Day by Day Rojmel &amp; Silak</div>
+        </div>
+      </button>
+
+      <button class="big-btn btn-acct" onclick="openAccounts()">
+        <div class="symbol">&#128210;</div>
+        <div>
+          <div class="label">ACCOUNT</div>
+          <div class="sub">Search Account &amp; Ledger (Income / Expense)</div>
+        </div>
+      </button>
+    </div>
+
+    <div class="status-msg" id="syncStatus"></div>
+  </section>
+
+  <!-- ENTRY SCREEN -->
+  <section id="entryScreen" class="screen">
+    <div class="card">
+      <span class="badge" id="entryBadge">JAMA (+)</span>
+      <label for="entryDate">Date</label>
+      <input type="date" id="entryDate">
+
+      <label for="entryName">Party / Account Name</label>
+      <div class="autocomplete-wrap" id="acWrap">
+        <input type="text" id="entryName" placeholder="Type name e.g. SANJAY" autocomplete="off" style="text-transform:uppercase">
+        <div class="autocomplete-list" id="acList"></div>
+      </div>
+      <div class="ac-hint">Purane accounts A to Z list me aayenge. Naya naam likhne par alag account ban jayega.</div>
+
+      <label for="entryAmount">Amount</label>
+      <input type="number" id="entryAmount" inputmode="decimal" placeholder="0.00" step="any">
+
+      <button class="primary-btn" id="saveBtn" onclick="saveEntry()">Done / Save Entry</button>
+      <div class="status-msg" id="entryStatus"></div>
+    </div>
+  </section>
+
+  <!-- ACCOUNTS SEARCH SCREEN -->
+  <section id="accountsScreen" class="screen">
+    <div class="card">
+      <h3 style="margin-top:0;margin-bottom:8px">Account Search</h3>
+      <input type="text" id="accountSearch" placeholder="Account naam likhein..." oninput="renderAccountsList()" style="text-transform:uppercase">
+      <div class="accounts-list-box" id="accountsListBox"></div>
+      <div class="status-msg" id="accountsCountMsg"></div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT LEDGER SCREEN -->
+  <section id="ledgerScreen" class="screen">
+    <div class="card">
+      <div class="ledger-header">
+        <div class="ledger-title" id="ledgerAccountTitle">ACCOUNT</div>
+        <button class="small-btn" onclick="openAccounts()">All Accounts</button>
+      </div>
+
+      <div class="ledger-summary">
+        <div class="ledger-stat inc">
+          <span>INCOME (+)</span>
+          <strong id="ledgerTotalInc">0.0</strong>
+        </div>
+        <div class="ledger-stat exp">
+          <span>EXPENSE (&minus;)</span>
+          <strong id="ledgerTotalExp">0.0</strong>
+        </div>
+        <div class="ledger-stat">
+          <span>NET BALANCE</span>
+          <strong id="ledgerNetBal">0.0</strong>
+        </div>
+      </div>
+
+      <div class="ledger-table" id="ledgerTable"></div>
+    </div>
+  </section>
+
+  <!-- EXPENSES VIEW SCREEN -->
+  <section id="viewScreen" class="screen">
+    <div class="date-bar">
+      <button onclick="shiftDate(-1)">&lt;</button>
+      <input type="date" id="viewDate" onchange="renderRojmel()">
+      <button onclick="shiftDate(1)">&gt;</button>
+    </div>
+
+    <div class="rojmel-sheet">
+      <div class="rojmel-top">
+        <div class="title">ROJMEL</div>
+        <div class="datelbl">DATE</div>
+        <div class="dateval" id="rojmelDateLabel">--/--/--</div>
+      </div>
+      <div class="rojmel-grid">
+        <div class="rojmel-col" id="plusCol"></div>
+        <div class="rojmel-col" id="minusCol"></div>
+      </div>
+      <div class="rojmel-totals">
+        <div class="tot-cell">
+          <div class="amt" id="totalPlus">0.0</div>
+          <div class="lbl">TOTAL +</div>
+        </div>
+        <div class="tot-cell">
+          <div class="amt" id="totalMinus">0.0</div>
+          <div class="lbl">TOTAL &minus;</div>
+        </div>
+      </div>
+      <div class="rojmel-balance">
+        <div></div>
+        <div class="bal-box">
+          <div class="amt" id="closingBalance">0.0</div>
+          <div class="lbl">BALANCE</div>
+        </div>
+      </div>
+    </div>
+    <div class="status-msg" id="viewStatus"></div>
+  </section>
+
+  <!-- SETUP SCREEN -->
+  <section id="settingsScreen" class="screen">
+    <div class="card">
+      <h3 style="margin-top:0">Google Sheet Setup</h3>
+      <label for="scriptUrlInput">Apps Script Web App URL</label>
+      <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+
+      <label for="openingSilakInput">Starting Opening Silak (Optional)</label>
+      <input type="number" id="openingSilakInput" inputmode="decimal" placeholder="0" step="any">
+
+      <button class="primary-btn" onclick="saveSettings()">Save Setup</button>
+      <button class="primary-btn" style="background:#475569;margin-top:10px" onclick="syncFromSheet()">Refresh from Google Sheet</button>
+      <div class="status-msg" id="settingsStatus"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const STORAGE_KEY = "rojmel_entries_v1";
+const ACCOUNTS_KEY = "rojmel_accounts_v1";
+const URL_KEY = "rojmel_script_url";
+const SILAK_KEY = "rojmel_base_silak";
+
+let currentType = "+";
+
+function escapeHTML(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function normalizeName(name) {
+  return String(name || "").trim().replace(/\s+/g, " ").toUpperCase();
+}
+
+function todayISO() {
+  const d = new Date();
+  const off = d.getTimezoneOffset();
+  const local = new Date(d.getTime() - off * 60000);
+  return local.toISOString().slice(0, 10);
+}
+
+function formatShortDate(iso) {
+  if (!iso || !iso.includes("-")) return iso || "";
+  const [y, m, d] = iso.split("-");
+  return `${d}/${m}/${y.slice(2)}`;
+}
+
+function getEntries() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+  catch { return []; }
+}
+
+function setEntries(list) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  rebuildAccountsFromEntries(list);
+}
+
+function getStoredAccounts() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "[]");
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
+}
+
+function setStoredAccounts(list) {
+  const unique = [...new Set(list.map(normalizeName).filter(Boolean))];
+  unique.sort((a, b) => a.localeCompare(b));
+  localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(unique));
+  return unique;
+}
+
+function getAllAccounts() {
+  const stored = getStoredAccounts();
+  const fromEntries = getEntries().map(e => normalizeName(e.detail)).filter(Boolean);
+  const merged = [...new Set([...stored, ...fromEntries])];
+  merged.sort((a, b) => a.localeCompare(b));
+  return merged;
+}
+
+function addAccount(name) {
+  const clean = normalizeName(name);
+  if (!clean) return getAllAccounts();
+  const current = getAllAccounts();
+  if (!current.includes(clean)) {
+    current.push(clean);
+  }
+  return setStoredAccounts(current);
+}
+
+function rebuildAccountsFromEntries(entries) {
+  const current = getStoredAccounts();
+  const fromEntries = (entries || []).map(e => normalizeName(e.detail)).filter(Boolean);
+  return setStoredAccounts([...current, ...fromEntries]);
+}
+
+function getScriptUrl() {
+  return localStorage.getItem(URL_KEY) || "";
+}
+
+function getBaseSilak() {
+  return parseFloat(localStorage.getItem(SILAK_KEY) || "0") || 0;
+}
+
+function computeDaySummary(targetIso) {
+  const entries = getEntries().slice().sort((a, b) => a.date.localeCompare(b.date));
+  let silak = getBaseSilak();
+  const datesBefore = [...new Set(entries.filter(e => e.date < targetIso).map(e => e.date))].sort();
+  for (const dt of datesBefore) {
+    const dayItems = entries.filter(e => e.date === dt);
+    const p = dayItems.filter(e => e.type === "+").reduce((s, e) => s + Number(e.amount), 0);
+    const m = dayItems.filter(e => e.type === "-").reduce((s, e) => s + Number(e.amount), 0);
+    silak = silak + p - m;
+  }
+  const todayItems = entries.filter(e => e.date === targetIso);
+  const plusItems = todayItems.filter(e => e.type === "+");
+  const minusItems = todayItems.filter(e => e.type === "-");
+  const totalPlus = silak + plusItems.reduce((s, e) => s + Number(e.amount), 0);
+  const totalMinus = minusItems.reduce((s, e) => s + Number(e.amount), 0);
+  const balance = totalPlus - totalMinus;
+  return { silak, plusItems, minusItems, totalPlus, totalMinus, balance };
+}
+
+function updateHomeSummary() {
+  const today = todayISO();
+  const s = computeDaySummary(today);
+  document.getElementById("homeSilak").textContent = s.silak.toFixed(1);
+  document.getElementById("homeBalance").textContent = s.balance.toFixed(1);
+  const url = getScriptUrl();
+  const el = document.getElementById("syncStatus");
+  if (url) {
+    el.innerHTML = '<span class="sync-dot ok"></span>Google Sheet connected';
+  } else {
+    el.innerHTML = '<span class="sync-dot"></span>Local mode (Setup me Apps Script URL daalein)';
+  }
+}
+
+function openScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.getElementById("backBtn").style.display = id === "homeScreen" ? "none" : "inline-block";
+  if (id === "settingsScreen") {
+    document.getElementById("scriptUrlInput").value = getScriptUrl();
+    document.getElementById("openingSilakInput").value = getBaseSilak() || "";
+  }
+}
+
+function goHome() {
+  closeAutocomplete();
+  updateHomeSummary();
+  openScreen("homeScreen");
+}
+
+function openEntry(type) {
+  currentType = type;
+  document.getElementById("entryDate").value = todayISO();
+  document.getElementById("entryName").value = "";
+  document.getElementById("entryAmount").value = "";
+  document.getElementById("entryStatus").textContent = "";
+  const badge = document.getElementById("entryBadge");
+  const btn = document.getElementById("saveBtn");
+  if (type === "+") {
+    badge.textContent = "JAMA (+)";
+    badge.className = "badge plus";
+    btn.className = "primary-btn plus";
+  } else {
+    badge.textContent = "KHARCH (-)";
+    badge.className = "badge minus";
+    btn.className = "primary-btn minus";
+  }
+  openScreen("entryScreen");
+  setTimeout(() => {
+    document.getElementById("entryName").focus();
+    renderAutocomplete();
+  }, 100);
+}
+
+/* Autocomplete Logic */
+function closeAutocomplete() {
+  document.getElementById("acWrap").classList.remove("open");
+}
+
+function selectAccount(name) {
+  const input = document.getElementById("entryName");
+  input.value = name;
+  closeAutocomplete();
+  document.getElementById("entryAmount").focus();
+}
+
+function renderAutocomplete() {
+  const wrap = document.getElementById("acWrap");
+  const listEl = document.getElementById("acList");
+  const raw = document.getElementById("entryName").value;
+  const q = normalizeName(raw);
+  const accounts = getAllAccounts();
+
+  const matches = q
+    ? accounts.filter(acc => acc.includes(q))
+    : accounts;
+
+  listEl.innerHTML = "";
+
+  matches.forEach(acc => {
+    const item = document.createElement("div");
+    item.className = "ac-item";
+    item.innerHTML = `<span>${escapeHTML(acc)}</span>`;
+    item.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      selectAccount(acc);
+    });
+    listEl.appendChild(item);
+  });
+
+  if (q && !accounts.includes(q)) {
+    const newItem = document.createElement("div");
+    newItem.className = "ac-item ac-new";
+    newItem.innerHTML = `<span>+ ${escapeHTML(q)}</span><span class="ac-tag">NEW ACCOUNT</span>`;
+    newItem.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      addAccount(q);
+      selectAccount(q);
+    });
+    listEl.appendChild(newItem);
+  }
+
+  if (listEl.children.length > 0) {
+    wrap.classList.add("open");
+  } else {
+    wrap.classList.remove("open");
+  }
+}
+
+document.getElementById("entryName").addEventListener("input", renderAutocomplete);
+document.getElementById("entryName").addEventListener("focus", renderAutocomplete);
+document.getElementById("entryName").addEventListener("blur", () => {
+  setTimeout(closeAutocomplete, 140);
+});
+document.getElementById("entryName").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    const q = normalizeName(e.target.value);
+    if (q) addAccount(q);
+    closeAutocomplete();
+    document.getElementById("entryAmount").focus();
+  }
+});
+document.getElementById("entryAmount").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    saveEntry();
+  }
+});
+
+/* Accounts & Ledger Screen */
+function openAccounts() {
+  document.getElementById("accountSearch").value = "";
+  renderAccountsList();
+  openScreen("accountsScreen");
+  setTimeout(() => document.getElementById("accountSearch").focus(), 100);
+}
+
+function renderAccountsList() {
+  const q = normalizeName(document.getElementById("accountSearch").value);
+  const all = getAllAccounts();
+  const filtered = q ? all.filter(a => a.includes(q)) : all;
+
+  const box = document.getElementById("accountsListBox");
+  box.innerHTML = "";
+  if (filtered.length === 0) {
+    box.innerHTML = '<div class="account-row" style="color:var(--muted);justify-content:center;cursor:default">Koi account nahi mila</div>';
+  } else {
+    filtered.forEach(acc => {
+      const row = document.createElement("div");
+      row.className = "account-row";
+      row.innerHTML = `<span>${escapeHTML(acc)}</span><span class="arrow">Ledger &gt;</span>`;
+      row.addEventListener("click", () => openLedger(acc));
+      box.appendChild(row);
+    });
+  }
+  document.getElementById("accountsCountMsg").textContent = `Total Accounts: ${all.length} (Tap to open ledger)`;
+}
+
+document.getElementById("accountSearch").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    const q = normalizeName(e.target.value);
+    const all = getAllAccounts();
+    const exact = all.find(a => a === q);
+    if (exact) {
+      openLedger(exact);
+    } else {
+      const first = all.find(a => a.includes(q));
+      if (first) openLedger(first);
+    }
+  }
+});
+
+function openLedger(accountName) {
+  const clean = normalizeName(accountName);
+  const entries = getEntries()
+    .filter(e => normalizeName(e.detail) === clean)
+    .sort((a, b) => a.date.localeCompare(b.date) || (a.id - b.id));
+
+  let totalInc = 0;
+  let totalExp = 0;
+  entries.forEach(e => {
+    const amt = Number(e.amount) || 0;
+    if (e.type === "+") totalInc += amt;
+    else totalExp += amt;
+  });
+  const net = totalInc - totalExp;
+
+  document.getElementById("ledgerAccountTitle").textContent = clean;
+  document.getElementById("ledgerTotalInc").textContent = totalInc.toFixed(1);
+  document.getElementById("ledgerTotalExp").textContent = totalExp.toFixed(1);
+  const netEl = document.getElementById("ledgerNetBal");
+  netEl.textContent = net.toFixed(1);
+  netEl.style.color = net >= 0 ? "var(--plus)" : "var(--minus)";
+
+  const table = document.getElementById("ledgerTable");
+  table.innerHTML = '<div class="ledger-row head"><div>DATE</div><div>TYPE</div><div class="amt">AMOUNT</div></div>';
+  if (entries.length === 0) {
+    table.innerHTML += '<div class="ledger-row" style="grid-template-columns:1fr;text-align:center;color:var(--muted)">Abhi koi entry nahi hai</div>';
+  } else {
+    entries.forEach(e => {
+      const isInc = e.type === "+";
+      const pill = isInc
+        ? '<span class="pill-inc">INCOME (+)</span>'
+        : '<span class="pill-exp">EXPENSE (&minus;)</span>';
+      table.innerHTML += `<div class="ledger-row"><div>${escapeHTML(formatShortDate(e.date))}</div><div>${pill}</div><div class="amt" style="color:${isInc ? 'var(--plus)' : 'var(--minus)'}">${Number(e.amount).toFixed(1)}</div></div>`;
+    });
+  }
+
+  openScreen("ledgerScreen");
+}
+
+async function saveEntry() {
+  const date = document.getElementById("entryDate").value || todayISO();
+  const detail = normalizeName(document.getElementById("entryName").value);
+  const amount = parseFloat(document.getElementById("entryAmount").value);
+  const status = document.getElementById("entryStatus");
+
+  if (!detail || isNaN(amount) || amount <= 0) {
+    status.textContent = "Party naam aur sahi amount daalein.";
+    return;
+  }
+
+  addAccount(detail);
+
+  const entry = {
+    id: Date.now(),
+    date,
+    type: currentType,
+    detail,
+    amount,
+    timestamp: new Date().toISOString()
+  };
+
+  const list = getEntries();
+  list.push(entry);
+  setEntries(list);
+
+  const url = getScriptUrl();
+  if (url) {
+    status.textContent = "Google Sheet me save ho raha hai...";
+    try {
+      await fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(entry)
+      });
+      status.textContent = "Google Sheet me save ho gaya!";
+    } catch (err) {
+      status.textContent = "Phone me save ho gaya, sheet sync failed.";
+    }
+  } else {
+    status.textContent = "Save ho gaya!";
+  }
+  setTimeout(goHome, 550);
+}
+
+function openView() {
+  document.getElementById("viewDate").value = todayISO();
+  renderRojmel();
+  openScreen("viewScreen");
+}
+
+function shiftDate(days) {
+  const el = document.getElementById("viewDate");
+  const d = new Date((el.value || todayISO()) + "T00:00:00");
+  d.setDate(d.getDate() + days);
+  el.value = d.toISOString().slice(0, 10);
+  renderRojmel();
+}
+
+function renderRojmel() {
+  const iso = document.getElementById("viewDate").value || todayISO();
+  document.getElementById("rojmelDateLabel").textContent = formatShortDate(iso);
+  const s = computeDaySummary(iso);
+
+  const plusCol = document.getElementById("plusCol");
+  const minusCol = document.getElementById("minusCol");
+  plusCol.innerHTML = "";
+  minusCol.innerHTML = "";
+
+  const leftRows = [{ amt: s.silak.toFixed(1), name: "SILAK", isSilak: true }];
+  s.plusItems.forEach(e => leftRows.push({ amt: Number(e.amount).toFixed(1), name: e.detail }));
+
+  const rightRows = [{ amt: "", name: "" }];
+  s.minusItems.forEach(e => rightRows.push({ amt: Number(e.amount).toFixed(1), name: e.detail }));
+
+  const rowCount = Math.max(leftRows.length, rightRows.length, 8);
+  for (let i = 0; i < rowCount; i++) {
+    const l = leftRows[i] || { amt: "", name: "" };
+    const r = rightRows[i] || { amt: "", name: "" };
+    plusCol.innerHTML += `<div class="rojmel-row ${l.isSilak ? 'silak-row' : ''}"><div class="amt">${l.amt}</div><div class="name">${escapeHTML(l.name)}</div></div>`;
+    minusCol.innerHTML += `<div class="rojmel-row"><div class="amt">${r.amt}</div><div class="name">${escapeHTML(r.name)}</div></div>`;
+  }
+
+  document.getElementById("totalPlus").textContent = s.totalPlus.toFixed(1);
+  document.getElementById("totalMinus").textContent = s.totalMinus.toFixed(1);
+  document.getElementById("closingBalance").textContent = s.balance.toFixed(1);
+}
+
+function saveSettings() {
+  const url = document.getElementById("scriptUrlInput").value.trim();
+  const silak = document.getElementById("openingSilakInput").value.trim();
+  localStorage.setItem(URL_KEY, url);
+  localStorage.setItem(SILAK_KEY, silak || "0");
+  document.getElementById("settingsStatus").textContent = "Setup save ho gaya!";
+  updateHomeSummary();
+}
+
+async function syncFromSheet() {
+  const url = getScriptUrl();
+  const status = document.getElementById("settingsStatus");
+  if (!url) {
+    status.textContent = "Pehle Apps Script URL daalein.";
+    return;
+  }
+  status.textContent = "Sheet se data la rahe hain...";
+  try {
+    const res = await fetch(url + "?action=list");
+    const data = await res.json();
+    if (Array.isArray(data.entries)) {
+      setEntries(data.entries);
+      status.textContent = "Sync complete! " + data.entries.length + " entries mili.";
+      updateHomeSummary();
+    } else {
+      status.textContent = "Sheet response valid nahi hai.";
+    }
+  } catch (e) {
+    status.textContent = "Sync error: " + e.message;
+  }
+}
+
+rebuildAccountsFromEntries(getEntries());
+updateHomeSummary();
+</script>
+</body>
+</html>
