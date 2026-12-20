@@ -79,7 +79,10 @@
     flex-direction: column;
   }
   .screen { display: none; flex-direction: column; flex: 1; }
-  .screen.active { display: flex; }\n\n  /* Home Screen */\n  .summary-strip {
+  .screen.active { display: flex; }
+
+  /* Home Screen */
+  .summary-strip {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 16px;
@@ -1388,8 +1391,9 @@ function openView() {
 
 function shiftDate(days) {
   const el = document.getElementById("viewDate");
-  const d = new Date((el.value || todayISO()) + "T00:00:00");
-  d.setDate(d.getDate() + days);
+  const cur = el.value || todayISO();
+  const parts = cur.split("-").map(Number);
+  const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + days));
   el.value = d.toISOString().slice(0, 10);
   renderRojmel();
 }
