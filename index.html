@@ -619,6 +619,55 @@
     background: #f59e0b;
   }
   .sync-dot.ok { background: #22c55e; }
+
+  /* Edit / Delete Entry */
+  .rojmel-row.editable, .ledger-cell-row.editable { cursor: pointer; }
+  .rojmel-row.editable:active, .ledger-cell-row.editable:active { background: #f1f5f9; }
+  .edit-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .type-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .type-toggle button {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .type-toggle button.active-plus {
+    background: var(--plus-bg);
+    color: var(--plus);
+    border-color: #86efac;
+  }
+  .type-toggle button.active-minus {
+    background: var(--minus-bg);
+    color: var(--minus);
+    border-color: #fca5a5;
+  }
+  .danger-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px;
+    border: 1.5px solid #fca5a5;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--minus);
+    background: var(--minus-bg);
+    cursor: pointer;
+  }
+
 </style>
 </head>
 <body>
@@ -685,6 +734,10 @@
   <section id="entryScreen" class="screen">
     <div class="card">
       <span class="badge" id="entryBadge">JAMA (+)</span>
+      <div class="type-toggle" id="editTypeToggle" style="display:none">
+        <button type="button" id="togglePlusBtn" onclick="setEditType('+')">JAMA (+)</button>
+        <button type="button" id="toggleMinusBtn" onclick="setEditType('-')">KHARCH (-)</button>
+      </div>
       <label for="entryDate">Date</label>
       <input type="date" id="entryDate">
 
@@ -699,6 +752,7 @@
       <input type="number" id="entryAmount" inputmode="decimal" placeholder="0.00" step="any">
 
       <button class="primary-btn" id="saveBtn" onclick="saveEntry()">Done / Save Entry</button>
+      <button class="danger-btn" id="deleteBtn" style="display:none" onclick="deleteEditingEntry()">Delete Entry</button>
       <div class="status-msg" id="entryStatus"></div>
     </div>
   </section>
@@ -740,6 +794,7 @@
         </div>
       </div>
 
+      <div class="edit-hint">Kisi bhi entry par tap karke Edit ya Delete karein</div>
       <div class="ledger-diff-box">
         <div class="ledger-diff-line"><span>Total Income (+)</span><span id="ledgerSumInc" style="color:var(--plus)">0.0</span></div>
         <div class="ledger-diff-line"><span>Total Expense (&minus;)</span><span id="ledgerSumExp" style="color:var(--minus)">0.0</span></div>
@@ -788,6 +843,7 @@
         </div>
       </div>
     </div>
+    <div class="edit-hint">Kisi bhi entry par tap karke Edit ya Delete karein</div>
     <div class="status-msg" id="viewStatus"></div>
   </section>
 
@@ -815,6 +871,8 @@ const URL_KEY = "rojmel_script_url";
 const SILAK_KEY = "rojmel_base_silak";
 
 let currentType = "+";
+let editingIndex = -1;
+let editReturnScreen = "homeScreen";
 
 function escapeHTML(str) {
   return String(str || "")
@@ -898,7 +956,7 @@ function getBaseSilak() {
 }
 
 function computeDaySummary(targetIso) {
-  const entries = getEntries().slice().sort((a, b) => a.date.localeCompare(b.date));
+  const entries = getEntries().map((e, idx) => ({ ...e, _idx: idx })).sort((a, b) => a.date.localeCompare(b.date));
   let silak = getBaseSilak();
   const datesBefore = [...new Set(entries.filter(e => e.date < targetIso).map(e => e.date))].sort();
   for (const dt of datesBefore) {
@@ -946,28 +1004,73 @@ function goHome() {
   openScreen("homeScreen");
 }
 
-function openEntry(type) {
+function applyEntryTypeUI(type, isEdit) {
   currentType = type;
+  const badge = document.getElementById("entryBadge");
+  const btn = document.getElementById("saveBtn");
+  if (type === "+") {
+    badge.textContent = isEdit ? "EDIT JAMA (+)" : "JAMA (+)";
+    badge.className = "badge plus";
+    btn.className = "primary-btn plus";
+  } else {
+    badge.textContent = isEdit ? "EDIT KHARCH (-)" : "KHARCH (-)";
+    badge.className = "badge minus";
+    btn.className = "primary-btn minus";
+  }
+  document.getElementById("togglePlusBtn").className = type === "+" ? "active-plus" : "";
+  document.getElementById("toggleMinusBtn").className = type === "-" ? "active-minus" : "";
+}
+
+function setEditType(type) {
+  applyEntryTypeUI(type, true);
+}
+
+function openEntry(type) {
+  editingIndex = -1;
+  editReturnScreen = "homeScreen";
+  document.getElementById("editTypeToggle").style.display = "none";
+  document.getElementById("deleteBtn").style.display = "none";
+  document.getElementById("saveBtn").textContent = "Done / Save Entry";
   document.getElementById("entryDate").value = todayISO();
   document.getElementById("entryName").value = "";
   document.getElementById("entryAmount").value = "";
   document.getElementById("entryStatus").textContent = "";
-  const badge = document.getElementById("entryBadge");
-  const btn = document.getElementById("saveBtn");
-  if (type === "+") {
-    badge.textContent = "JAMA (+)";
-    badge.className = "badge plus";
-    btn.className = "primary-btn plus";
-  } else {
-    badge.textContent = "KHARCH (-)";
-    badge.className = "badge minus";
-    btn.className = "primary-btn minus";
-  }
+  applyEntryTypeUI(type, false);
   openScreen("entryScreen");
   setTimeout(() => {
     document.getElementById("entryName").focus();
     renderAutocomplete();
   }, 100);
+}
+
+function openEditEntry(idx, returnScreen) {
+  const list = getEntries();
+  const entry = list[idx];
+  if (!entry) return;
+  editingIndex = idx;
+  editReturnScreen = returnScreen || "viewScreen";
+  document.getElementById("editTypeToggle").style.display = "grid";
+  document.getElementById("deleteBtn").style.display = "block";
+  document.getElementById("saveBtn").textContent = "Update Entry";
+  document.getElementById("entryDate").value = entry.date || todayISO();
+  document.getElementById("entryName").value = entry.detail || "";
+  document.getElementById("entryAmount").value = entry.amount || "";
+  document.getElementById("entryStatus").textContent = "";
+  applyEntryTypeUI(entry.type === "-" ? "-" : "+", true);
+  openScreen("entryScreen");
+}
+
+function finishEditNavigation() {
+  closeAutocomplete();
+  updateHomeSummary();
+  if (editReturnScreen === "viewScreen") {
+    renderRojmel();
+    openScreen("viewScreen");
+  } else if (editReturnScreen === "ledgerScreen" && currentLedgerAccount) {
+    openLedger(currentLedgerAccount);
+  } else {
+    goHome();
+  }
 }
 
 /* Autocomplete Logic */
@@ -1096,8 +1199,9 @@ function openLedger(accountName) {
   const clean = normalizeName(accountName);
   currentLedgerAccount = clean;
   const entries = getEntries()
+    .map((e, idx) => ({ ...e, _idx: idx }))
     .filter(e => normalizeName(e.detail) === clean)
-    .sort((a, b) => a.date.localeCompare(b.date) || (a.id - b.id));
+    .sort((a, b) => a.date.localeCompare(b.date) || ((a.id || 0) - (b.id || 0)));
 
   const incItems = entries.filter(e => e.type === "+");
   const expItems = entries.filter(e => e.type === "-");
@@ -1125,8 +1229,17 @@ function openLedger(accountName) {
   for (let i = 0; i < rowCount; i++) {
     const inc = incItems[i];
     const exp = expItems[i];
-    incCol.innerHTML += `<div class="ledger-cell-row"><div class="dt">${inc ? escapeHTML(formatShortDate(inc.date)) : ""}</div><div class="amt inc">${inc ? Number(inc.amount).toFixed(1) : ""}</div></div>`;
-    expCol.innerHTML += `<div class="ledger-cell-row"><div class="dt">${exp ? escapeHTML(formatShortDate(exp.date)) : ""}</div><div class="amt exp">${exp ? Number(exp.amount).toFixed(1) : ""}</div></div>`;
+    const incRow = document.createElement("div");
+    incRow.className = "ledger-cell-row" + (inc ? " editable" : "");
+    incRow.innerHTML = `<div class="dt">${inc ? escapeHTML(formatShortDate(inc.date)) : ""}</div><div class="amt inc">${inc ? Number(inc.amount).toFixed(1) : ""}</div>`;
+    if (inc) incRow.addEventListener("click", () => openEditEntry(inc._idx, "ledgerScreen"));
+    incCol.appendChild(incRow);
+
+    const expRow = document.createElement("div");
+    expRow.className = "ledger-cell-row" + (exp ? " editable" : "");
+    expRow.innerHTML = `<div class="dt">${exp ? escapeHTML(formatShortDate(exp.date)) : ""}</div><div class="amt exp">${exp ? Number(exp.amount).toFixed(1) : ""}</div>`;
+    if (exp) expRow.addEventListener("click", () => openEditEntry(exp._idx, "ledgerScreen"));
+    expCol.appendChild(expRow);
   }
 
   openScreen("ledgerScreen");
@@ -1179,6 +1292,38 @@ async function saveEntry() {
   }
 
   addAccount(detail);
+  const list = getEntries();
+  const url = getScriptUrl();
+
+  if (editingIndex >= 0 && list[editingIndex]) {
+    const oldEntry = list[editingIndex];
+    const updated = {
+      ...oldEntry,
+      date,
+      type: currentType,
+      detail,
+      amount,
+      timestamp: new Date().toISOString()
+    };
+    list[editingIndex] = updated;
+    setEntries(list);
+
+    if (url) {
+      status.textContent = "Update ho raha hai...";
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "update", oldEntry, entry: updated })
+        });
+      } catch (err) {}
+    }
+    status.textContent = "Entry update ho gayi!";
+    if (editReturnScreen === "ledgerScreen") currentLedgerAccount = detail;
+    setTimeout(finishEditNavigation, 450);
+    return;
+  }
 
   const entry = {
     id: Date.now(),
@@ -1189,11 +1334,9 @@ async function saveEntry() {
     timestamp: new Date().toISOString()
   };
 
-  const list = getEntries();
   list.push(entry);
   setEntries(list);
 
-  const url = getScriptUrl();
   if (url) {
     status.textContent = "Google Sheet me save ho raha hai...";
     try {
@@ -1211,6 +1354,30 @@ async function saveEntry() {
     status.textContent = "Save ho gaya!";
   }
   setTimeout(goHome, 550);
+}
+
+async function deleteEditingEntry() {
+  const list = getEntries();
+  if (editingIndex < 0 || !list[editingIndex]) return;
+  if (!confirm("Kya aap ye entry delete karna chahte hain?")) return;
+
+  const removed = list.splice(editingIndex, 1)[0];
+  setEntries(list);
+
+  const status = document.getElementById("entryStatus");
+  const url = getScriptUrl();
+  if (url) {
+    try {
+      await fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "delete", entry: removed })
+      });
+    } catch (err) {}
+  }
+  status.textContent = "Entry delete ho gayi!";
+  setTimeout(finishEditNavigation, 400);
 }
 
 function openView() {
@@ -1238,17 +1405,27 @@ function renderRojmel() {
   minusCol.innerHTML = "";
 
   const leftRows = [{ amt: s.silak.toFixed(1), name: "SILAK", isSilak: true }];
-  s.plusItems.forEach(e => leftRows.push({ amt: Number(e.amount).toFixed(1), name: e.detail }));
+  s.plusItems.forEach(e => leftRows.push({ amt: Number(e.amount).toFixed(1), name: e.detail, _idx: e._idx }));
 
   const rightRows = [{ amt: "", name: "" }];
-  s.minusItems.forEach(e => rightRows.push({ amt: Number(e.amount).toFixed(1), name: e.detail }));
+  s.minusItems.forEach(e => rightRows.push({ amt: Number(e.amount).toFixed(1), name: e.detail, _idx: e._idx }));
 
   const rowCount = Math.max(leftRows.length, rightRows.length, 8);
   for (let i = 0; i < rowCount; i++) {
     const l = leftRows[i] || { amt: "", name: "" };
     const r = rightRows[i] || { amt: "", name: "" };
-    plusCol.innerHTML += `<div class="rojmel-row ${l.isSilak ? 'silak-row' : ''}"><div class="amt">${l.amt}</div><div class="name">${escapeHTML(l.name)}</div></div>`;
-    minusCol.innerHTML += `<div class="rojmel-row"><div class="amt">${r.amt}</div><div class="name">${escapeHTML(r.name)}</div></div>`;
+
+    const lEl = document.createElement("div");
+    lEl.className = "rojmel-row" + (l.isSilak ? " silak-row" : (l._idx !== undefined ? " editable" : ""));
+    lEl.innerHTML = `<div class="amt">${l.amt}</div><div class="name">${escapeHTML(l.name)}</div>`;
+    if (l._idx !== undefined) lEl.addEventListener("click", () => openEditEntry(l._idx, "viewScreen"));
+    plusCol.appendChild(lEl);
+
+    const rEl = document.createElement("div");
+    rEl.className = "rojmel-row" + (r._idx !== undefined ? " editable" : "");
+    rEl.innerHTML = `<div class="amt">${r.amt}</div><div class="name">${escapeHTML(r.name)}</div>`;
+    if (r._idx !== undefined) rEl.addEventListener("click", () => openEditEntry(r._idx, "viewScreen"));
+    minusCol.appendChild(rEl);
   }
 
   document.getElementById("totalPlus").textContent = s.totalPlus.toFixed(1);
