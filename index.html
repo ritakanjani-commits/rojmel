@@ -846,7 +846,7 @@
         </div>
       </div>
     </div>
-    <div class="edit-hint">Kisi bhi entry par tap karke Edit ya Delete karein</div>
+    <div class="edit-hint">Kisi bhi entry par double tap karke Edit ya Delete karein</div>
     <div class="status-msg" id="viewStatus"></div>
   </section>
 
@@ -1389,6 +1389,19 @@ function openView() {
   openScreen("viewScreen");
 }
 
+function onDoubleTap(el, fn) {
+  let lastTap = 0;
+  el.addEventListener("click", () => {
+    const now = Date.now();
+    if (now - lastTap < 350) {
+      lastTap = 0;
+      fn();
+    } else {
+      lastTap = now;
+    }
+  });
+}
+
 function shiftDate(days) {
   const el = document.getElementById("viewDate");
   const cur = el.value || todayISO();
@@ -1422,13 +1435,13 @@ function renderRojmel() {
     const lEl = document.createElement("div");
     lEl.className = "rojmel-row" + (l.isSilak ? " silak-row" : (l._idx !== undefined ? " editable" : ""));
     lEl.innerHTML = `<div class="amt">${l.amt}</div><div class="name">${escapeHTML(l.name)}</div>`;
-    if (l._idx !== undefined) lEl.addEventListener("click", () => openEditEntry(l._idx, "viewScreen"));
+    if (l._idx !== undefined) onDoubleTap(lEl, () => openEditEntry(l._idx, "viewScreen"));
     plusCol.appendChild(lEl);
 
     const rEl = document.createElement("div");
     rEl.className = "rojmel-row" + (r._idx !== undefined ? " editable" : "");
     rEl.innerHTML = `<div class="amt">${r.amt}</div><div class="name">${escapeHTML(r.name)}</div>`;
-    if (r._idx !== undefined) rEl.addEventListener("click", () => openEditEntry(r._idx, "viewScreen"));
+    if (r._idx !== undefined) onDoubleTap(rEl, () => openEditEntry(r._idx, "viewScreen"));
     minusCol.appendChild(rEl);
   }
 
