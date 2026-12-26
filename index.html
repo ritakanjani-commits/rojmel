@@ -671,11 +671,257 @@
     cursor: pointer;
   }
 
+  /* Header Book Switcher (CashBook style) */
+  .header-left {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    flex: 1;
+    margin-right: 8px;
+  }
+  .book-switcher-btn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 4px 6px 4px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    max-width: 100%;
+    text-align: left;
+  }
+  .book-switcher-btn span#activeBookName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .book-switcher-btn .caret {
+    font-size: 13px;
+    opacity: 0.85;
+    flex-shrink: 0;
+  }
+
+  /* Accounts (Books) Switcher Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-overlay.open {
+    display: flex;
+  }
+  .books-modal {
+    background: #ffffff;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 400px;
+    max-height: 82dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+    padding: 16px;
+  }
+  .books-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .books-modal-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+  }
+  .books-modal-title svg {
+    width: 22px;
+    height: 22px;
+    color: #2196f3;
+    flex-shrink: 0;
+  }
+  .books-edit-btn {
+    background: #e3f2fd;
+    color: #1976d2;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .books-edit-btn.done {
+    background: #dcfce7;
+    color: #15803d;
+  }
+  .books-search-wrap {
+    position: relative;
+    margin-bottom: 8px;
+  }
+  .books-search-wrap svg {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: #2196f3;
+    pointer-events: none;
+  }
+  .books-search-input {
+    width: 100%;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 9px 12px 9px 36px;
+    font-size: 15px;
+    outline: none;
+    color: #111827;
+    margin: 0;
+  }
+  .books-search-input:focus {
+    border-color: #2196f3;
+  }
+  .books-list {
+    overflow-y: auto;
+    flex: 1;
+    min-height: 120px;
+    max-height: 44dvh;
+    margin: 4px 0 12px 0;
+  }
+  .book-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 10px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 16px;
+    color: #111827;
+    cursor: pointer;
+    gap: 8px;
+  }
+  .book-row:last-child {
+    border-bottom: none;
+  }
+  .book-row.active {
+    background: #f0fdf4;
+    font-weight: 700;
+    color: #166534;
+    border-radius: 8px;
+    border-bottom-color: transparent;
+    margin: 2px 0;
+  }
+  .book-row-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .book-row-check {
+    color: #15803d;
+    font-weight: 800;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .book-row-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .book-mini-btn {
+    border: none;
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .book-mini-btn.rename {
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+  .book-mini-btn.del {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+  .books-add-form {
+    display: none;
+    gap: 8px;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+  .books-add-form.open {
+    display: flex;
+  }
+  .books-add-form input {
+    flex: 1;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1.5px solid #2196f3;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  .books-add-form button {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .books-add-form .save-acc-btn {
+    background: #15803d;
+    color: #fff;
+  }
+  .books-add-form .cancel-acc-btn {
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .books-add-btn {
+    width: 100%;
+    background: #2196f3;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 13px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .books-add-btn:active {
+    background: #1976d2;
+  }
+  .books-empty {
+    text-align: center;
+    color: #64748b;
+    padding: 24px 8px;
+    font-size: 14px;
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1 onclick="goHome()">ROJMEL</h1>
+  <div class="header-left">
+    <button class="book-switcher-btn" id="bookSwitcherBtn" type="button" onclick="openBooksModal()">
+      <span id="activeBookName">Cash Book</span>
+      <span class="caret">&#9662;</span>
+    </button>
+  </div>
   <div class="header-actions">
     <button class="icon-btn" id="backBtn" style="display:none" onclick="goHome()">Back</button>
     <button class="icon-btn" onclick="openScreen('settingsScreen')">Setup</button>
@@ -853,7 +1099,7 @@
   <!-- SETUP SCREEN -->
   <section id="settingsScreen" class="screen">
     <div class="card">
-      <h3 style="margin-top:0">Google Sheet Setup</h3>
+      <h3 style="margin-top:0">Setup (<span id="settingsBookLabel">Cash Book</span>)</h3>
       <label for="scriptUrlInput">Apps Script Web App URL</label>
       <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
 
@@ -867,15 +1113,278 @@
   </section>
 </main>
 
+<!-- ACCOUNTS (BOOKS) SWITCHER MODAL -->
+<div class="modal-overlay" id="booksModalOverlay" onclick="if (event.target === this) closeBooksModal()">
+  <div class="books-modal" role="dialog" aria-modal="true" aria-labelledby="booksModalTitle">
+    <div class="books-modal-head">
+      <div class="books-modal-title" id="booksModalTitle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v1a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9"/><path d="M5 12v8h14v-8"/><path d="M9 20v-4h6v4"/></svg>
+        <span>Accounts</span>
+      </div>
+      <button type="button" class="books-edit-btn" id="booksEditToggleBtn" onclick="toggleBooksEditMode()">&#9998; Edit</button>
+    </div>
+
+    <div class="books-search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" class="books-search-input" id="booksSearchInput" placeholder="Search account..." oninput="renderBooksList()">
+    </div>
+
+    <div class="books-list" id="booksList"></div>
+
+    <div class="books-add-form" id="booksInlineForm">
+      <input type="text" id="booksInlineInput" placeholder="Account name..." maxlength="40">
+      <button type="button" class="save-acc-btn" onclick="submitBookInlineForm()">Save</button>
+      <button type="button" class="cancel-acc-btn" onclick="cancelBookInlineForm()">Cancel</button>
+    </div>
+
+    <button type="button" class="books-add-btn" id="booksAddBtn" onclick="showAddBookForm()">Add Account</button>
+  </div>
+</div>
+
 <script>
 const STORAGE_KEY = "rojmel_entries_v1";
 const ACCOUNTS_KEY = "rojmel_accounts_v1";
 const URL_KEY = "rojmel_script_url";
 const SILAK_KEY = "rojmel_base_silak";
+const BOOKS_KEY = "rojmel_books_v1";
+const ACTIVE_BOOK_KEY = "rojmel_active_book_v1";
+const DEFAULT_BOOK_ID = "default";
 
 let currentType = "+";
 let editingIndex = -1;
 let editReturnScreen = "homeScreen";
+let booksEditMode = false;
+let booksFormMode = null;
+let renamingBookId = null;
+
+function getBooks() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(BOOKS_KEY) || "[]");
+    if (Array.isArray(arr) && arr.length > 0) return arr;
+  } catch (e) {}
+  return [{ id: DEFAULT_BOOK_ID, name: "Cash Book" }];
+}
+
+function saveBooks(list) {
+  localStorage.setItem(BOOKS_KEY, JSON.stringify(list));
+}
+
+function getActiveBookId() {
+  const id = localStorage.getItem(ACTIVE_BOOK_KEY) || DEFAULT_BOOK_ID;
+  const books = getBooks();
+  if (books.some(b => b.id === id)) return id;
+  return books[0].id;
+}
+
+function getActiveBook() {
+  const id = getActiveBookId();
+  return getBooks().find(b => b.id === id) || { id: DEFAULT_BOOK_ID, name: "Cash Book" };
+}
+
+function isDefaultBook() {
+  return getActiveBookId() === DEFAULT_BOOK_ID;
+}
+
+function entriesStorageKey() {
+  const id = getActiveBookId();
+  return id === DEFAULT_BOOK_ID ? STORAGE_KEY : `${STORAGE_KEY}_${id}`;
+}
+
+function accountsStorageKey() {
+  const id = getActiveBookId();
+  return id === DEFAULT_BOOK_ID ? ACCOUNTS_KEY : `${ACCOUNTS_KEY}_${id}`;
+}
+
+function silakStorageKey() {
+  const id = getActiveBookId();
+  return id === DEFAULT_BOOK_ID ? SILAK_KEY : `${SILAK_KEY}_${id}`;
+}
+
+function updateHeaderBookName() {
+  const book = getActiveBook();
+  const el = document.getElementById("activeBookName");
+  if (el) el.textContent = book.name;
+  const lbl = document.getElementById("settingsBookLabel");
+  if (lbl) lbl.textContent = book.name;
+}
+
+function openBooksModal() {
+  booksEditMode = false;
+  cancelBookInlineForm();
+  document.getElementById("booksSearchInput").value = "";
+  const editBtn = document.getElementById("booksEditToggleBtn");
+  editBtn.classList.remove("done");
+  editBtn.innerHTML = "&#9998; Edit";
+  renderBooksList();
+  document.getElementById("booksModalOverlay").classList.add("open");
+}
+
+function closeBooksModal() {
+  cancelBookInlineForm();
+  document.getElementById("booksModalOverlay").classList.remove("open");
+}
+
+function toggleBooksEditMode() {
+  booksEditMode = !booksEditMode;
+  cancelBookInlineForm();
+  const editBtn = document.getElementById("booksEditToggleBtn");
+  if (booksEditMode) {
+    editBtn.classList.add("done");
+    editBtn.textContent = "Done";
+  } else {
+    editBtn.classList.remove("done");
+    editBtn.innerHTML = "&#9998; Edit";
+  }
+  renderBooksList();
+}
+
+function renderBooksList() {
+  const q = String(document.getElementById("booksSearchInput").value || "").trim().toLowerCase();
+  const books = getBooks();
+  const activeId = getActiveBookId();
+  const filtered = q ? books.filter(b => b.name.toLowerCase().includes(q)) : books;
+
+  const listEl = document.getElementById("booksList");
+  listEl.innerHTML = "";
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = '<div class="books-empty">Koi account nahi mila</div>';
+    return;
+  }
+
+  filtered.forEach(book => {
+    const row = document.createElement("div");
+    row.className = "book-row" + (!booksEditMode && book.id === activeId ? " active" : "");
+
+    const nameSpan = document.createElement("span");
+    nameSpan.className = "book-row-name";
+    nameSpan.textContent = book.name;
+    row.appendChild(nameSpan);
+
+    if (booksEditMode) {
+      const actions = document.createElement("div");
+      actions.className = "book-row-actions";
+
+      const renameBtn = document.createElement("button");
+      renameBtn.type = "button";
+      renameBtn.className = "book-mini-btn rename";
+      renameBtn.textContent = "Rename";
+      renameBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showRenameBookForm(book.id, book.name);
+      });
+      actions.appendChild(renameBtn);
+
+      if (book.id !== DEFAULT_BOOK_ID && books.length > 1) {
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "book-mini-btn del";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          deleteBook(book.id, book.name);
+        });
+        actions.appendChild(delBtn);
+      }
+
+      row.appendChild(actions);
+    } else {
+      if (book.id === activeId) {
+        const chk = document.createElement("span");
+        chk.className = "book-row-check";
+        chk.textContent = "✓";
+        row.appendChild(chk);
+      }
+      row.addEventListener("click", () => switchBook(book.id));
+    }
+
+    listEl.appendChild(row);
+  });
+}
+
+function switchBook(id) {
+  localStorage.setItem(ACTIVE_BOOK_KEY, id);
+  updateHeaderBookName();
+  closeBooksModal();
+  currentLedgerAccount = "";
+  goHome();
+}
+
+function showAddBookForm() {
+  booksFormMode = "add";
+  renamingBookId = null;
+  const form = document.getElementById("booksInlineForm");
+  const input = document.getElementById("booksInlineInput");
+  input.value = "";
+  input.placeholder = "New account name...";
+  form.classList.add("open");
+  document.getElementById("booksAddBtn").style.display = "none";
+  setTimeout(() => input.focus(), 60);
+}
+
+function showRenameBookForm(id, currentName) {
+  booksFormMode = "rename";
+  renamingBookId = id;
+  const form = document.getElementById("booksInlineForm");
+  const input = document.getElementById("booksInlineInput");
+  input.value = currentName;
+  input.placeholder = "Rename account...";
+  form.classList.add("open");
+  document.getElementById("booksAddBtn").style.display = "none";
+  setTimeout(() => { input.focus(); input.select(); }, 60);
+}
+
+function cancelBookInlineForm() {
+  booksFormMode = null;
+  renamingBookId = null;
+  const form = document.getElementById("booksInlineForm");
+  if (form) form.classList.remove("open");
+  const addBtn = document.getElementById("booksAddBtn");
+  if (addBtn) addBtn.style.display = "block";
+}
+
+function submitBookInlineForm() {
+  const input = document.getElementById("booksInlineInput");
+  const name = String(input.value || "").trim().replace(/\s+/g, " ");
+  if (!name) return;
+
+  const books = getBooks();
+  if (booksFormMode === "add") {
+    const newBook = { id: "book_" + Date.now(), name };
+    books.push(newBook);
+    saveBooks(books);
+    cancelBookInlineForm();
+    switchBook(newBook.id);
+    return;
+  }
+
+  if (booksFormMode === "rename" && renamingBookId) {
+    const idx = books.findIndex(b => b.id === renamingBookId);
+    if (idx >= 0) {
+      books[idx].name = name;
+      saveBooks(books);
+      updateHeaderBookName();
+    }
+    cancelBookInlineForm();
+    renderBooksList();
+  }
+}
+
+function deleteBook(id, name) {
+  if (id === DEFAULT_BOOK_ID) return;
+  if (!confirm(`"${name}" account aur uski saari entries delete karni hain?`)) return;
+  const books = getBooks().filter(b => b.id !== id);
+  saveBooks(books);
+  localStorage.removeItem(`${STORAGE_KEY}_${id}`);
+  localStorage.removeItem(`${ACCOUNTS_KEY}_${id}`);
+  localStorage.removeItem(`${SILAK_KEY}_${id}`);
+  if (getActiveBookId() === id) {
+    localStorage.setItem(ACTIVE_BOOK_KEY, DEFAULT_BOOK_ID);
+  }
+  updateHeaderBookName();
+  updateHomeSummary();
+  renderBooksList();
+}
 
 function escapeHTML(str) {
   return String(str || "")
@@ -903,18 +1412,18 @@ function formatShortDate(iso) {
 }
 
 function getEntries() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+  try { return JSON.parse(localStorage.getItem(entriesStorageKey()) || "[]"); }
   catch { return []; }
 }
 
 function setEntries(list) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  localStorage.setItem(entriesStorageKey(), JSON.stringify(list));
   rebuildAccountsFromEntries(list);
 }
 
 function getStoredAccounts() {
   try {
-    const arr = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "[]");
+    const arr = JSON.parse(localStorage.getItem(accountsStorageKey()) || "[]");
     return Array.isArray(arr) ? arr : [];
   } catch { return []; }
 }
@@ -922,7 +1431,7 @@ function getStoredAccounts() {
 function setStoredAccounts(list) {
   const unique = [...new Set(list.map(normalizeName).filter(Boolean))];
   unique.sort((a, b) => a.localeCompare(b));
-  localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(unique));
+  localStorage.setItem(accountsStorageKey(), JSON.stringify(unique));
   return unique;
 }
 
@@ -955,7 +1464,7 @@ function getScriptUrl() {
 }
 
 function getBaseSilak() {
-  return parseFloat(localStorage.getItem(SILAK_KEY) || "0") || 0;
+  return parseFloat(localStorage.getItem(silakStorageKey()) || "0") || 0;
 }
 
 function computeDaySummary(targetIso) {
@@ -984,7 +1493,9 @@ function updateHomeSummary() {
   document.getElementById("homeBalance").textContent = s.balance.toFixed(1);
   const url = getScriptUrl();
   const el = document.getElementById("syncStatus");
-  if (url) {
+  if (!isDefaultBook()) {
+    el.innerHTML = '<span class="sync-dot"></span>Local account (' + escapeHTML(getActiveBook().name) + ')';
+  } else if (url) {
     el.innerHTML = '<span class="sync-dot ok"></span>Google Sheet connected';
   } else {
     el.innerHTML = '<span class="sync-dot"></span>Local mode (Setup me Apps Script URL daalein)';
@@ -1261,7 +1772,8 @@ function shareLedgerWhatsApp() {
   const totalExp = expItems.reduce((s, e) => s + (Number(e.amount) || 0), 0);
   const net = totalInc - totalExp;
 
-  let lines = [`*PARTY LEDGER: ${clean}*`, ""];
+  const bookLabel = isDefaultBook() ? "" : ` (${getActiveBook().name})`;
+  let lines = [`*PARTY LEDGER: ${clean}${bookLabel}*`, ""];
   lines.push("*INCOME (+)*");
   if (incItems.length === 0) {
     lines.push("No income entries");
@@ -1296,7 +1808,7 @@ async function saveEntry() {
 
   addAccount(detail);
   const list = getEntries();
-  const url = getScriptUrl();
+  const url = isDefaultBook() ? getScriptUrl() : "";
 
   if (editingIndex >= 0 && list[editingIndex]) {
     const oldEntry = list[editingIndex];
@@ -1368,7 +1880,7 @@ async function deleteEditingEntry() {
   setEntries(list);
 
   const status = document.getElementById("entryStatus");
-  const url = getScriptUrl();
+  const url = isDefaultBook() ? getScriptUrl() : "";
   if (url) {
     try {
       await fetch(url, {
@@ -1454,14 +1966,18 @@ function saveSettings() {
   const url = document.getElementById("scriptUrlInput").value.trim();
   const silak = document.getElementById("openingSilakInput").value.trim();
   localStorage.setItem(URL_KEY, url);
-  localStorage.setItem(SILAK_KEY, silak || "0");
+  localStorage.setItem(silakStorageKey(), silak || "0");
   document.getElementById("settingsStatus").textContent = "Setup save ho gaya!";
   updateHomeSummary();
 }
 
 async function syncFromSheet() {
-  const url = getScriptUrl();
   const status = document.getElementById("settingsStatus");
+  if (!isDefaultBook()) {
+    status.textContent = "Google Sheet sync sirf main Cash Book ke liye hai.";
+    return;
+  }
+  const url = getScriptUrl();
   if (!url) {
     status.textContent = "Pehle Apps Script URL daalein.";
     return;
@@ -1482,6 +1998,13 @@ async function syncFromSheet() {
   }
 }
 
+document.getElementById("booksInlineInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    submitBookInlineForm();
+  }
+});
+updateHeaderBookName();
 rebuildAccountsFromEntries(getEntries());
 updateHomeSummary();
 </script>
