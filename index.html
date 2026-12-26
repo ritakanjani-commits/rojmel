@@ -552,7 +552,39 @@ document.getElementById("toggleMinusBtn").className = type === "-" ? "active-min
 function setEditType(type) {
 applyEntryTypeUI(type, true);
 }
+let isSavingEntry = false;
+let isDeletingEntry = false;
+function resetSaveBtnState(label) {
+isSavingEntry = false;
+const btn = document.getElementById("saveBtn");
+if (btn) {
+btn.disabled = false;
+btn.style.opacity = "";
+if (label) btn.textContent = label;
+}
+}
+function syncSheetInBackground(url, payload, okMsg, failMsg) {
+if (!url) return;
+const syncEl = document.getElementById("syncStatus");
+if (syncEl) syncEl.textContent = "Google Sheet me sync ho raha hai...";
+try {
+fetch(url, {
+method: "POST",
+mode: "no-cors",
+keepalive: true,
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify(payload)
+}).then(() => {
+if (syncEl) syncEl.textContent = okMsg || "Google Sheet me save ho gaya!";
+}).catch(() => {
+if (syncEl) syncEl.textContent = failMsg || "Phone me save hai, sheet sync failed.";
+});
+} catch (err) {
+if (syncEl) syncEl.textContent = failMsg || "Phone me save hai, sheet sync failed.";
+}
+}
 function openEntry(type) {
+resetSaveBtnState("Done / Save Entry");
 editingIndex = -1;
 editReturnScreen = "homeScreen";
 document.getElementById("editTypeToggle").style.display = "none";
@@ -570,6 +602,8 @@ document.getElementById("entryAmount").focus();
 }, 100);
 }
 function openEditEntry(idx, returnScreen) {
+resetSaveBtnState("Update Entry");
+isDeletingEntry = false;
 const list = getEntries();
 const entry = list[idx];
 if (!entry) return;
@@ -778,6 +812,7 @@ const text = encodeURIComponent(lines.join("\n"));
 window.open("https://wa.me/?text=" + text, "_blank");
 }
 async function saveEntry() {
+if (isSavingEntry) return;
 const date = document.getElementById("entryDate").value || todayISO();
 const detail = normalizeName(document.getElementById("entryName").value);
 const amount = parseFloat(document.getElementById("entryAmount").value);
@@ -786,6 +821,18 @@ if (!detail || isNaN(amount) || amount <= 0) {
 status.textContent = "Party naam aur sahi amount daalein.";
 return;
 }
+isSavingEntry = true;
+const saveBtn = document.getElementById("saveBtn");
+if (saveBtn) {
+saveBtn.disabled = true;
+saveBtn.style.opacity = "0.6";
+saveBtn.textContent = "Saving...";
+}
+try {
+if (document.activeElement && typeof document.activeElement.blur === "function") {
+document.activeElement.blur();
+}
+} catch (e) {}
 addAccount(detail);
 const list = getEntries();
 const url = getScriptUrl();
@@ -803,24 +850,24 @@ timestamp: new Date().toISOString()
 list[editingIndex] = updated;
 setEntries(list);
 if (url) {
-status.textContent = "Update ho raha hai...";
-try {
-await fetch(url, {
-method: "POST",
-mode: "no-cors",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ action: "update", sheet: sheetName, oldEntry, entry: updated })
-});
-} catch (err) {}
+syncSheetInBackground(
+url,
+{ action: "update", sheet: sheetName, oldEntry, entry: updated },
+"Google Sheet update ho gayi!",
+"Phone me update hai, sheet sync failed."
+);
 }
 status.textContent = "Entry update ho gayi!";
 showDoneFeedback("Entry Updated!");
 if (editReturnScreen === "ledgerScreen") currentLedgerAccount = detail;
-setTimeout(finishEditNavigation, 900);
+setTimeout(() => {
+resetSaveBtnState("Done / Save Entry");
+finishEditNavigation();
+}, 450);
 return;
 }
 const entry = {
-id: Date.now(),
+id: Date.now() + "-" + Math.floor(Math.random() * 10000),
 date,
 type: currentType,
 detail,
@@ -830,45 +877,47 @@ timestamp: new Date().toISOString()
 list.push(entry);
 setEntries(list);
 if (url) {
-status.textContent = "Google Sheet me save ho raha hai...";
-try {
-await fetch(url, {
-method: "POST",
-mode: "no-cors",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ ...entry, action: "add", sheet: sheetName })
-});
-status.textContent = "Google Sheet me save ho gaya!";
-} catch (err) {
-status.textContent = "Phone me save ho gaya, sheet sync failed.";
+syncSheetInBackground(
+url,
+{ ...entry, action: "add", sheet: sheetName },
+"Google Sheet me save ho gaya!",
+"Phone me save hai, sheet sync failed."
+);
 }
-} else {
 status.textContent = "Save ho gaya!";
-}
 showDoneFeedback(currentType === "+" ? "Cash In Done!" : "Cash Out Done!");
-setTimeout(goHome, 900);
+setTimeout(() => {
+resetSaveBtnState("Done / Save Entry");
+goHome();
+}, 450);
 }
 async function deleteEditingEntry() {
+if (isDeletingEntry) return;
 const list = getEntries();
 if (editingIndex < 0 || !list[editingIndex]) return;
 if (!confirm("Kya aap ye entry delete karna chahte hain?")) return;
+isDeletingEntry = true;
+const delBtn = document.getElementById("deleteBtn");
+if (delBtn) delBtn.disabled = true;
 const removed = list.splice(editingIndex, 1)[0];
 setEntries(list);
 const status = document.getElementById("entryStatus");
 const url = getScriptUrl();
 const sheetName = getActiveSheetName();
 if (url) {
-try {
-await fetch(url, {
-method: "POST",
-mode: "no-cors",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ action: "delete", sheet: sheetName, entry: removed })
-});
-} catch (err) {}
+syncSheetInBackground(
+url,
+{ action: "delete", sheet: sheetName, entry: removed },
+"Google Sheet se delete ho gayi!",
+"Phone se delete hai, sheet sync failed."
+);
 }
 status.textContent = "Entry delete ho gayi!";
-setTimeout(finishEditNavigation, 400);
+setTimeout(() => {
+isDeletingEntry = false;
+if (delBtn) delBtn.disabled = false;
+finishEditNavigation();
+}, 300);
 }
 function openView() {
 document.getElementById("viewDate").value = todayISO();
@@ -1109,6 +1158,7 @@ function handleParsedVoiceTranscript(transcript) {
     editReturnScreen = "homeScreen";
     document.getElementById("editTypeToggle").style.display = "none";
     document.getElementById("deleteBtn").style.display = "none";
+    resetSaveBtnState("Done / Save Entry");
     document.getElementById("saveBtn").textContent = "Done / Save Entry";
     document.getElementById("entryDate").value = todayISO();
     document.getElementById("entryAmount").value = String(parsed.amount);
