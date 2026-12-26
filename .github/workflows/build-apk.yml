@@ -72,8 +72,8 @@ jobs:
                   applicationId "com.rojmel.app"
                   minSdk 23
                   targetSdk 34
-                  versionCode 3
-                  versionName "1.2"
+                  versionCode 4
+                  versionName "1.3"
               }
 
               buildTypes {
@@ -163,10 +163,15 @@ jobs:
           import android.net.Uri;
           import android.os.Build;
           import android.os.Bundle;
+          import android.os.Handler;
+          import android.os.Looper;
           import android.os.Message;
+          import android.os.SystemClock;
           import android.os.VibrationEffect;
           import android.os.Vibrator;
+          import android.speech.RecognitionListener;
           import android.speech.RecognizerIntent;
+          import android.speech.SpeechRecognizer;
           import android.webkit.JavascriptInterface;
           import android.webkit.PermissionRequest;
           import android.webkit.WebChromeClient;
@@ -177,10 +182,17 @@ jobs:
           import android.webkit.WebViewClient;
           import android.widget.Toast;
           import java.util.ArrayList;
+          import org.json.JSONArray;
           import org.json.JSONObject;
 
           public class MainActivity extends Activity {
               private WebView webView;
+              private SpeechRecognizer speechRecognizer;
+              private boolean voiceActive = false;
+              private boolean voiceFinalSent = false;
+              private String lastPartialText = "";
+              private long lastRmsSentAt = 0L;
+              private final Handler mainHandler = new Handler(Looper.getMainLooper());
               private static final int REQ_VOICE = 1001;
               private static final int REQ_RECORD_AUDIO = 1002;
               private static final String LIVE_URL = "https://ritakanjani-commits.github.io/rojmel/";
@@ -212,8 +224,23 @@ jobs:
                       }
 
                       @JavascriptInterface
+                      public boolean hasInlineVoice() {
+                          return SpeechRecognizer.isRecognitionAvailable(MainActivity.this);
+                      }
+
+                      @JavascriptInterface
                       public void startVoice() {
-                          runOnUiThread(MainActivity.this::launchSpeechIntent);
+                          runOnUiThread(MainActivity.this::beginVoice);
+                      }
+
+                      @JavascriptInterface
+                      public void stopVoice() {
+                          runOnUiThread(MainActivity.this::finishInlineVoice);
+                      }
+
+                      @JavascriptInterface
+                      public void cancelVoice() {
+                          runOnUiThread(MainActivity.this::abortInlineVoice);
                       }
                   }, "RojmelNative");
 
@@ -283,14 +310,207 @@ jobs:
                   webView.loadUrl(LIVE_URL);
               }
 
+              private void beginVoice() {
+                  boolean canInline = SpeechRecognizer.isRecognitionAvailable(this);
+                  if (!canInline) {
+                      launchSpeechIntent();
+                      return;
+                  }
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
+                      checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                      requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_RECORD_AUDIO);
+                      return;
+                  }
+                  startInlineSpeech();
+              }
+
+              private void destroyRecognizer() {
+                  if (speechRecognizer != null) {
+                      try { speechRecognizer.destroy(); } catch (Exception ignored) {}
+                      speechRecognizer = null;
+                  }
+              }
+
+              private void startInlineSpeech() {
+                  try {
+                      destroyRecognizer();
+                      voiceActive = true;
+                      voiceFinalSent = false;
+                      lastPartialText = "";
+                      lastRmsSentAt = 0L;
+
+                      speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this);
+                      speechRecognizer.setRecognitionListener(new RecognitionListener() {
+                          @Override
+                          public void onReadyForSpeech(Bundle params) {
+                              sendVoiceState("listening");
+                          }
+
+                          @Override
+                          public void onBeginningOfSpeech() {
+                              sendVoiceState("speaking");
+                          }
+
+                          @Override
+                          public void onRmsChanged(float rmsdB) {
+                              long now = SystemClock.uptimeMillis();
+                              if (now - lastRmsSentAt < 75L) return;
+                              lastRmsSentAt = now;
+                              float norm = Math.max(0f, Math.min(1f, (rmsdB + 2f) / 12f));
+                              sendVoiceLevel(norm);
+                          }
+
+                          @Override
+                          public void onBufferReceived(byte[] buffer) {}
+
+                          @Override
+                          public void onEndOfSpeech() {
+                              sendVoiceState("processing");
+                          }
+
+                          @Override
+                          public void onError(int error) {
+                              if (!voiceActive || voiceFinalSent) return;
+                              voiceActive = false;
+                              if (error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS) {
+                                  destroyRecognizer();
+                                  launchSpeechIntent();
+                                  return;
+                              }
+                              if ((error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT)
+                                  && lastPartialText != null && !lastPartialText.trim().isEmpty()) {
+                                  voiceFinalSent = true;
+                                  JSONArray arr = new JSONArray();
+                                  arr.put(lastPartialText.trim());
+                                  sendVoiceCandidates(arr);
+                                  destroyRecognizer();
+                                  return;
+                              }
+                              destroyRecognizer();
+                              String msg;
+                              switch (error) {
+                                  case SpeechRecognizer.ERROR_NO_MATCH:
+                                      msg = "Aawaz saaf nahi suni. Thoda clear dobara boliye.";
+                                      break;
+                                  case SpeechRecognizer.ERROR_SPEECH_TIMEOUT:
+                                      msg = "Koi aawaz nahi suni. Mic daba ke seedha boliye.";
+                                      break;
+                                  case SpeechRecognizer.ERROR_NETWORK:
+                                  case SpeechRecognizer.ERROR_NETWORK_TIMEOUT:
+                                      msg = "Internet slow hai. Connection check karke dobara try karein.";
+                                      break;
+                                  case SpeechRecognizer.ERROR_AUDIO:
+                                      launchSpeechIntent();
+                                      return;
+                                  case SpeechRecognizer.ERROR_RECOGNIZER_BUSY:
+                                      msg = "Mic busy hai. 1 second ruk ke dobara try karein.";
+                                      break;
+                                  default:
+                                      msg = "Voice error (" + error + "). Dobara try karein.";
+                                      break;
+                              }
+                              sendVoiceError(msg);
+                          }
+
+                          @Override
+                          public void onResults(Bundle results) {
+                              if (voiceFinalSent) return;
+                              voiceActive = false;
+                              voiceFinalSent = true;
+                              ArrayList<String> list = results != null
+                                  ? results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
+                                  : null;
+                              destroyRecognizer();
+                              if (list != null && !list.isEmpty()) {
+                                  JSONArray arr = new JSONArray();
+                                  for (String item : list) {
+                                      if (item != null && !item.trim().isEmpty()) arr.put(item.trim());
+                                  }
+                                  if (arr.length() > 0) {
+                                      sendVoiceCandidates(arr);
+                                      return;
+                                  }
+                              }
+                              if (lastPartialText != null && !lastPartialText.trim().isEmpty()) {
+                                  JSONArray arr = new JSONArray();
+                                  arr.put(lastPartialText.trim());
+                                  sendVoiceCandidates(arr);
+                                  return;
+                              }
+                              sendVoiceError("Aawaz samajh nahi aayi. Dobara boliye.");
+                          }
+
+                          @Override
+                          public void onPartialResults(Bundle partialResults) {
+                              if (!voiceActive || partialResults == null) return;
+                              ArrayList<String> list = partialResults.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                              if (list != null && !list.isEmpty() && list.get(0) != null) {
+                                  String p = list.get(0).trim();
+                                  if (!p.isEmpty()) {
+                                      lastPartialText = p;
+                                      sendVoicePartial(p);
+                                  }
+                              }
+                          }
+
+                          @Override
+                          public void onEvent(int eventType, Bundle params) {}
+                      });
+
+                      Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+                      intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                      intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-IN");
+                      intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "en-IN");
+                      intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
+                      intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+                      intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, getPackageName());
+                      intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1400L);
+                      intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 1100L);
+                      sendVoiceState("connecting");
+                      speechRecognizer.startListening(intent);
+                  } catch (Exception e) {
+                      destroyRecognizer();
+                      voiceActive = false;
+                      launchSpeechIntent();
+                  }
+              }
+
+              private void finishInlineVoice() {
+                  if (speechRecognizer != null && voiceActive) {
+                      sendVoiceState("processing");
+                      try {
+                          speechRecognizer.stopListening();
+                      } catch (Exception ignored) {
+                          if (lastPartialText != null && !lastPartialText.trim().isEmpty()) {
+                              voiceFinalSent = true;
+                              voiceActive = false;
+                              JSONArray arr = new JSONArray();
+                              arr.put(lastPartialText.trim());
+                              sendVoiceCandidates(arr);
+                              destroyRecognizer();
+                          }
+                      }
+                  }
+              }
+
+              private void abortInlineVoice() {
+                  voiceActive = false;
+                  voiceFinalSent = true;
+                  lastPartialText = "";
+                  if (speechRecognizer != null) {
+                      try { speechRecognizer.cancel(); } catch (Exception ignored) {}
+                      destroyRecognizer();
+                  }
+              }
+
               private void launchSpeechIntent() {
                   Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
                   intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
                   intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-IN");
                   intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "en-IN");
                   intent.putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, false);
-                  intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3);
-                  intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Bolo: cash in Nilesh 1000");
+                  intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+                  intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Bolo: cash in 5000 Ramesh");
                   try {
                       startActivityForResult(intent, REQ_VOICE);
                   } catch (ActivityNotFoundException e) {
@@ -306,7 +526,11 @@ jobs:
               public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
                   super.onRequestPermissionsResult(requestCode, permissions, grantResults);
                   if (requestCode == REQ_RECORD_AUDIO) {
-                      launchSpeechIntent();
+                      if (grantResults != null && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                          startInlineSpeech();
+                      } else {
+                          launchSpeechIntent();
+                      }
                   }
               }
 
@@ -317,14 +541,14 @@ jobs:
                       if (resultCode == RESULT_OK && data != null) {
                           ArrayList<String> results = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
                           if (results != null && !results.isEmpty()) {
-                              String text = results.get(0);
-                              String quoted = JSONObject.quote(text);
-                              runOnUiThread(() -> {
-                                  if (webView != null) {
-                                      webView.evaluateJavascript("if(window.onNativeVoiceResult)window.onNativeVoiceResult(" + quoted + ");", null);
-                                  }
-                              });
-                              return;
+                              JSONArray arr = new JSONArray();
+                              for (String item : results) {
+                                  if (item != null && !item.trim().isEmpty()) arr.put(item.trim());
+                              }
+                              if (arr.length() > 0) {
+                                  sendVoiceCandidates(arr);
+                                  return;
+                              }
                           }
                       }
                       if (resultCode == RESULT_CANCELED) {
@@ -335,13 +559,34 @@ jobs:
                   }
               }
 
-              private void sendVoiceError(String msg) {
-                  String quoted = JSONObject.quote(msg);
-                  runOnUiThread(() -> {
+              private void evalJs(String js) {
+                  mainHandler.post(() -> {
                       if (webView != null) {
-                          webView.evaluateJavascript("if(window.onNativeVoiceError)window.onNativeVoiceError(" + quoted + ");", null);
+                          webView.evaluateJavascript(js, null);
                       }
                   });
+              }
+
+              private void sendVoiceState(String state) {
+                  evalJs("if(window.onNativeVoiceState)window.onNativeVoiceState(" + JSONObject.quote(state) + ");");
+              }
+
+              private void sendVoiceLevel(float level) {
+                  evalJs("if(window.onNativeVoiceLevel)window.onNativeVoiceLevel(" + level + ");");
+              }
+
+              private void sendVoicePartial(String text) {
+                  evalJs("if(window.onNativeVoicePartial)window.onNativeVoicePartial(" + JSONObject.quote(text) + ");");
+              }
+
+              private void sendVoiceCandidates(JSONArray arr) {
+                  String json = JSONObject.quote(arr.toString());
+                  String first = arr.optString(0, "");
+                  evalJs("if(window.onNativeVoiceCandidates){window.onNativeVoiceCandidates(JSON.parse(" + json + "));}else if(window.onNativeVoiceResult){window.onNativeVoiceResult(" + JSONObject.quote(first) + ");}");
+              }
+
+              private void sendVoiceError(String msg) {
+                  evalJs("if(window.onNativeVoiceError)window.onNativeVoiceError(" + JSONObject.quote(msg) + ");");
               }
 
               private boolean handleUrl(String url) {
@@ -359,7 +604,18 @@ jobs:
               }
 
               @Override
+              protected void onDestroy() {
+                  abortInlineVoice();
+                  super.onDestroy();
+              }
+
+              @Override
               public void onBackPressed() {
+                  if (voiceActive) {
+                      abortInlineVoice();
+                      sendVoiceError("Voice cancel hua.");
+                      return;
+                  }
                   if (webView != null) {
                       webView.evaluateJavascript("(function(){return window.handleAppBack ? window.handleAppBack() : false;})()", value -> {
                           if ("true".equals(value)) {
