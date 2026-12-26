@@ -72,8 +72,8 @@ jobs:
                   applicationId "com.rojmel.app"
                   minSdk 23
                   targetSdk 34
-                  versionCode 1
-                  versionName "1.0"
+                  versionCode 2
+                  versionName "1.1"
               }
 
               buildTypes {
@@ -118,6 +118,18 @@ jobs:
               <uses-permission android:name="android.permission.INTERNET" />
               <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
               <uses-permission android:name="android.permission.VIBRATE" />
+              <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+              <queries>
+                  <intent>
+                      <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+                  </intent>
+                  <intent>
+                      <action android:name="android.speech.RecognitionService" />
+                  </intent>
+                  <package android:name="com.google.android.googlequicksearchbox" />
+                  <package android:name="com.google.android.tts" />
+              </queries>
 
               <application
                   android:allowBackup="true"
@@ -142,9 +154,12 @@ jobs:
           cat << 'INNER_EOF' > android-app/app/src/main/java/com/rojmel/app/MainActivity.java
           package com.rojmel.app;
 
+          import android.Manifest;
           import android.app.Activity;
+          import android.content.ActivityNotFoundException;
           import android.content.Context;
           import android.content.Intent;
+          import android.content.pm.PackageManager;
           import android.net.Uri;
           import android.os.Build;
           import android.os.Bundle;
@@ -153,18 +168,21 @@ jobs:
           import android.os.Vibrator;
           import android.speech.RecognizerIntent;
           import android.webkit.JavascriptInterface;
+          import android.webkit.PermissionRequest;
           import android.webkit.WebChromeClient;
           import android.webkit.WebResourceError;
           import android.webkit.WebResourceRequest;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
+          import android.widget.Toast;
           import java.util.ArrayList;
           import org.json.JSONObject;
 
           public class MainActivity extends Activity {
               private WebView webView;
               private static final int REQ_VOICE = 1001;
+              private static final int REQ_RECORD_AUDIO = 1002;
               private static final String LIVE_URL = "https://ritakanjani-commits.github.io/rojmel/";
               private static final String LOCAL_URL = "file:///android_asset/index.html";
 
@@ -189,17 +207,19 @@ jobs:
                       }
 
                       @JavascriptInterface
+                      public boolean hasVoice() {
+                          return true;
+                      }
+
+                      @JavascriptInterface
                       public void startVoice() {
                           runOnUiThread(() -> {
-                              try {
-                                  Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-                                  intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-                                  intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-IN");
-                                  intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Bolo: cash in Nilesh 1000");
-                                  startActivityForResult(intent, REQ_VOICE);
-                              } catch (Exception e) {
-                                  sendVoiceError("Voice input available nahi hai.");
+                              if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
+                                  checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                                  requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_RECORD_AUDIO);
+                                  return;
                               }
+                              launchSpeechIntent();
                           });
                       }
                   }, "RojmelNative");
@@ -213,6 +233,7 @@ jobs:
                   settings.setSupportMultipleWindows(true);
                   settings.setJavaScriptCanOpenWindowsAutomatically(true);
                   settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+                  settings.setMediaPlaybackRequiresUserGesture(false);
 
                   webView.setWebViewClient(new WebViewClient() {
                       @Override
@@ -234,6 +255,15 @@ jobs:
                   });
 
                   webView.setWebChromeClient(new WebChromeClient() {
+                      @Override
+                      public void onPermissionRequest(final PermissionRequest request) {
+                          runOnUiThread(() -> {
+                              if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                                  request.grant(request.getResources());
+                              }
+                          });
+                      }
+
                       @Override
                       public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
                           WebView tempView = new WebView(MainActivity.this);
@@ -260,6 +290,38 @@ jobs:
                   webView.loadUrl(LIVE_URL);
               }
 
+              private void launchSpeechIntent() {
+                  Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+                  intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                  intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-IN");
+                  intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "en-IN");
+                  intent.putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, false);
+                  intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3);
+                  intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Bolo: cash in Nilesh 1000");
+                  try {
+                      startActivityForResult(intent, REQ_VOICE);
+                  } catch (ActivityNotFoundException e) {
+                      Toast.makeText(this, "Google Voice app nahi mila phone me.", Toast.LENGTH_LONG).show();
+                      sendVoiceError("Phone me Google Voice input enable nahi hai. Google app update/enable karein.");
+                  } catch (Exception e) {
+                      String detail = e.getMessage() != null ? e.getMessage() : "unknown error";
+                      sendVoiceError("Mic open nahi hua: " + detail);
+                  }
+              }
+
+              @Override
+              public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+                  super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+                  if (requestCode == REQ_RECORD_AUDIO) {
+                      if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                          launchSpeechIntent();
+                      } else {
+                          Toast.makeText(this, "Microphone permission allow karein.", Toast.LENGTH_LONG).show();
+                          sendVoiceError("Microphone permission deny hui. App Info > Permissions > Microphone allow karein.");
+                      }
+                  }
+              }
+
               @Override
               protected void onActivityResult(int requestCode, int resultCode, Intent data) {
                   super.onActivityResult(requestCode, resultCode, data);
@@ -269,19 +331,29 @@ jobs:
                           if (results != null && !results.isEmpty()) {
                               String text = results.get(0);
                               String quoted = JSONObject.quote(text);
-                              webView.evaluateJavascript("if(window.onNativeVoiceResult)window.onNativeVoiceResult(" + quoted + ");", null);
+                              runOnUiThread(() -> {
+                                  if (webView != null) {
+                                      webView.evaluateJavascript("if(window.onNativeVoiceResult)window.onNativeVoiceResult(" + quoted + ");", null);
+                                  }
+                              });
                               return;
                           }
                       }
-                      sendVoiceError("Voice cancel / samajh nahi aaya.");
+                      if (resultCode == RESULT_CANCELED) {
+                          sendVoiceError("Voice cancel hua. Dobara mic dabayein.");
+                      } else {
+                          sendVoiceError("Aawaz samajh nahi aayi. Dobara try karein.");
+                      }
                   }
               }
 
               private void sendVoiceError(String msg) {
                   String quoted = JSONObject.quote(msg);
-                  if (webView != null) {
-                      webView.evaluateJavascript("if(window.onNativeVoiceError)window.onNativeVoiceError(" + quoted + ");", null);
-                  }
+                  runOnUiThread(() -> {
+                      if (webView != null) {
+                          webView.evaluateJavascript("if(window.onNativeVoiceError)window.onNativeVoiceError(" + quoted + ");", null);
+                      }
+                  });
               }
 
               private boolean handleUrl(String url) {
