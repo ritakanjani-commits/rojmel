@@ -38,12 +38,12 @@ jobs:
 
           cp index.html android-app/app/src/main/assets/index.html
 
-          cat << 'EOF' > android-app/settings.gradle
+          cat << 'INNER_EOF' > android-app/settings.gradle
           rootProject.name = "Rojmel"
           include ':app'
-          EOF
+          INNER_EOF
 
-          cat << 'EOF' > android-app/build.gradle
+          cat << 'INNER_EOF' > android-app/build.gradle
           buildscript {
               repositories {
                   google()
@@ -59,9 +59,9 @@ jobs:
                   mavenCentral()
               }
           }
-          EOF
+          INNER_EOF
 
-          cat << 'EOF' > android-app/app/build.gradle
+          cat << 'INNER_EOF' > android-app/app/build.gradle
           apply plugin: 'com.android.application'
 
           android {
@@ -87,15 +87,15 @@ jobs:
                   targetCompatibility JavaVersion.VERSION_17
               }
           }
-          EOF
+          INNER_EOF
 
-          cat << 'EOF' > android-app/app/src/main/res/values/strings.xml
+          cat << 'INNER_EOF' > android-app/app/src/main/res/values/strings.xml
           <resources>
               <string name="app_name">Rojmel</string>
           </resources>
-          EOF
+          INNER_EOF
 
-          cat << 'EOF' > android-app/app/src/main/res/drawable/ic_launcher.xml
+          cat << 'INNER_EOF' > android-app/app/src/main/res/drawable/ic_launcher.xml
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
               android:width="108dp"
               android:height="108dp"
@@ -105,15 +105,15 @@ jobs:
                   android:fillColor="#0F172A"
                   android:pathData="M0,0h108v108h-108z" />
               <path
-                  android:fillColor="#16A34A"
+                  android:fillColor="#2563EB"
                   android:pathData="M24,24h60v60h-60z" />
               <path
                   android:fillColor="#FFFFFF"
                   android:pathData="M38,38h32v6h-32zM38,51h32v6h-32zM38,64h20v6h-20z" />
           </vector>
-          EOF
+          INNER_EOF
 
-          cat << 'EOF' > android-app/app/src/main/AndroidManifest.xml
+          cat << 'INNER_EOF' > android-app/app/src/main/AndroidManifest.xml
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
               <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -128,6 +128,7 @@ jobs:
                   <activity
                       android:name=".MainActivity"
                       android:configChanges="orientation|screenSize|keyboardHidden"
+                      android:windowSoftInputMode="adjustResize"
                       android:exported="true">
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
@@ -136,30 +137,34 @@ jobs:
                   </activity>
               </application>
           </manifest>
-          EOF
+          INNER_EOF
 
-          cat << 'EOF' > android-app/app/src/main/java/com/rojmel/app/MainActivity.java
+          cat << 'INNER_EOF' > android-app/app/src/main/java/com/rojmel/app/MainActivity.java
           package com.rojmel.app;
 
           import android.app.Activity;
           import android.content.Context;
           import android.content.Intent;
-          import android.os.Build;
-          import android.os.VibrationEffect;
-          import android.os.Vibrator;
-          import android.webkit.JavascriptInterface;
           import android.net.Uri;
+          import android.os.Build;
           import android.os.Bundle;
           import android.os.Message;
+          import android.os.VibrationEffect;
+          import android.os.Vibrator;
+          import android.speech.RecognizerIntent;
+          import android.webkit.JavascriptInterface;
           import android.webkit.WebChromeClient;
           import android.webkit.WebResourceError;
           import android.webkit.WebResourceRequest;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
+          import java.util.ArrayList;
+          import org.json.JSONObject;
 
           public class MainActivity extends Activity {
               private WebView webView;
+              private static final int REQ_VOICE = 1001;
               private static final String LIVE_URL = "https://ritakanjani-commits.github.io/rojmel/";
               private static final String LOCAL_URL = "file:///android_asset/index.html";
 
@@ -181,6 +186,21 @@ jobs:
                                   v.vibrate(dur);
                               }
                           } catch (Exception ignored) {}
+                      }
+
+                      @JavascriptInterface
+                      public void startVoice() {
+                          runOnUiThread(() -> {
+                              try {
+                                  Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+                                  intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                                  intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-IN");
+                                  intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Bolo: cash in Nilesh 1000");
+                                  startActivityForResult(intent, REQ_VOICE);
+                              } catch (Exception e) {
+                                  sendVoiceError("Voice input available nahi hai.");
+                              }
+                          });
                       }
                   }, "RojmelNative");
 
@@ -240,6 +260,30 @@ jobs:
                   webView.loadUrl(LIVE_URL);
               }
 
+              @Override
+              protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+                  super.onActivityResult(requestCode, resultCode, data);
+                  if (requestCode == REQ_VOICE) {
+                      if (resultCode == RESULT_OK && data != null) {
+                          ArrayList<String> results = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+                          if (results != null && !results.isEmpty()) {
+                              String text = results.get(0);
+                              String quoted = JSONObject.quote(text);
+                              webView.evaluateJavascript("if(window.onNativeVoiceResult)window.onNativeVoiceResult(" + quoted + ");", null);
+                              return;
+                          }
+                      }
+                      sendVoiceError("Voice cancel / samajh nahi aaya.");
+                  }
+              }
+
+              private void sendVoiceError(String msg) {
+                  String quoted = JSONObject.quote(msg);
+                  if (webView != null) {
+                      webView.evaluateJavascript("if(window.onNativeVoiceError)window.onNativeVoiceError(" + quoted + ");", null);
+                  }
+              }
+
               private boolean handleUrl(String url) {
                   if (url == null) return false;
                   if (url.startsWith("https://wa.me/") || url.startsWith("whatsapp://") ||
@@ -272,7 +316,7 @@ jobs:
                   }
               }
           }
-          EOF
+          INNER_EOF
 
       - name: Build Debug APK
         working-directory: android-app
