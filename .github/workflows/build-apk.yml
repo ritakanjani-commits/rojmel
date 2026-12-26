@@ -72,8 +72,8 @@ jobs:
                   applicationId "com.rojmel.app"
                   minSdk 23
                   targetSdk 34
-                  versionCode 2
-                  versionName "1.1"
+                  versionCode 3
+                  versionName "1.2"
               }
 
               buildTypes {
@@ -213,14 +213,7 @@ jobs:
 
                       @JavascriptInterface
                       public void startVoice() {
-                          runOnUiThread(() -> {
-                              if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
-                                  checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-                                  requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_RECORD_AUDIO);
-                                  return;
-                              }
-                              launchSpeechIntent();
-                          });
+                          runOnUiThread(MainActivity.this::launchSpeechIntent);
                       }
                   }, "RojmelNative");
 
@@ -313,12 +306,7 @@ jobs:
               public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
                   super.onRequestPermissionsResult(requestCode, permissions, grantResults);
                   if (requestCode == REQ_RECORD_AUDIO) {
-                      if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                          launchSpeechIntent();
-                      } else {
-                          Toast.makeText(this, "Microphone permission allow karein.", Toast.LENGTH_LONG).show();
-                          sendVoiceError("Microphone permission deny hui. App Info > Permissions > Microphone allow karein.");
-                      }
+                      launchSpeechIntent();
                   }
               }
 
