@@ -117,6 +117,7 @@ jobs:
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
               <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+              <uses-permission android:name="android.permission.VIBRATE" />
 
               <application
                   android:allowBackup="true"
@@ -141,7 +142,12 @@ jobs:
           package com.rojmel.app;
 
           import android.app.Activity;
+          import android.content.Context;
           import android.content.Intent;
+          import android.os.Build;
+          import android.os.VibrationEffect;
+          import android.os.Vibrator;
+          import android.webkit.JavascriptInterface;
           import android.net.Uri;
           import android.os.Bundle;
           import android.os.Message;
@@ -162,6 +168,21 @@ jobs:
                   super.onCreate(savedInstanceState);
                   webView = new WebView(this);
                   setContentView(webView);
+                  webView.addJavascriptInterface(new Object() {
+                      @JavascriptInterface
+                      public void vibrate(int ms) {
+                          try {
+                              int dur = Math.max(15, Math.min(120, ms));
+                              Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+                              if (v == null || !v.hasVibrator()) return;
+                              if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                  v.vibrate(VibrationEffect.createOneShot(dur, VibrationEffect.DEFAULT_AMPLITUDE));
+                              } else {
+                                  v.vibrate(dur);
+                              }
+                          } catch (Exception ignored) {}
+                      }
+                  }, "RojmelNative");
 
                   WebSettings settings = webView.getSettings();
                   settings.setJavaScriptEnabled(true);
@@ -235,8 +256,17 @@ jobs:
 
               @Override
               public void onBackPressed() {
-                  if (webView != null && webView.canGoBack()) {
-                      webView.goBack();
+                  if (webView != null) {
+                      webView.evaluateJavascript("(function(){return window.handleAppBack ? window.handleAppBack() : false;})()", value -> {
+                          if ("true".equals(value)) {
+                              return;
+                          }
+                          if (webView.canGoBack()) {
+                              webView.goBack();
+                          } else {
+                              runOnUiThread(MainActivity.super::onBackPressed);
+                          }
+                      });
                   } else {
                       super.onBackPressed();
                   }
