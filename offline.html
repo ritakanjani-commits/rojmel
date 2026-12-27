@@ -1,0 +1,1373 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><meta name="theme-color" content="#0f172a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Rojmel Offline</title><style>:root{--bg:#f1f5f9;--card:#ffffff;--text:#0f172a;--muted:#64748b;--brand:#1e293b;--brand-dark:#0f172a;--brand-accent:#2563eb;--plus:#059669;--plus-bg:#ecfdf5;--minus:#dc2626;--minus-bg:#fef2f2;--view:#2563eb;--view-bg:#eff6ff;--acct:#4f46e5;--acct-bg:#eef2ff;--border:#cbd5e1;--rojmel-header:#e2e8f0;--rojmel-date:#1e293b;--rojmel-bal:#dbeafe}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;display:flex;flex-direction:column}header{background:linear-gradient(135deg,#0f172a 0%,#1e293b 60%,#1e3a5f 100%);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(15,23,42,0.22)}header h1{margin:0;font-size:20px;font-weight:700;letter-spacing:0.4px;cursor:pointer}.header-actions{display:flex;gap:8px;align-items:center}.icon-btn{background:rgba(255,255,255,0.14);border:none;color:#fff;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;cursor:pointer}main{flex:1;padding:16px;max-width:520px;width:100%;margin:0 auto;display:flex;flex-direction:column}.screen{display:none;flex-direction:column;flex:1}.screen.active{display:flex}.summary-strip{background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;box-shadow:0 2px 10px rgba(15,23,42,0.05)}.summary-item span{display:block;font-size:12px;color:var(--muted);font-weight:600}.summary-item strong{display:block;font-size:20px;margin-top:2px}.summary-item.bal strong{color:var(--minus)}.home-buttons{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center}.big-btn{border:none;border-radius:20px;padding:20px 18px;display:flex;align-items:center;gap:16px;cursor:pointer;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,0.06);transition:transform 0.08s ease}.big-btn:active{transform:scale(0.98)}.big-btn .symbol{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;flex-shrink:0}.big-btn .label{font-size:20px;font-weight:700}.big-btn .sub{font-size:13px;opacity:0.8;margin-top:3px}.btn-plus{background:var(--plus-bg);color:var(--plus);border:1.5px solid #a7f3d0}.btn-plus .symbol{background:var(--plus);color:#fff}.btn-minus{background:var(--minus-bg);color:var(--minus);border:1.5px solid #fecaca}.btn-minus .symbol{background:var(--minus);color:#fff}.btn-view{background:var(--view-bg);color:var(--view);border:1.5px solid #bfdbfe}.btn-view .symbol{background:var(--view);color:#fff;font-size:24px}.btn-acct{background:var(--acct-bg);color:var(--acct);border:1.5px solid #c7d2fe}.btn-acct .symbol{background:var(--acct);color:#fff;font-size:24px}.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px}.badge{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:14px}.badge.plus{background:var(--plus-bg);color:var(--plus)}.badge.minus{background:var(--minus-bg);color:var(--minus)}label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px;margin-top:12px}input{width:100%;padding:13px 14px;font-size:17px;border:1.5px solid var(--border);border-radius:12px;background:#fff;color:var(--text)}input:focus{outline:none;border-color:var(--brand-accent);box-shadow:0 0 0 3px rgba(37,99,235,0.12)}.autocomplete-wrap{position:relative}.autocomplete-wrap.open input{border-bottom-left-radius:0;border-bottom-right-radius:0;border-color:var(--brand-accent)}.autocomplete-list{position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid var(--brand-accent);border-top:none;border-radius:0 0 12px 12px;max-height:230px;overflow-y:auto;z-index:30;box-shadow:0 10px 24px rgba(0,0,0,0.12);display:none}.autocomplete-wrap.open .autocomplete-list{display:block}.ac-item{padding:12px 14px;font-size:15px;font-weight:600;border-top:1px solid #e2e8f0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;text-transform:uppercase}.ac-item:first-child{border-top:none}.ac-item:active,.ac-item.active{background:#eff6ff}.ac-item.ac-new{background:#eff6ff;color:#1d4ed8}.ac-tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:#dbeafe;color:#1d4ed8;flex-shrink:0}.ac-hint{font-size:12px;color:var(--muted);margin-top:5px}.primary-btn{width:100%;margin-top:12px;padding:13px;border:none;border-radius:12px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(135deg,#0f172a 0%,#1e293b 60%,#1e3a5f 100%);cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,0.22)}.primary-btn.plus,.primary-btn.minus{background:linear-gradient(135deg,#0f172a 0%,#1e293b 60%,#1e3a5f 100%)}.primary-btn:active{opacity:0.92;transform:scale(0.99)}.account-row{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-bottom:1px solid #e2e8f0;font-size:15px;font-weight:600;text-transform:uppercase;cursor:pointer;gap:8px}.account-row:last-child{border-bottom:none}.account-row:active{background:#f5f3ff}.account-row .arrow{color:var(--muted);font-size:14px;font-weight:700}.accounts-list-box{margin-top:12px;border:1px solid var(--border);border-radius:12px;max-height:400px;overflow-y:auto;background:#fff}.ledger-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.ledger-title{font-size:18px;font-weight:800;text-transform:uppercase;word-break:break-word}.small-btn{background:#ede9fe;color:var(--acct);border:none;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0}.ledger-summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}.ledger-stat{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:10px 8px;text-align:center}.ledger-stat span{display:block;font-size:11px;color:var(--muted);font-weight:700}.ledger-stat strong{display:block;font-size:15px;margin-top:3px;font-variant-numeric:tabular-nums}.ledger-stat.inc strong{color:var(--plus)}.ledger-stat.exp strong{color:var(--minus)}.ledger-sheet{border:1.5px solid #374151;border-radius:8px;overflow:hidden;background:#fff;font-size:13px}.ledger-top-head{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid #374151;font-weight:800;text-align:center;font-size:12px}.ledger-top-head .inc-h{background:var(--plus-bg);color:var(--plus);padding:7px 6px;border-right:1.5px solid #374151}.ledger-top-head .exp-h{background:var(--minus-bg);color:var(--minus);padding:7px 6px}.ledger-sub-head{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid #374151;background:#f1f5f9;font-weight:700;font-size:11px;color:#334155}.ledger-sub-cell{display:grid;grid-template-columns:1fr 1fr;border-right:1.5px solid #374151}.ledger-sub-cell:last-child{border-right:none}.ledger-sub-cell div{padding:6px 8px}.ledger-sub-cell div:first-child{border-right:1px solid #cbd5e1}.ledger-sub-cell div:last-child{text-align:right}.ledger-cols{display:grid;grid-template-columns:1fr 1fr}.ledger-col{border-right:1.5px solid #374151}.ledger-col:last-child{border-right:none}.ledger-cell-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e2e8f0;min-height:30px;align-items:center}.ledger-cell-row:last-child{border-bottom:none}.ledger-cell-row .dt{padding:6px 7px;font-size:12px;color:#334155;border-right:1px solid #e2e8f0;white-space:nowrap}.ledger-cell-row .amt{padding:6px 8px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.ledger-cell-row .amt.inc{color:var(--plus)}.ledger-cell-row .amt.exp{color:var(--minus)}.ledger-totals-row{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid #374151;background:#f8fafc;font-weight:800}.ledger-tot-cell{display:grid;grid-template-columns:1fr 1fr;border-right:1.5px solid #374151}.ledger-tot-cell:last-child{border-right:none}.ledger-tot-cell div{padding:7px 8px}.ledger-tot-cell div:first-child{font-size:11px;color:#475569;border-right:1px solid #cbd5e1}.ledger-tot-cell div:last-child{text-align:right;font-variant-numeric:tabular-nums}.ledger-diff-box{margin-top:12px;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:13px}.ledger-diff-line{display:flex;justify-content:space-between;padding:3px 0;font-weight:600}.ledger-diff-line.net{border-top:1px solid var(--border);margin-top:4px;padding-top:6px;font-weight:800;font-size:14px}.share-fab-wrap{display:flex;justify-content:flex-end;margin-top:14px}.share-wa-btn{background:#16a34a;color:#fff;border:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(22,163,74,0.28);display:inline-flex;align-items:center;gap:8px}.share-wa-btn:active{transform:scale(0.97)}.date-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.date-bar button{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:16px;font-weight:700;cursor:pointer}.date-bar input[type="date"]{flex:1;padding:9px 12px;font-size:15px;text-align:center}.rojmel-sheet{background:#fff;border:1.5px solid #374151;border-radius:8px;overflow:hidden;font-size:13px}.rojmel-top{display:grid;grid-template-columns:2fr 1fr 1fr;border-bottom:1.5px solid #374151;font-weight:700;text-align:center}.rojmel-top div{padding:8px 6px;border-right:1px solid #9ca3af}.rojmel-top div:last-child{border-right:none}.rojmel-top .title{background:var(--rojmel-header)}.rojmel-top .datelbl{background:var(--rojmel-header)}.rojmel-top .dateval{background:var(--rojmel-date);color:#fff}.rojmel-grid{display:grid;grid-template-columns:1fr 1fr}.rojmel-col{border-right:1.5px solid #374151}.rojmel-col:last-child{border-right:none}.rojmel-row{display:grid;grid-template-columns:82px 1fr;border-bottom:1px solid #d1d5db;min-height:30px;align-items:center}.rojmel-row .amt{padding:5px 6px;text-align:right;border-right:1px solid #d1d5db;font-variant-numeric:tabular-nums;font-weight:600}.rojmel-row .name{padding:5px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:uppercase}.silak-row{color:#dc2626;font-weight:700}.rojmel-totals{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid #374151;background:#d1d5db;font-weight:700}.rojmel-totals .tot-cell{display:grid;grid-template-columns:82px 1fr;border-right:1.5px solid #374151}.rojmel-totals .tot-cell:last-child{border-right:none}.rojmel-totals .amt{padding:7px 6px;text-align:right;border-right:1px solid #9ca3af}.rojmel-totals .lbl{padding:7px 6px;color:#374151}.rojmel-balance{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid #374151;font-weight:800}.rojmel-balance .bal-box{display:grid;grid-template-columns:82px 1fr;background:var(--rojmel-bal);color:#1e3a8a}.rojmel-balance .amt{padding:7px 6px;text-align:right;border-right:1px solid #d1d5db}.rojmel-balance .lbl{padding:7px 6px;text-align:center}.status-msg{margin-top:12px;font-size:13px;text-align:center;color:var(--muted)}.sync-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px;background:#f59e0b}.sync-dot.ok{background:#22c55e}.rojmel-row.editable,.ledger-cell-row.editable{cursor:pointer}.rojmel-row.editable:active,.ledger-cell-row.editable:active{background:#f1f5f9}.edit-hint{text-align:center;font-size:12px;color:var(--muted);margin-top:8px}.type-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.type-toggle button{padding:10px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-size:14px;font-weight:700;cursor:pointer;color:var(--muted)}.type-toggle button.active-plus{background:var(--plus-bg);color:var(--plus);border-color:#6ee7b7}.type-toggle button.active-minus{background:var(--minus-bg);color:var(--minus);border-color:#fca5a5}.danger-btn{width:100%;margin-top:10px;padding:13px;border:1.5px solid #fca5a5;border-radius:14px;font-size:15px;font-weight:700;color:var(--minus);background:var(--minus-bg);cursor:pointer}.header-left{display:flex;align-items:center;min-width:0;flex:1;margin-right:8px}.book-switcher-btn{background:transparent;border:none;color:#fff;padding:4px 6px 4px 0;display:inline-flex;align-items:center;gap:6px;font-size:19px;font-weight:700;letter-spacing:0.2px;cursor:pointer;max-width:100%;text-align:left}.book-switcher-btn span#activeBookName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.book-switcher-btn .caret{font-size:13px;opacity:0.85;flex-shrink:0}.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;padding:16px}.modal-overlay.open{display:flex}.books-modal{background:#ffffff;border-radius:14px;width:100%;max-width:400px;max-height:82dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,0.28);padding:16px}.books-modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.books-modal-title{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;color:#111827}.books-modal-title svg{width:22px;height:22px;color:#2196f3;flex-shrink:0}.books-edit-btn{background:#e3f2fd;color:#1976d2;border:none;border-radius:8px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}.books-edit-btn.done{background:#dbeafe;color:#1d4ed8}.books-search-wrap{position:relative;margin-bottom:8px}.books-search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#2196f3;pointer-events:none}.books-search-input{width:100%;border:1.5px solid #cbd5e1;border-radius:8px;padding:9px 12px 9px 36px;font-size:15px;outline:none;color:#111827;margin:0}.books-search-input:focus{border-color:#2196f3}.books-list{overflow-y:auto;flex:1;min-height:120px;max-height:44dvh;margin:4px 0 12px 0}.book-row{display:flex;align-items:center;justify-content:space-between;padding:13px 10px;border-bottom:1px solid #e5e7eb;font-size:16px;color:#111827;cursor:pointer;gap:8px}.book-row:last-child{border-bottom:none}.book-row.active{background:#eff6ff;font-weight:700;color:#1e40af;border-radius:8px;border-bottom-color:transparent;margin:2px 0}.book-row-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.book-row-meta{font-size:12px;color:#64748b;font-weight:500;flex-shrink:0}.book-row-check{color:#2563eb;font-weight:800;font-size:16px;flex-shrink:0}.book-row-actions{display:flex;gap:6px;flex-shrink:0}.book-mini-btn{border:none;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer}.book-mini-btn.rename{background:#e0f2fe;color:#0369a1}.book-mini-btn.del{background:#fee2e2;color:#b91c1c}.books-add-form{display:none;gap:8px;margin-bottom:10px;align-items:center}.books-add-form.open{display:flex}.books-add-form input{flex:1;margin:0;padding:10px 12px;border:1.5px solid #2196f3;border-radius:8px;font-size:15px}.books-add-form button{border:none;border-radius:8px;padding:10px 12px;font-size:14px;font-weight:700;cursor:pointer;flex-shrink:0}.books-add-form .save-acc-btn{background:#2563eb;color:#fff}.books-add-form .cancel-acc-btn{background:#e2e8f0;color:#334155}.books-add-btn{width:100%;background:#1e293b;color:#ffffff;border:none;border-radius:6px;padding:13px;font-size:16px;font-weight:600;cursor:pointer}.books-add-btn:active{background:#0f172a}.books-empty{text-align:center;color:#64748b;padding:24px 8px;font-size:14px}.done-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,0.28);backdrop-filter:blur(2px);z-index:2000;opacity:0;pointer-events:none;transition:opacity 0.18s ease}
+.done-overlay.show{opacity:1}
+.done-card{background:#fff;border-radius:20px;padding:24px 30px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 16px 40px rgba(0,0,0,0.22);transform:scale(0.8);transition:transform 0.22s cubic-bezier(0.2,1.2,0.4,1)}
+.done-overlay.show .done-card{transform:scale(1)}
+.done-circle{width:64px;height:64px;border-radius:50%;background:#059669;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(22,163,74,0.35)}
+.done-circle svg{width:36px;height:36px;stroke:#fff;stroke-width:3.6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:48;stroke-dashoffset:48}
+.done-overlay.show .done-circle svg{animation:doneTick 0.32s 0.06s ease forwards}
+.done-text{font-size:17px;font-weight:700;color:#0f172a;letter-spacing:0.2px}
+@keyframes doneTick{to{stroke-dashoffset:0}}
+#entryScreen .card{padding:12px 14px;border-radius:16px}
+.entry-top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.entry-top-row .badge{margin-bottom:0;padding:4px 10px;font-size:12px}
+#entryScreen label{margin-top:8px;margin-bottom:3px;font-size:12px}
+#entryScreen input{padding:10px 12px;font-size:16px;border-radius:10px}
+.entry-date-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.entry-date-row label{margin:0!important;flex-shrink:0;font-size:12px;color:var(--muted)}
+.entry-date-row input[type="date"]{flex:1;max-width:190px;padding:7px 10px!important;font-size:14px!important}
+#entryScreen .ac-hint{font-size:11px;margin-top:4px;line-height:1.25}
+#entryScreen .primary-btn{margin-top:10px;padding:12px;font-size:16px}
+#entryScreen .danger-btn{margin-top:8px;padding:10px;font-size:14px}
+#entryScreen .status-msg{margin-top:6px;font-size:12px}
+body.kb-open main{padding:6px 10px 10px 10px}
+body.kb-open header{padding:8px 14px}
+body.kb-open #entryScreen .card{padding:10px 12px}
+body.kb-open #entryScreen .ac-hint{display:none}
+body.kb-open #entryScreen label{margin-top:6px;margin-bottom:2px}
+body.kb-open #entryScreen input{padding:8px 10px;font-size:15px}
+body.kb-open #entryScreen .primary-btn{margin-top:8px;padding:11px;font-size:15px}
+body.kb-open #entryScreen .autocomplete-list{max-height:130px}
+.voice-home-btn{width:100%;margin-top:12px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 55%,#2563eb 100%);color:#fff;border:none;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;text-align:left;box-shadow:0 6px 16px rgba(15,23,42,0.22);transition:transform 0.08s ease}
+.voice-home-btn:active{transform:scale(0.98)}
+.voice-home-btn .mic-icon{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,0.16);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.voice-home-btn .mic-icon svg{width:24px;height:24px;fill:#fff}
+.voice-home-btn .label{font-size:17px;font-weight:700}
+.voice-home-btn .sub{font-size:12px;opacity:0.86;margin-top:2px}
+.entry-mic-btn{background:#eff6ff;color:#1d4ed8;border:1.5px solid #bfdbfe;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.entry-mic-btn:active{background:#dbeafe}
+.entry-mic-btn svg{width:14px;height:14px;fill:currentColor}
+.voice-overlay{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;background:rgba(15,23,42,0.58);backdrop-filter:blur(4px);z-index:2100;padding:12px}
+.voice-overlay.show{display:flex;animation:voiceFade .16s ease-out}
+@keyframes voiceFade{from{opacity:0}to{opacity:1}}
+@keyframes voiceSlideUp{from{transform:translateY(28px);opacity:.85}to{transform:translateY(0);opacity:1}}
+.voice-card{background:#0f172a;color:#f8fafc;border:1px solid rgba(148,163,184,0.2);border-radius:26px;padding:20px 18px 18px 18px;width:100%;max-width:410px;text-align:center;box-shadow:0 22px 54px rgba(0,0,0,0.45);animation:voiceSlideUp .2s ease-out}
+.voice-handle{width:38px;height:4px;border-radius:99px;background:rgba(148,163,184,0.35);margin:0 auto 14px auto}
+.voice-orb-wrap{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 12px auto}
+.voice-eq{display:flex;align-items:center;gap:4px;height:34px;min-width:34px;justify-content:center}
+.voice-eq span{width:4px;height:10px;border-radius:99px;background:#38bdf8;transition:height .09s ease,opacity .15s ease;opacity:.85}
+.voice-card.error .voice-eq{display:none}
+.voice-pulse{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#0ea5e9);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(56,189,248,0.5);animation:voicePulse 1.3s infinite;flex-shrink:0}
+.voice-pulse svg{width:28px;height:28px;fill:#fff}
+@keyframes voicePulse{0%{box-shadow:0 0 0 0 rgba(56,189,248,0.5)}70%{box-shadow:0 0 0 18px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+.voice-title{font-size:18px;font-weight:800;color:#f8fafc;margin-bottom:3px}
+.voice-sub{font-size:12.5px;color:#94a3b8;margin-bottom:12px}
+.voice-heard{font-size:16px;font-weight:700;color:#e2e8f0;background:rgba(30,41,59,0.92);border:1px solid rgba(148,163,184,0.18);border-radius:14px;padding:11px 13px;min-height:46px;margin-bottom:10px;word-break:break-word;line-height:1.35}
+.voice-preview{display:none;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:rgba(15,118,110,0.2);border:1px solid rgba(45,212,191,0.35);border-radius:12px;padding:8px 10px;margin-bottom:12px;font-size:13px;font-weight:700;color:#f8fafc}
+.voice-preview.show{display:flex}
+.voice-preview.out{background:rgba(153,27,27,0.24);border-color:rgba(248,113,113,0.4)}
+.vp-pill{padding:2px 8px;border-radius:99px;font-size:11px;font-weight:800;background:#16a34a;color:#fff;letter-spacing:.3px}
+.voice-preview.out .vp-pill{background:#dc2626}
+.voice-actions{display:flex;gap:10px;margin-top:4px}
+.voice-cancel-btn{flex:1;background:rgba(148,163,184,0.18);color:#e2e8f0;border:1px solid rgba(148,163,184,0.22);border-radius:13px;padding:12px 14px;font-size:14px;font-weight:700;cursor:pointer}
+.voice-done-btn{flex:1.25;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;border:none;border-radius:13px;padding:12px 14px;font-size:14px;font-weight:800;cursor:pointer}
+.voice-card.error .voice-done-btn{display:none}
+.voice-card.error .voice-pulse{background:#dc2626;animation:none;box-shadow:none}
+.voice-card.error .voice-heard{background:rgba(127,29,29,0.22);border-color:rgba(248,113,113,0.35);color:#fecaca;font-size:14px}
+.voice-apk-btn{display:none;margin-bottom:10px;width:100%;padding:11px 14px;border:none;border-radius:12px;background:#2563eb;color:#fff;font-size:14px;font-weight:700;text-decoration:none;text-align:center}
+.voice-apk-btn.show{display:block}
+</style></head><body><header><div class="header-left"><button class="book-switcher-btn" id="bookSwitcherBtn" type="button" onclick="openBooksModal()"><span id="activeBookName">Cash Book</span><span class="caret">&#9662;</span></button></div><div class="header-actions"><button class="icon-btn" id="backBtn" style="display:none" onclick="goBackInApp()">Back</button><button class="icon-btn" onclick="openScreen('settingsScreen')">Setup</button></div></header><main><!-- HOME SCREEN --><section id="homeScreen" class="screen active"><div class="summary-strip"><div class="summary-item"><span>AAJ KI SILAK</span><strong id="homeSilak">0.0</strong></div><div class="summary-item bal"><span>AAJ KA BALANCE</span><strong id="homeBalance">0.0</strong></div></div><div class="home-buttons"><button class="big-btn btn-plus" onclick="openEntry('+')"><div class="symbol">+</div><div><div class="label">CASH IN (+)</div><div class="sub">Cash aaya / Cash In entry</div></div></button><button class="big-btn btn-minus" onclick="openEntry('-')"><div class="symbol">&minus;</div><div><div class="label">CASH OUT (&minus;)</div><div class="sub">Payment / Cash Out entry</div></div></button><button class="big-btn btn-view" onclick="openView()"><div class="symbol">&#128202;</div><div><div class="label">EXPENSES VIEW</div><div class="sub">Day by Day Rojmel &amp; Silak</div></div></button><button class="big-btn btn-acct" onclick="openAccounts()"><div class="symbol">&#128210;</div><div><div class="label">ACCOUNT</div><div class="sub">Search Account &amp; Ledger (Income / Expense)</div></div></button><button class="voice-home-btn" type="button" onclick="startVoiceEntry('home')"><div class="mic-icon"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></div><div><div class="label">VOICE ENTRY (MIC)</div><div class="sub">Bolo: "cash in Nilesh 1000" ya "cash out 1000 Nilesh"</div></div></button></div><div class="status-msg" id="syncStatus"></div></section><!-- ENTRY SCREEN --><section id="entryScreen" class="screen"><div class="card"><div class="entry-top-row"><span class="badge" id="entryBadge">CASH IN (+)</span><button type="button" class="entry-mic-btn" onclick="startVoiceEntry('entry')"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg>Speak</button></div><div class="type-toggle" id="editTypeToggle" style="display:none"><button type="button" id="togglePlusBtn" onclick="setEditType('+')">CASH IN (+)</button><button type="button" id="toggleMinusBtn" onclick="setEditType('-')">CASH OUT (-)</button></div><div class="entry-date-row"><label for="entryDate">Date</label><input type="date" id="entryDate"></div><label for="entryAmount">1. Amount</label><input type="number" id="entryAmount" inputmode="decimal" placeholder="0.00" step="any"><label for="entryName">2. Party / Account Name</label><div class="autocomplete-wrap" id="acWrap"><input type="text" id="entryName" placeholder="Type name e.g. SANJAY" autocomplete="off" style="text-transform:uppercase"><div class="autocomplete-list" id="acList"></div></div><div class="ac-hint">Purane accounts A to Z list me aayenge. Naya naam likhne par alag account ban jayega.</div><button class="primary-btn" id="saveBtn" onclick="saveEntry()">Done / Save Entry</button><button class="danger-btn" id="deleteBtn" style="display:none" onclick="deleteEditingEntry()">Delete Entry</button><div class="status-msg" id="entryStatus"></div></div></section><!-- ACCOUNTS SEARCH SCREEN --><section id="accountsScreen" class="screen"><div class="card"><h3 style="margin-top:0;margin-bottom:8px">Account Search</h3><input type="text" id="accountSearch" placeholder="Account naam likhein..." oninput="renderAccountsList()" style="text-transform:uppercase"><div class="accounts-list-box" id="accountsListBox"></div><div class="status-msg" id="accountsCountMsg"></div></div></section><!-- ACCOUNT LEDGER SCREEN --><section id="ledgerScreen" class="screen"><div class="card"><div class="ledger-header"><div class="ledger-title" id="ledgerAccountTitle">ACCOUNT</div><button class="small-btn" onclick="openAccounts()">All Accounts</button></div><div class="ledger-sheet"><div class="ledger-top-head"><div class="inc-h">INCOME (+)</div><div class="exp-h">EXPENSE (&minus;)</div></div><div class="ledger-sub-head"><div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div><div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div></div><div class="ledger-cols"><div class="ledger-col" id="ledgerIncCol"></div><div class="ledger-col" id="ledgerExpCol"></div></div><div class="ledger-totals-row"><div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalInc" style="color:var(--plus)">0.0</div></div><div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalExp" style="color:var(--minus)">0.0</div></div></div></div><div class="edit-hint">Kisi bhi entry par tap karke Edit ya Delete karein</div><div class="ledger-diff-box"><div class="ledger-diff-line"><span>Total Income (+)</span><span id="ledgerSumInc" style="color:var(--plus)">0.0</span></div><div class="ledger-diff-line"><span>Total Expense (&minus;)</span><span id="ledgerSumExp" style="color:var(--minus)">0.0</span></div><div class="ledger-diff-line net"><span>Balance / Difference</span><span id="ledgerNetBal">0.0</span></div></div><div class="share-fab-wrap"><button class="share-wa-btn" onclick="shareLedgerWhatsApp()">&#128228; WhatsApp Share</button></div></div></section><!-- EXPENSES VIEW SCREEN --><section id="viewScreen" class="screen"><div class="date-bar"><button onclick="shiftDate(-1)">&lt;</button><input type="date" id="viewDate" onchange="renderRojmel()"><button onclick="shiftDate(1)">&gt;</button></div><div class="rojmel-sheet"><div class="rojmel-top"><div class="title">ROJMEL</div><div class="datelbl">DATE</div><div class="dateval" id="rojmelDateLabel">--/--/--</div></div><div class="rojmel-grid"><div class="rojmel-col" id="plusCol"></div><div class="rojmel-col" id="minusCol"></div></div><div class="rojmel-totals"><div class="tot-cell"><div class="amt" id="totalPlus">0.0</div><div class="lbl">TOTAL +</div></div><div class="tot-cell"><div class="amt" id="totalMinus">0.0</div><div class="lbl">TOTAL &minus;</div></div></div><div class="rojmel-balance"><div></div><div class="bal-box"><div class="amt" id="closingBalance">0.0</div><div class="lbl">BALANCE</div></div></div></div><div class="edit-hint">Kisi bhi entry par double tap karke Edit ya Delete karein</div><div class="status-msg" id="viewStatus"></div></section><!-- SETUP SCREEN --><section id="settingsScreen" class="screen"><div class="card"><h3 style="margin-top:0">Setup (<span id="settingsBookLabel">Cash Book</span>)</h3><label for="openingSilakInput">Starting Opening Silak (Optional)</label><input type="number" id="openingSilakInput" inputmode="decimal" placeholder="0" step="any"><button class="primary-btn" onclick="saveSettings()">Save Setup</button><div style="margin-top:12px;font-size:12px;color:#64748b;text-align:center">100% Offline Mode &bull; Saara data sirf is phone me save rehta hai.</div><div class="status-msg" id="settingsStatus"></div></div></section></main><!-- ACCOUNTS (BOOKS) SWITCHER MODAL --><div class="modal-overlay" id="booksModalOverlay" onclick="if (event.target === this) closeBooksModal()"><div class="books-modal" role="dialog" aria-modal="true" aria-labelledby="booksModalTitle"><div class="books-modal-head"><div class="books-modal-title" id="booksModalTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v1a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9"/><path d="M5 12v8h14v-8"/><path d="M9 20v-4h6v4"/></svg><span>Accounts</span></div><button type="button" class="books-edit-btn" id="booksEditToggleBtn" onclick="toggleBooksEditMode()">&#9998; Edit</button></div><div class="books-search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" class="books-search-input" id="booksSearchInput" placeholder="Search account..." oninput="renderBooksList()"></div><div class="books-list" id="booksList"></div><div class="books-add-form" id="booksInlineForm"><input type="text" id="booksInlineInput" placeholder="Account name..." maxlength="40"><button type="button" class="save-acc-btn" onclick="submitBookInlineForm()">Save</button><button type="button" class="cancel-acc-btn" onclick="cancelBookInlineForm()">Cancel</button></div><button type="button" class="books-add-btn" id="booksAddBtn" onclick="showAddBookForm()">Add Account</button></div></div>
+<div class="done-overlay" id="doneOverlay" aria-live="polite"><div class="done-card"><div class="done-circle"><svg viewBox="0 0 36 36"><path d="M8 19l6.5 6.5L28 11"/></svg></div><div class="done-text" id="doneOverlayText">Done!</div></div></div><div class="voice-overlay" id="voiceOverlay" aria-live="polite"><div class="voice-card"><div class="voice-handle"></div><div class="voice-orb-wrap"><div class="voice-eq" id="voiceEqL"><span></span><span></span><span></span></div><div class="voice-pulse"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></div><div class="voice-eq" id="voiceEqR"><span></span><span></span><span></span></div></div><div class="voice-title" id="voiceTitle">Sun raha hu...</div><div class="voice-sub" id="voiceSub">Bolo: "cash in 5000 Ramesh" ya "500 petrol kharch"</div><div class="voice-heard" id="voiceHeard">Boliye...</div><div class="voice-preview" id="voicePreview"><span class="vp-pill" id="vpType">CASH IN</span><span id="vpAmt">₹0</span><span id="vpName">Party</span></div><a class="voice-apk-btn" id="voiceApkBtn" href="https://ritakanjani-commits.github.io/rojmel/Rojmel-Offline.apk">Naya APK Download Karein</a><div class="voice-actions"><button type="button" class="voice-cancel-btn" id="voiceCloseBtn" onclick="stopVoiceEntry()">Cancel</button><button type="button" class="voice-done-btn" id="voiceDoneBtn" onclick="finishVoiceEntry()">Stop &amp; Done</button></div></div></div><script>
+const STORAGE_KEY = "rojmel_entries_v1";
+const ACCOUNTS_KEY = "rojmel_accounts_v1";
+const SILAK_KEY = "rojmel_base_silak";
+const BOOKS_KEY = "rojmel_books_v1";
+const ACTIVE_BOOK_KEY = "rojmel_active_book_v1";
+const DEFAULT_BOOK_ID = "default";
+let currentType = "+";
+let editingIndex = -1;
+let editReturnScreen = "homeScreen";
+let booksEditMode = false;
+let booksFormMode = null; // "add" | "rename"
+let renamingBookId = null;
+function getBooks() {
+try {
+const arr = JSON.parse(localStorage.getItem(BOOKS_KEY) || "[]");
+if (Array.isArray(arr) && arr.length > 0) return arr;
+} catch (e) {}
+return [{ id: DEFAULT_BOOK_ID, name: "Cash Book" }];
+}
+function saveBooks(list) {
+localStorage.setItem(BOOKS_KEY, JSON.stringify(list));
+}
+function getActiveBookId() {
+const id = localStorage.getItem(ACTIVE_BOOK_KEY) || DEFAULT_BOOK_ID;
+const books = getBooks();
+if (books.some(b => b.id === id)) return id;
+return books[0].id;
+}
+function getActiveBook() {
+const id = getActiveBookId();
+return getBooks().find(b => b.id === id) || { id: DEFAULT_BOOK_ID, name: "Cash Book" };
+}
+function isDefaultBook() {
+return getActiveBookId() === DEFAULT_BOOK_ID;
+}
+function entriesStorageKey() {
+const id = getActiveBookId();
+return id === DEFAULT_BOOK_ID ? STORAGE_KEY : `${STORAGE_KEY}_${id}`;
+}
+function accountsStorageKey() {
+const id = getActiveBookId();
+return id === DEFAULT_BOOK_ID ? ACCOUNTS_KEY : `${ACCOUNTS_KEY}_${id}`;
+}
+function silakStorageKey() {
+const id = getActiveBookId();
+return id === DEFAULT_BOOK_ID ? SILAK_KEY : `${SILAK_KEY}_${id}`;
+}
+function updateHeaderBookName() {
+const book = getActiveBook();
+const el = document.getElementById("activeBookName");
+if (el) el.textContent = book.name;
+const lbl = document.getElementById("settingsBookLabel");
+if (lbl) lbl.textContent = book.name;
+}
+let navApplyingPop = false;
+let doneOverlayTimer = null;
+function triggerMildVibrate(ms) {
+const d = ms || 45;
+try {
+if (window.RojmelNative && typeof window.RojmelNative.vibrate === "function") {
+window.RojmelNative.vibrate(d);
+return;
+}
+} catch (e) {}
+try {
+if (navigator && typeof navigator.vibrate === "function") navigator.vibrate(d);
+} catch (e) {}
+}
+function showDoneFeedback(label) {
+const el = document.getElementById("doneOverlay");
+const txt = document.getElementById("doneOverlayText");
+if (txt) txt.textContent = label || "Done!";
+if (el) {
+el.classList.remove("show");
+void el.offsetWidth;
+el.classList.add("show");
+if (doneOverlayTimer) clearTimeout(doneOverlayTimer);
+doneOverlayTimer = setTimeout(() => el.classList.remove("show"), 950);
+}
+triggerMildVibrate(45);
+}
+function getActiveScreenId() {
+const active = document.querySelector(".screen.active");
+return active ? active.id : "homeScreen";
+}
+function syncHistoryState(screenId, modalOpen) {
+if (navApplyingPop) return;
+try {
+const st = history.state || {};
+if (st.screen === screenId && !!st.modal === !!modalOpen) return;
+history.pushState({ screen: screenId, modal: !!modalOpen }, "", modalOpen ? "#accounts-modal" : ("#" + screenId));
+} catch (e) {}
+}
+function goBackInApp() {
+const modal = document.getElementById("booksModalOverlay");
+if (modal && modal.classList.contains("open")) {
+closeBooksModal();
+return true;
+}
+const cur = getActiveScreenId();
+if (cur === "entryScreen") {
+if (editingIndex >= 0) {
+finishEditNavigation();
+} else {
+goHome();
+}
+return true;
+}
+if (cur === "ledgerScreen") {
+openAccounts();
+return true;
+}
+if (cur !== "homeScreen") {
+goHome();
+return true;
+}
+return false;
+}
+window.handleAppBack = function () {
+return goBackInApp();
+};
+window.addEventListener("popstate", (e) => {
+const st = e.state || { screen: "homeScreen", modal: false };
+const modal = document.getElementById("booksModalOverlay");
+navApplyingPop = true;
+try {
+if (st.modal) {
+if (modal && !modal.classList.contains("open")) openBooksModal();
+} else {
+if (modal && modal.classList.contains("open")) {
+cancelBookInlineForm();
+modal.classList.remove("open");
+}
+const target = st.screen || "homeScreen";
+closeAutocomplete();
+if (target === "homeScreen") {
+updateHomeSummary();
+openScreen("homeScreen");
+} else if (target === "viewScreen") {
+renderRojmel();
+openScreen("viewScreen");
+} else if (target === "accountsScreen") {
+renderAccountsList();
+openScreen("accountsScreen");
+} else if (target === "ledgerScreen" && currentLedgerAccount) {
+openScreen("ledgerScreen");
+} else {
+openScreen(target);
+}
+}
+} finally {
+navApplyingPop = false;
+}
+});
+function openBooksModal() {
+booksEditMode = false;
+cancelBookInlineForm();
+document.getElementById("booksSearchInput").value = "";
+const editBtn = document.getElementById("booksEditToggleBtn");
+editBtn.classList.remove("done");
+editBtn.innerHTML = "&#9998; Edit";
+renderBooksList();
+document.getElementById("booksModalOverlay").classList.add("open");
+syncHistoryState(getActiveScreenId(), true);
+}
+function closeBooksModal() {
+cancelBookInlineForm();
+document.getElementById("booksModalOverlay").classList.remove("open");
+if (!navApplyingPop && history.state && history.state.modal) {
+try { history.back(); } catch (e) {}
+}
+}
+function toggleBooksEditMode() {
+booksEditMode = !booksEditMode;
+cancelBookInlineForm();
+const editBtn = document.getElementById("booksEditToggleBtn");
+if (booksEditMode) {
+editBtn.classList.add("done");
+editBtn.textContent = "Done";
+} else {
+editBtn.classList.remove("done");
+editBtn.innerHTML = "&#9998; Edit";
+}
+renderBooksList();
+}
+function renderBooksList() {
+const q = String(document.getElementById("booksSearchInput").value || "").trim().toLowerCase();
+const books = getBooks();
+const activeId = getActiveBookId();
+const filtered = q ? books.filter(b => b.name.toLowerCase().includes(q)) : books;
+const listEl = document.getElementById("booksList");
+listEl.innerHTML = "";
+if (filtered.length === 0) {
+listEl.innerHTML = '<div class="books-empty">Koi account nahi mila</div>';
+return;
+}
+filtered.forEach(book => {
+const row = document.createElement("div");
+row.className = "book-row" + (!booksEditMode && book.id === activeId ? " active" : "");
+const nameSpan = document.createElement("span");
+nameSpan.className = "book-row-name";
+nameSpan.textContent = book.name;
+row.appendChild(nameSpan);
+if (booksEditMode) {
+const actions = document.createElement("div");
+actions.className = "book-row-actions";
+const renameBtn = document.createElement("button");
+renameBtn.type = "button";
+renameBtn.className = "book-mini-btn rename";
+renameBtn.textContent = "Rename";
+renameBtn.addEventListener("click", (e) => {
+e.stopPropagation();
+showRenameBookForm(book.id, book.name);
+});
+actions.appendChild(renameBtn);
+if (book.id !== DEFAULT_BOOK_ID && books.length > 1) {
+const delBtn = document.createElement("button");
+delBtn.type = "button";
+delBtn.className = "book-mini-btn del";
+delBtn.textContent = "Delete";
+delBtn.addEventListener("click", (e) => {
+e.stopPropagation();
+deleteBook(book.id, book.name);
+});
+actions.appendChild(delBtn);
+}
+row.appendChild(actions);
+} else {
+if (book.id === activeId) {
+const chk = document.createElement("span");
+chk.className = "book-row-check";
+chk.textContent = "✓";
+row.appendChild(chk);
+}
+row.addEventListener("click", () => switchBook(book.id));
+}
+listEl.appendChild(row);
+});
+}
+function switchBook(id) {
+localStorage.setItem(ACTIVE_BOOK_KEY, id);
+updateHeaderBookName();
+closeBooksModal();
+currentLedgerAccount = "";
+goHome();
+}
+function showAddBookForm() {
+booksFormMode = "add";
+renamingBookId = null;
+const form = document.getElementById("booksInlineForm");
+const input = document.getElementById("booksInlineInput");
+input.value = "";
+input.placeholder = "New account name...";
+form.classList.add("open");
+document.getElementById("booksAddBtn").style.display = "none";
+setTimeout(() => input.focus(), 60);
+}
+function showRenameBookForm(id, currentName) {
+booksFormMode = "rename";
+renamingBookId = id;
+const form = document.getElementById("booksInlineForm");
+const input = document.getElementById("booksInlineInput");
+input.value = currentName;
+input.placeholder = "Rename account...";
+form.classList.add("open");
+document.getElementById("booksAddBtn").style.display = "none";
+setTimeout(() => { input.focus(); input.select(); }, 60);
+}
+function cancelBookInlineForm() {
+booksFormMode = null;
+renamingBookId = null;
+const form = document.getElementById("booksInlineForm");
+if (form) form.classList.remove("open");
+const addBtn = document.getElementById("booksAddBtn");
+if (addBtn) addBtn.style.display = "block";
+}
+function submitBookInlineForm() {
+const input = document.getElementById("booksInlineInput");
+const name = String(input.value || "").trim().replace(/\s+/g, " ");
+if (!name) return;
+const books = getBooks();
+if (booksFormMode === "add") {
+const newBook = { id: "book_" + Date.now(), name };
+books.push(newBook);
+saveBooks(books);
+cancelBookInlineForm();
+switchBook(newBook.id);
+return;
+}
+if (booksFormMode === "rename" && renamingBookId) {
+const idx = books.findIndex(b => b.id === renamingBookId);
+if (idx >= 0) {
+books[idx].name = name;
+saveBooks(books);
+updateHeaderBookName();
+}
+cancelBookInlineForm();
+renderBooksList();
+}
+}
+function deleteBook(id, name) {
+if (id === DEFAULT_BOOK_ID) return;
+if (!confirm(`"${name}" account aur uski saari entries delete karni hain?`)) return;
+const books = getBooks().filter(b => b.id !== id);
+saveBooks(books);
+localStorage.removeItem(`${STORAGE_KEY}_${id}`);
+localStorage.removeItem(`${ACCOUNTS_KEY}_${id}`);
+localStorage.removeItem(`${SILAK_KEY}_${id}`);
+if (getActiveBookId() === id) {
+localStorage.setItem(ACTIVE_BOOK_KEY, DEFAULT_BOOK_ID);
+}
+updateHeaderBookName();
+updateHomeSummary();
+renderBooksList();
+}
+function escapeHTML(str) {
+return String(str || "")
+.replace(/&/g, "&amp;")
+.replace(/</g, "&lt;")
+.replace(/>/g, "&gt;")
+.replace(/"/g, "&quot;");
+}
+function normalizeName(name) {
+return String(name || "").trim().replace(/\s+/g, " ").toUpperCase();
+}
+function todayISO() {
+const d = new Date();
+const off = d.getTimezoneOffset();
+const local = new Date(d.getTime() - off * 60000);
+return local.toISOString().slice(0, 10);
+}
+function formatShortDate(iso) {
+if (!iso || !iso.includes("-")) return iso || "";
+const [y, m, d] = iso.split("-");
+return `${d}/${m}/${y.slice(2)}`;
+}
+function getEntries() {
+try { return JSON.parse(localStorage.getItem(entriesStorageKey()) || "[]"); }
+catch { return []; }
+}
+function setEntries(list) {
+localStorage.setItem(entriesStorageKey(), JSON.stringify(list));
+rebuildAccountsFromEntries(list);
+}
+function getStoredAccounts() {
+try {
+const arr = JSON.parse(localStorage.getItem(accountsStorageKey()) || "[]");
+return Array.isArray(arr) ? arr : [];
+} catch { return []; }
+}
+function setStoredAccounts(list) {
+const unique = [...new Set(list.map(normalizeName).filter(Boolean))];
+unique.sort((a, b) => a.localeCompare(b));
+localStorage.setItem(accountsStorageKey(), JSON.stringify(unique));
+return unique;
+}
+function getAllAccounts() {
+const stored = getStoredAccounts();
+const fromEntries = getEntries().map(e => normalizeName(e.detail)).filter(Boolean);
+const merged = [...new Set([...stored, ...fromEntries])];
+merged.sort((a, b) => a.localeCompare(b));
+return merged;
+}
+function addAccount(name) {
+const clean = normalizeName(name);
+if (!clean) return getAllAccounts();
+const current = getAllAccounts();
+if (!current.includes(clean)) {
+current.push(clean);
+}
+return setStoredAccounts(current);
+}
+function rebuildAccountsFromEntries(entries) {
+const current = getStoredAccounts();
+const fromEntries = (entries || []).map(e => normalizeName(e.detail)).filter(Boolean);
+return setStoredAccounts([...current, ...fromEntries]);
+}
+function getBaseSilak() {
+return parseFloat(localStorage.getItem(silakStorageKey()) || "0") || 0;
+}
+function computeDaySummary(targetIso) {
+const entries = getEntries().map((e, idx) => ({ ...e, _idx: idx })).sort((a, b) => a.date.localeCompare(b.date));
+let silak = getBaseSilak();
+const datesBefore = [...new Set(entries.filter(e => e.date < targetIso).map(e => e.date))].sort();
+for (const dt of datesBefore) {
+const dayItems = entries.filter(e => e.date === dt);
+const p = dayItems.filter(e => e.type === "+").reduce((s, e) => s + Number(e.amount), 0);
+const m = dayItems.filter(e => e.type === "-").reduce((s, e) => s + Number(e.amount), 0);
+silak = silak + p - m;
+}
+const todayItems = entries.filter(e => e.date === targetIso);
+const plusItems = todayItems.filter(e => e.type === "+");
+const minusItems = todayItems.filter(e => e.type === "-");
+const totalPlus = silak + plusItems.reduce((s, e) => s + Number(e.amount), 0);
+const totalMinus = minusItems.reduce((s, e) => s + Number(e.amount), 0);
+const balance = totalPlus - totalMinus;
+return { silak, plusItems, minusItems, totalPlus, totalMinus, balance };
+}
+function updateHomeSummary() {
+const today = todayISO();
+const s = computeDaySummary(today);
+document.getElementById("homeSilak").textContent = s.silak.toFixed(1);
+document.getElementById("homeBalance").textContent = s.balance.toFixed(1);
+const el = document.getElementById("syncStatus");
+if (el) {
+el.innerHTML = '<span class="sync-dot ok"></span>Offline mode (data phone me save hai)';
+}
+}
+function openScreen(id) {
+document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.getElementById("backBtn").style.display = id === "homeScreen" ? "none" : "inline-block";
+if (!navApplyingPop) {
+if (id === "homeScreen") {
+try { history.replaceState({ screen: "homeScreen", modal: false }, "", "#homeScreen"); } catch (e) {}
+} else {
+syncHistoryState(id, false);
+}
+}
+if (id === "settingsScreen") {
+document.getElementById("openingSilakInput").value = getBaseSilak() || "";
+}
+}
+function goHome() {
+closeAutocomplete();
+updateHomeSummary();
+openScreen("homeScreen");
+}
+function applyEntryTypeUI(type, isEdit) {
+currentType = type;
+const badge = document.getElementById("entryBadge");
+const btn = document.getElementById("saveBtn");
+if (type === "+") {
+badge.textContent = isEdit ? "EDIT CASH IN (+)" : "CASH IN (+)";
+badge.className = "badge plus";
+btn.className = "primary-btn plus";
+} else {
+badge.textContent = isEdit ? "EDIT CASH OUT (-)" : "CASH OUT (-)";
+badge.className = "badge minus";
+btn.className = "primary-btn minus";
+}
+document.getElementById("togglePlusBtn").className = type === "+" ? "active-plus" : "";
+document.getElementById("toggleMinusBtn").className = type === "-" ? "active-minus" : "";
+}
+function setEditType(type) {
+applyEntryTypeUI(type, true);
+}
+let isSavingEntry = false;
+let isDeletingEntry = false;
+function resetSaveBtnState(label) {
+isSavingEntry = false;
+const btn = document.getElementById("saveBtn");
+if (btn) {
+btn.disabled = false;
+btn.style.opacity = "";
+if (label) btn.textContent = label;
+}
+}
+function openEntry(type) {
+resetSaveBtnState("Done / Save Entry");
+editingIndex = -1;
+editReturnScreen = "homeScreen";
+document.getElementById("editTypeToggle").style.display = "none";
+document.getElementById("deleteBtn").style.display = "none";
+document.getElementById("saveBtn").textContent = "Done / Save Entry";
+document.getElementById("entryDate").value = todayISO();
+document.getElementById("entryName").value = "";
+document.getElementById("entryAmount").value = "";
+document.getElementById("entryStatus").textContent = "";
+applyEntryTypeUI(type, false);
+openScreen("entryScreen");
+setTimeout(() => {
+closeAutocomplete();
+document.getElementById("entryAmount").focus();
+}, 100);
+}
+function openEditEntry(idx, returnScreen) {
+resetSaveBtnState("Update Entry");
+isDeletingEntry = false;
+const list = getEntries();
+const entry = list[idx];
+if (!entry) return;
+editingIndex = idx;
+editReturnScreen = returnScreen || "viewScreen";
+document.getElementById("editTypeToggle").style.display = "grid";
+document.getElementById("deleteBtn").style.display = "block";
+document.getElementById("saveBtn").textContent = "Update Entry";
+document.getElementById("entryDate").value = entry.date || todayISO();
+document.getElementById("entryName").value = entry.detail || "";
+document.getElementById("entryAmount").value = entry.amount || "";
+document.getElementById("entryStatus").textContent = "";
+applyEntryTypeUI(entry.type === "-" ? "-" : "+", true);
+openScreen("entryScreen");
+}
+function finishEditNavigation() {
+closeAutocomplete();
+updateHomeSummary();
+if (editReturnScreen === "viewScreen") {
+renderRojmel();
+openScreen("viewScreen");
+} else if (editReturnScreen === "ledgerScreen" && currentLedgerAccount) {
+openLedger(currentLedgerAccount);
+} else {
+goHome();
+}
+}
+/* Autocomplete Logic */
+function closeAutocomplete() {
+document.getElementById("acWrap").classList.remove("open");
+}
+function selectAccount(name) {
+const input = document.getElementById("entryName");
+input.value = name;
+closeAutocomplete();
+document.getElementById("saveBtn").focus();
+}
+function renderAutocomplete() {
+const wrap = document.getElementById("acWrap");
+const listEl = document.getElementById("acList");
+const raw = document.getElementById("entryName").value;
+const q = normalizeName(raw);
+const accounts = getAllAccounts();
+const matches = q
+? accounts.filter(acc => acc.includes(q))
+: accounts;
+listEl.innerHTML = "";
+matches.forEach(acc => {
+const item = document.createElement("div");
+item.className = "ac-item";
+item.innerHTML = `<span>${escapeHTML(acc)}</span>`;
+item.addEventListener("pointerdown", (e) => {
+e.preventDefault();
+selectAccount(acc);
+});
+listEl.appendChild(item);
+});
+if (q && !accounts.includes(q)) {
+const newItem = document.createElement("div");
+newItem.className = "ac-item ac-new";
+newItem.innerHTML = `<span>+ ${escapeHTML(q)}</span><span class="ac-tag">NEW ACCOUNT</span>`;
+newItem.addEventListener("pointerdown", (e) => {
+e.preventDefault();
+addAccount(q);
+selectAccount(q);
+});
+listEl.appendChild(newItem);
+}
+if (listEl.children.length > 0) {
+wrap.classList.add("open");
+} else {
+wrap.classList.remove("open");
+}
+}
+document.getElementById("entryName").addEventListener("input", renderAutocomplete);
+document.getElementById("entryName").addEventListener("focus", renderAutocomplete);
+document.getElementById("entryName").addEventListener("blur", () => {
+setTimeout(closeAutocomplete, 140);
+});
+document.getElementById("entryAmount").addEventListener("keydown", (e) => {
+if (e.key === "Enter") {
+e.preventDefault();
+document.getElementById("entryName").focus();
+}
+});
+document.getElementById("entryName").addEventListener("keydown", (e) => {
+if (e.key === "Enter") {
+e.preventDefault();
+const q = normalizeName(e.target.value);
+if (q) addAccount(q);
+closeAutocomplete();
+saveEntry();
+}
+});
+/* Accounts & Ledger Screen */
+function openAccounts() {
+document.getElementById("accountSearch").value = "";
+renderAccountsList();
+openScreen("accountsScreen");
+setTimeout(() => document.getElementById("accountSearch").focus(), 100);
+}
+function renderAccountsList() {
+const q = normalizeName(document.getElementById("accountSearch").value);
+const all = getAllAccounts();
+const filtered = q ? all.filter(a => a.includes(q)) : all;
+const box = document.getElementById("accountsListBox");
+box.innerHTML = "";
+if (filtered.length === 0) {
+box.innerHTML = '<div class="account-row" style="color:var(--muted);justify-content:center;cursor:default">Koi account nahi mila</div>';
+} else {
+filtered.forEach(acc => {
+const row = document.createElement("div");
+row.className = "account-row";
+row.innerHTML = `<span>${escapeHTML(acc)}</span><span class="arrow">Ledger &gt;</span>`;
+row.addEventListener("click", () => openLedger(acc));
+box.appendChild(row);
+});
+}
+document.getElementById("accountsCountMsg").textContent = `Total Accounts: ${all.length} (Tap to open ledger)`;
+}
+document.getElementById("accountSearch").addEventListener("keydown", (e) => {
+if (e.key === "Enter") {
+e.preventDefault();
+const q = normalizeName(e.target.value);
+const all = getAllAccounts();
+const exact = all.find(a => a === q);
+if (exact) {
+openLedger(exact);
+} else {
+const first = all.find(a => a.includes(q));
+if (first) openLedger(first);
+}
+}
+});
+let currentLedgerAccount = "";
+function openLedger(accountName) {
+const clean = normalizeName(accountName);
+currentLedgerAccount = clean;
+const entries = getEntries()
+.map((e, idx) => ({ ...e, _idx: idx }))
+.filter(e => normalizeName(e.detail) === clean)
+.sort((a, b) => a.date.localeCompare(b.date) || ((a.id || 0) - (b.id || 0)));
+const incItems = entries.filter(e => e.type === "+");
+const expItems = entries.filter(e => e.type === "-");
+const totalInc = incItems.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+const totalExp = expItems.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+const net = totalInc - totalExp;
+document.getElementById("ledgerAccountTitle").textContent = clean;
+document.getElementById("ledgerTotalInc").textContent = totalInc.toFixed(1);
+document.getElementById("ledgerTotalExp").textContent = totalExp.toFixed(1);
+document.getElementById("ledgerSumInc").textContent = totalInc.toFixed(1);
+document.getElementById("ledgerSumExp").textContent = totalExp.toFixed(1);
+const netEl = document.getElementById("ledgerNetBal");
+netEl.textContent = net.toFixed(1);
+netEl.style.color = net >= 0 ? "var(--plus)" : "var(--minus)";
+const incCol = document.getElementById("ledgerIncCol");
+const expCol = document.getElementById("ledgerExpCol");
+incCol.innerHTML = "";
+expCol.innerHTML = "";
+const rowCount = Math.max(incItems.length, expItems.length, 6);
+for (let i = 0; i < rowCount; i++) {
+const inc = incItems[i];
+const exp = expItems[i];
+const incRow = document.createElement("div");
+incRow.className = "ledger-cell-row" + (inc ? " editable" : "");
+incRow.innerHTML = `<div class="dt">${inc ? escapeHTML(formatShortDate(inc.date)) : ""}</div><div class="amt inc">${inc ? Number(inc.amount).toFixed(1) : ""}</div>`;
+if (inc) incRow.addEventListener("click", () => openEditEntry(inc._idx, "ledgerScreen"));
+incCol.appendChild(incRow);
+const expRow = document.createElement("div");
+expRow.className = "ledger-cell-row" + (exp ? " editable" : "");
+expRow.innerHTML = `<div class="dt">${exp ? escapeHTML(formatShortDate(exp.date)) : ""}</div><div class="amt exp">${exp ? Number(exp.amount).toFixed(1) : ""}</div>`;
+if (exp) expRow.addEventListener("click", () => openEditEntry(exp._idx, "ledgerScreen"));
+expCol.appendChild(expRow);
+}
+openScreen("ledgerScreen");
+}
+function shareLedgerWhatsApp() {
+if (!currentLedgerAccount) return;
+const clean = currentLedgerAccount;
+const entries = getEntries()
+.filter(e => normalizeName(e.detail) === clean)
+.sort((a, b) => a.date.localeCompare(b.date) || (a.id - b.id));
+const incItems = entries.filter(e => e.type === "+");
+const expItems = entries.filter(e => e.type === "-");
+const totalInc = incItems.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+const totalExp = expItems.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+const net = totalInc - totalExp;
+const bookLabel = isDefaultBook() ? "" : ` (${getActiveBook().name})`;
+let lines = [`*PARTY LEDGER: ${clean}${bookLabel}*`, ""];
+lines.push("*INCOME (+)*");
+if (incItems.length === 0) {
+lines.push("No income entries");
+} else {
+incItems.forEach(e => lines.push(`${formatShortDate(e.date)} : ${Number(e.amount).toFixed(1)}`));
+}
+lines.push(`Total Income: ${totalInc.toFixed(1)}`, "");
+lines.push("*EXPENSE (-)*");
+if (expItems.length === 0) {
+lines.push("No expense entries");
+} else {
+expItems.forEach(e => lines.push(`${formatShortDate(e.date)} : ${Number(e.amount).toFixed(1)}`));
+}
+lines.push(`Total Expense: ${totalExp.toFixed(1)}`, "");
+lines.push(`*Balance: ${net.toFixed(1)}*`);
+const text = encodeURIComponent(lines.join("\n"));
+window.open("https://wa.me/?text=" + text, "_blank");
+}
+async function saveEntry() {
+if (isSavingEntry) return;
+const date = document.getElementById("entryDate").value || todayISO();
+const detail = normalizeName(document.getElementById("entryName").value);
+const amount = parseFloat(document.getElementById("entryAmount").value);
+const status = document.getElementById("entryStatus");
+if (!detail || isNaN(amount) || amount <= 0) {
+status.textContent = "Party naam aur sahi amount daalein.";
+return;
+}
+isSavingEntry = true;
+const saveBtn = document.getElementById("saveBtn");
+if (saveBtn) {
+saveBtn.disabled = true;
+saveBtn.style.opacity = "0.6";
+saveBtn.textContent = "Saving...";
+}
+try {
+if (document.activeElement && typeof document.activeElement.blur === "function") {
+document.activeElement.blur();
+}
+} catch (e) {}
+addAccount(detail);
+const list = getEntries();
+if (editingIndex >= 0 && list[editingIndex]) {
+const oldEntry = list[editingIndex];
+const updated = {
+...oldEntry,
+date,
+type: currentType,
+detail,
+amount,
+timestamp: new Date().toISOString()
+};
+list[editingIndex] = updated;
+setEntries(list);
+status.textContent = "Entry update ho gayi!";
+showDoneFeedback("Entry Updated!");
+if (editReturnScreen === "ledgerScreen") currentLedgerAccount = detail;
+setTimeout(() => {
+resetSaveBtnState("Done / Save Entry");
+finishEditNavigation();
+}, 450);
+return;
+}
+const entry = {
+id: Date.now() + "-" + Math.floor(Math.random() * 10000),
+date,
+type: currentType,
+detail,
+amount,
+timestamp: new Date().toISOString()
+};
+list.push(entry);
+setEntries(list);
+status.textContent = "Save ho gaya!";
+showDoneFeedback(currentType === "+" ? "Cash In Done!" : "Cash Out Done!");
+setTimeout(() => {
+resetSaveBtnState("Done / Save Entry");
+goHome();
+}, 450);
+}
+async function deleteEditingEntry() {
+if (isDeletingEntry) return;
+const list = getEntries();
+if (editingIndex < 0 || !list[editingIndex]) return;
+if (!confirm("Kya aap ye entry delete karna chahte hain?")) return;
+isDeletingEntry = true;
+const delBtn = document.getElementById("deleteBtn");
+if (delBtn) delBtn.disabled = true;
+const removed = list.splice(editingIndex, 1)[0];
+setEntries(list);
+const status = document.getElementById("entryStatus");
+status.textContent = "Entry delete ho gayi!";
+setTimeout(() => {
+isDeletingEntry = false;
+if (delBtn) delBtn.disabled = false;
+finishEditNavigation();
+}, 300);
+}
+function openView() {
+document.getElementById("viewDate").value = todayISO();
+renderRojmel();
+openScreen("viewScreen");
+}
+function onDoubleTap(el, fn) {
+let lastTap = 0;
+el.addEventListener("click", () => {
+const now = Date.now();
+if (now - lastTap < 350) {
+lastTap = 0;
+fn();
+} else {
+lastTap = now;
+}
+});
+}
+function shiftDate(days) {
+const el = document.getElementById("viewDate");
+const cur = el.value || todayISO();
+const parts = cur.split("-").map(Number);
+const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + days));
+el.value = d.toISOString().slice(0, 10);
+renderRojmel();
+}
+function renderRojmel() {
+const iso = document.getElementById("viewDate").value || todayISO();
+document.getElementById("rojmelDateLabel").textContent = formatShortDate(iso);
+const s = computeDaySummary(iso);
+const plusCol = document.getElementById("plusCol");
+const minusCol = document.getElementById("minusCol");
+plusCol.innerHTML = "";
+minusCol.innerHTML = "";
+const leftRows = [{ amt: s.silak.toFixed(1), name: "SILAK", isSilak: true }];
+s.plusItems.forEach(e => leftRows.push({ amt: Number(e.amount).toFixed(1), name: e.detail, _idx: e._idx }));
+const rightRows = [{ amt: "", name: "" }];
+s.minusItems.forEach(e => rightRows.push({ amt: Number(e.amount).toFixed(1), name: e.detail, _idx: e._idx }));
+const rowCount = Math.max(leftRows.length, rightRows.length, 8);
+for (let i = 0; i < rowCount; i++) {
+const l = leftRows[i] || { amt: "", name: "" };
+const r = rightRows[i] || { amt: "", name: "" };
+const lEl = document.createElement("div");
+lEl.className = "rojmel-row" + (l.isSilak ? " silak-row" : (l._idx !== undefined ? " editable" : ""));
+lEl.innerHTML = `<div class="amt">${l.amt}</div><div class="name">${escapeHTML(l.name)}</div>`;
+if (l._idx !== undefined) onDoubleTap(lEl, () => openEditEntry(l._idx, "viewScreen"));
+plusCol.appendChild(lEl);
+const rEl = document.createElement("div");
+rEl.className = "rojmel-row" + (r._idx !== undefined ? " editable" : "");
+rEl.innerHTML = `<div class="amt">${r.amt}</div><div class="name">${escapeHTML(r.name)}</div>`;
+if (r._idx !== undefined) onDoubleTap(rEl, () => openEditEntry(r._idx, "viewScreen"));
+minusCol.appendChild(rEl);
+}
+document.getElementById("totalPlus").textContent = s.totalPlus.toFixed(1);
+document.getElementById("totalMinus").textContent = s.totalMinus.toFixed(1);
+document.getElementById("closingBalance").textContent = s.balance.toFixed(1);
+}
+function saveSettings() {
+const silak = document.getElementById("openingSilakInput").value.trim();
+localStorage.setItem(silakStorageKey(), silak || "0");
+document.getElementById("settingsStatus").textContent = "Setup save ho gaya!";
+updateHomeSummary();
+}
+document.getElementById("booksInlineInput").addEventListener("keydown", (e) => {
+if (e.key === "Enter") {
+e.preventDefault();
+submitBookInlineForm();
+}
+});
+updateHeaderBookName();
+rebuildAccountsFromEntries(getEntries());
+updateHomeSummary();
+try { history.replaceState({ screen: "homeScreen", modal: false }, "", "#homeScreen"); } catch (e) {}
+
+(function setupKeyboardViewport() {
+  const applyKbState = () => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const isKb = (window.innerHeight - vv.height) > 120;
+    document.body.classList.toggle("kb-open", isKb);
+    if (isKb && getActiveScreenId() === "entryScreen") {
+      setTimeout(() => {
+        const btn = document.getElementById("saveBtn");
+        if (btn) btn.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }, 80);
+    }
+  };
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", applyKbState);
+  }
+  ["entryDate", "entryAmount", "entryName"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("focus", () => {
+      document.body.classList.add("kb-open");
+      setTimeout(() => {
+        const btn = document.getElementById("saveBtn");
+        if (btn && getActiveScreenId() === "entryScreen") {
+          btn.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+      }, 220);
+    });
+    el.addEventListener("blur", () => {
+      setTimeout(() => {
+        const a = document.activeElement;
+        if (!a || (a.id !== "entryDate" && a.id !== "entryAmount" && a.id !== "entryName")) {
+          document.body.classList.remove("kb-open");
+        }
+      }, 150);
+    });
+  });
+})();
+
+let activeVoiceRecognition = null;
+let voiceSourceMode = "home";
+let voiceLiveTranscript = "";
+let voiceEqAnimTimer = null;
+
+function setVoiceEqLevel(level) {
+  const clamped = Math.max(0.08, Math.min(1, Number(level) || 0.08));
+  const bars = document.querySelectorAll("#voiceEqL span, #voiceEqR span");
+  const weights = [0.55, 1.0, 0.72, 0.72, 1.0, 0.55];
+  bars.forEach((b, i) => {
+    const jitter = 0.8 + Math.random() * 0.4;
+    const h = Math.round(7 + clamped * 26 * (weights[i] || 0.8) * jitter);
+    b.style.height = Math.max(7, Math.min(34, h)) + "px";
+  });
+}
+
+function startIdleVoiceEq() {
+  stopIdleVoiceEq();
+  voiceEqAnimTimer = setInterval(() => {
+    setVoiceEqLevel(0.18 + Math.random() * 0.34);
+  }, 160);
+}
+
+function stopIdleVoiceEq() {
+  if (voiceEqAnimTimer) {
+    clearInterval(voiceEqAnimTimer);
+    voiceEqAnimTimer = null;
+  }
+}
+
+function updateVoiceLivePreview(text) {
+  const prev = document.getElementById("voicePreview");
+  if (!prev) return;
+  const fallbackType = (voiceSourceMode === "entry") ? currentType : null;
+  const p = parseVoiceEntry(text, fallbackType);
+  const hasAny = p.type || (!isNaN(p.amount) && p.amount > 0) || p.detail;
+  if (!hasAny) {
+    prev.classList.remove("show", "out");
+    return;
+  }
+  const typeEl = document.getElementById("vpType");
+  const amtEl = document.getElementById("vpAmt");
+  const nameEl = document.getElementById("vpName");
+  const isOut = p.type === "-";
+  prev.classList.toggle("out", isOut);
+  if (typeEl) typeEl.textContent = p.type ? (isOut ? "CASH OUT" : "CASH IN") : "TYPE?";
+  if (amtEl) amtEl.textContent = (!isNaN(p.amount) && p.amount > 0) ? ("₹" + p.amount) : "Amount?";
+  if (nameEl) nameEl.textContent = p.detail || "Name?";
+  prev.classList.add("show");
+}
+
+function showVoiceOverlay(title, heard, isError, showApkBtn) {
+  const ov = document.getElementById("voiceOverlay");
+  const card = ov ? ov.querySelector(".voice-card") : null;
+  const t = document.getElementById("voiceTitle");
+  const h = document.getElementById("voiceHeard");
+  const apkBtn = document.getElementById("voiceApkBtn");
+  const closeBtn = document.getElementById("voiceCloseBtn");
+  const prev = document.getElementById("voicePreview");
+  if (card) card.classList.toggle("error", !!isError);
+  if (t) t.textContent = title || (isError ? "Mic issue" : "Sun raha hu...");
+  if (h) h.textContent = heard || (isError ? "" : "Boliye...");
+  if (prev && (isError || !heard || heard === "Boliye..." || heard === "Android mic khul raha hai...")) {
+    prev.classList.remove("show", "out");
+  }
+  if (apkBtn) apkBtn.classList.toggle("show", !!showApkBtn);
+  if (closeBtn) closeBtn.textContent = isError ? "Close" : "Cancel";
+  if (ov) ov.classList.add("show");
+  if (isError) stopIdleVoiceEq();
+}
+
+function hideVoiceOverlay() {
+  stopIdleVoiceEq();
+  voiceLiveTranscript = "";
+  const ov = document.getElementById("voiceOverlay");
+  const card = ov ? ov.querySelector(".voice-card") : null;
+  const apkBtn = document.getElementById("voiceApkBtn");
+  const closeBtn = document.getElementById("voiceCloseBtn");
+  const prev = document.getElementById("voicePreview");
+  if (card) card.classList.remove("error");
+  if (apkBtn) apkBtn.classList.remove("show");
+  if (closeBtn) closeBtn.textContent = "Cancel";
+  if (prev) prev.classList.remove("show", "out");
+  if (ov) ov.classList.remove("show");
+}
+
+function stopVoiceEntry() {
+  if (window.RojmelNative && typeof window.RojmelNative.cancelVoice === "function") {
+    try { window.RojmelNative.cancelVoice(); } catch (e) {}
+  }
+  if (activeVoiceRecognition) {
+    try { activeVoiceRecognition.abort(); } catch (e) {}
+    activeVoiceRecognition = null;
+  }
+  hideVoiceOverlay();
+}
+
+function finishVoiceEntry() {
+  if (window.RojmelNative && typeof window.RojmelNative.stopVoice === "function") {
+    try {
+      const t = document.getElementById("voiceTitle");
+      if (t) t.textContent = "Samajh raha hu...";
+      window.RojmelNative.stopVoice();
+      return;
+    } catch (e) {}
+  }
+  if (activeVoiceRecognition) {
+    try { activeVoiceRecognition.stop(); } catch (e) {}
+    return;
+  }
+  if (voiceLiveTranscript.trim()) {
+    handleParsedVoiceTranscript(voiceLiveTranscript.trim());
+  } else {
+    hideVoiceOverlay();
+  }
+}
+
+function convertSpokenIndianNumbers(input) {
+  let s = input.toLowerCase();
+  // Quick compound phrases first
+  s = s.replace(/\bdedh\s+haza+r\b|\bdh?edh\s+haza+r\b/g, " 1500 ");
+  s = s.replace(/\bdhai\s+haza+r\b/g, " 2500 ");
+  s = s.replace(/\bsadhe\s+teen\s+haza+r\b/g, " 3500 ");
+  s = s.replace(/\bsadhe\s+char\s+haza+r\b/g, " 4500 ");
+  s = s.replace(/\bsadhe\s+pa+nch\s+haza+r\b/g, " 5500 ");
+  s = s.replace(/\bdedh\s+sau\b/g, " 150 ");
+  s = s.replace(/\bdhai\s+sau\b/g, " 250 ");
+
+  const wordMap = {
+    "one": 1, "ek": 1, "two": 2, "do": 2, "three": 3, "teen": 3, "tin": 3,
+    "four": 4, "char": 4, "chaar": 4, "five": 5, "paanch": 5, "panch": 5,
+    "six": 6, "chhe": 6, "che": 6, "seven": 7, "saat": 7, "sat": 7,
+    "eight": 8, "aath": 8, "ath": 8, "nine": 9, "nau": 9, "no": 9,
+    "ten": 10, "das": 10, "dus": 10, "twenty": 20, "bees": 20, "bis": 20,
+    "thirty": 30, "tees": 30, "forty": 40, "chalis": 40, "fifty": 50, "pachas": 50,
+    "sixty": 60, "saath": 60, "seventy": 70, "sattar": 70, "eighty": 80, "assi": 80,
+    "ninety": 90, "nabbe": 90, "fifteen": 15, "pandrah": 15, "twelve": 12, "barah": 12,
+    "twenty five": 25, "pachis": 25, "pachchis": 25
+  };
+
+  Object.keys(wordMap).sort((a, b) => b.length - a.length).forEach(w => {
+    const val = wordMap[w];
+    s = s.replace(new RegExp("\\b" + w + "\\s*(lakh|lac|lakhs)\\b", "g"), " " + (val * 100000) + " ");
+    s = s.replace(new RegExp("\\b" + w + "\\s*(hazar|hazaar|thousand|k)\\b", "g"), " " + (val * 1000) + " ");
+    s = s.replace(new RegExp("\\b" + w + "\\s*(sau|so|hundred)\\b", "g"), " " + (val * 100) + " ");
+  });
+  return s;
+}
+
+function parseVoiceEntry(rawText, fallbackType) {
+  const orig = String(rawText || "").trim();
+  if (!orig) return { type: null, amount: NaN, detail: "", raw: orig };
+  let s = convertSpokenIndianNumbers(orig)
+    .replace(/₹/g, " ")
+    .replace(/\/\-/g, " ")
+    .replace(/,/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  // Detect type with broad Hinglish business keywords
+  let type = null;
+  const outRe = /\b(cash\s*out|cashout|cash-out|kharch|kharcha|expense|expenses|debit|paid|payment|pay|diya|diye|nikala|nikale|spent|bheja|bheje|minus|gaya|gaye)\b/i;
+  const inRe = /\b(cash\s*in|cashin|cash-in|jama|income|credit|receive|received|aaya|aaye|mila|mile|plus|deposit|vasuli|vasul)\b/i;
+  if (outRe.test(s)) {
+    type = "-";
+    s = s.replace(new RegExp(outRe.source, "gi"), " ");
+  } else if (inRe.test(s)) {
+    type = "+";
+    s = s.replace(new RegExp(inRe.source, "gi"), " ");
+  } else if (/^\s*out\b/i.test(s)) {
+    type = "-";
+    s = s.replace(/^\s*out\b/i, " ");
+  } else if (/^\s*in\b/i.test(s)) {
+    type = "+";
+    s = s.replace(/^\s*in\b/i, " ");
+  } else if (fallbackType === "+" || fallbackType === "-") {
+    type = fallbackType;
+  }
+
+  // Handle spoken "lakh", "hazar/thousand/k", "sau/hundred" after digits, including sums like "1000 500"
+  let amount = NaN;
+  const lakhMatch = s.match(/(\d+(?:\.\d+)?)\s*(lakh|lac|lakhs)\b/i);
+  if (lakhMatch) {
+    amount = parseFloat(lakhMatch[1]) * 100000;
+    s = s.replace(lakhMatch[0], " ");
+  } else {
+    const kMatch = s.match(/(\d+(?:\.\d+)?)\s*(k|hazar|hazaar|thousand)\b/i);
+    if (kMatch) {
+      amount = parseFloat(kMatch[1]) * 1000;
+      s = s.replace(kMatch[0], " ");
+      const tailHundred = s.match(/\b(\d+(?:\.\d+)?)\s*(sau|hundred)\b/i);
+      if (tailHundred) {
+        amount += parseFloat(tailHundred[1]) * 100;
+        s = s.replace(tailHundred[0], " ");
+      }
+    } else {
+      const hMatch = s.match(/(\d+(?:\.\d+)?)\s*(sau|hundred)\b/i);
+      if (hMatch) {
+        amount = parseFloat(hMatch[1]) * 100;
+        s = s.replace(hMatch[0], " ");
+      } else {
+        const plainNums = s.match(/(\d+(?:\.\d+)?)/g);
+        if (plainNums && plainNums.length) {
+          amount = parseFloat(plainNums[0]);
+          s = s.replace(plainNums[0], " ");
+        }
+      }
+    }
+  }
+
+  // Remove filler words to extract clean party / account name
+  const fillerRe = /\b(rupees|rupee|rupaye|rupaya|rs|inr|entry|add|karo|kar|kardo|karna|done|do|de|me|mein|ka|ki|ke|ko|se|to|for|from|at|name|party|account|amount|please|pls)\b/gi;
+  const detail = normalizeName(s.replace(fillerRe, " ").replace(/[^a-zA-Z0-9\s.&'-]/g, " ").replace(/\s+/g, " ").trim());
+  return { type, amount, detail, raw: orig };
+}
+
+function pickBestVoiceCandidate(candidates, fallbackType) {
+  if (!Array.isArray(candidates) || !candidates.length) return "";
+  let bestText = String(candidates[0] || "");
+  let bestScore = -1;
+  candidates.forEach(c => {
+    const txt = String(c || "").trim();
+    if (!txt) return;
+    const p = parseVoiceEntry(txt, fallbackType);
+    let score = 0;
+    if (p.type) score += 3;
+    if (!isNaN(p.amount) && p.amount > 0) score += 4;
+    if (p.detail && p.detail.length >= 2) score += 3;
+    if (score > bestScore) {
+      bestScore = score;
+      bestText = txt;
+    }
+  });
+  return bestText;
+}
+
+function handleParsedVoiceTranscript(transcript) {
+  hideVoiceOverlay();
+  const fallbackType = (voiceSourceMode === "entry") ? currentType : null;
+  const parsed = parseVoiceEntry(transcript, fallbackType);
+  const statusEl = voiceSourceMode === "entry" ? document.getElementById("entryStatus") : document.getElementById("syncStatus");
+
+  if (!parsed.raw) {
+    if (statusEl) statusEl.textContent = "Aawaz samajh nahi aayi. Dobara boliye.";
+    return;
+  }
+
+  if (parsed.type && parsed.detail && !isNaN(parsed.amount) && parsed.amount > 0) {
+    editingIndex = -1;
+    editReturnScreen = "homeScreen";
+    document.getElementById("editTypeToggle").style.display = "none";
+    document.getElementById("deleteBtn").style.display = "none";
+    resetSaveBtnState("Done / Save Entry");
+    document.getElementById("saveBtn").textContent = "Done / Save Entry";
+    document.getElementById("entryDate").value = todayISO();
+    document.getElementById("entryAmount").value = String(parsed.amount);
+    document.getElementById("entryName").value = parsed.detail;
+    applyEntryTypeUI(parsed.type, false);
+    closeAutocomplete();
+    openScreen("entryScreen");
+    document.getElementById("entryStatus").textContent = "Voice: " + (parsed.type === "+" ? "CASH IN" : "CASH OUT") + " | " + parsed.detail + " | ₹" + parsed.amount;
+    saveEntry();
+    return;
+  }
+
+  // Partial parse: open Entry screen prefilled with what was detected
+  editingIndex = -1;
+  editReturnScreen = "homeScreen";
+  document.getElementById("editTypeToggle").style.display = "none";
+  document.getElementById("deleteBtn").style.display = "none";
+  resetSaveBtnState("Done / Save Entry");
+  document.getElementById("saveBtn").textContent = "Done / Save Entry";
+  document.getElementById("entryDate").value = todayISO();
+  if (parsed.type) applyEntryTypeUI(parsed.type, false);
+  else applyEntryTypeUI(currentType || "+", false);
+  if (!isNaN(parsed.amount) && parsed.amount > 0) document.getElementById("entryAmount").value = String(parsed.amount);
+  else document.getElementById("entryAmount").value = "";
+  if (parsed.detail) document.getElementById("entryName").value = parsed.detail;
+  else document.getElementById("entryName").value = "";
+  closeAutocomplete();
+  openScreen("entryScreen");
+  document.getElementById("entryStatus").textContent = "Suna: \"" + parsed.raw + "\". Baki detail check karke Done dabayein.";
+  if (isNaN(parsed.amount) || parsed.amount <= 0) document.getElementById("entryAmount").focus();
+  else if (!parsed.detail) document.getElementById("entryName").focus();
+}
+
+window.onNativeVoiceState = function(state) {
+  const t = document.getElementById("voiceTitle");
+  if (!t) return;
+  if (state === "connecting") t.textContent = "Mic ready ho raha hai...";
+  else if (state === "listening") t.textContent = "Sun raha hu...";
+  else if (state === "speaking") t.textContent = "Likh raha hu...";
+  else if (state === "processing") {
+    stopIdleVoiceEq();
+    t.textContent = "Samajh raha hu...";
+  }
+};
+
+window.onNativeVoiceLevel = function(level) {
+  stopIdleVoiceEq();
+  setVoiceEqLevel(level);
+};
+
+window.onNativeVoicePartial = function(text) {
+  voiceLiveTranscript = String(text || "").trim();
+  const heardEl = document.getElementById("voiceHeard");
+  if (heardEl) heardEl.textContent = voiceLiveTranscript || "Boliye...";
+  updateVoiceLivePreview(voiceLiveTranscript);
+};
+
+window.onNativeVoiceCandidates = function(candidates) {
+  const fallbackType = (voiceSourceMode === "entry") ? currentType : null;
+  const best = pickBestVoiceCandidate(candidates, fallbackType);
+  handleParsedVoiceTranscript(best);
+};
+
+window.onNativeVoiceResult = function(text) {
+  handleParsedVoiceTranscript(text);
+};
+
+window.onNativeVoiceError = function(msg) {
+  const cleanMsg = msg || "Voice input cancel / error.";
+  const statusEl = voiceSourceMode === "entry" ? document.getElementById("entryStatus") : document.getElementById("syncStatus");
+  if (statusEl) statusEl.textContent = cleanMsg;
+  if (/cancel/i.test(cleanMsg)) {
+    hideVoiceOverlay();
+    return;
+  }
+  showVoiceOverlay("Mic nahi chala", cleanMsg, true, false);
+};
+
+function startVoiceEntry(source) {
+  voiceSourceMode = source || "home";
+  voiceLiveTranscript = "";
+  const statusEl = voiceSourceMode === "entry" ? document.getElementById("entryStatus") : document.getElementById("syncStatus");
+  if (typeof triggerHaptic === "function") triggerHaptic(22);
+
+  // 1. Native Android APK bridge (inline WhatsApp-style SpeechRecognizer)
+  if (window.RojmelNative) {
+    if (typeof window.RojmelNative.startVoice === "function") {
+      try {
+        showVoiceOverlay("Sun raha hu...", "Boliye...", false, false);
+        startIdleVoiceEq();
+        window.RojmelNative.startVoice();
+        return;
+      } catch (e) {
+        const em = (e && e.message) ? e.message : "unknown";
+        showVoiceOverlay("Mic nahi chala", "Android mic error: " + em, true, true);
+        return;
+      }
+    } else {
+      const oldMsg = "Purana APK hai. Branded voice mic ke liye naya Rojmel.apk download karke install karein.";
+      if (statusEl) statusEl.textContent = oldMsg;
+      showVoiceOverlay("APK Update Chahiye", oldMsg, true, true);
+      return;
+    }
+  }
+
+  // 2. Web Speech API (Chrome / Edge / Brave mobile & desktop)
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    const noSrMsg = "Is browser/app me voice mic supported nahi hai. Chrome ya naya Rojmel.apk use karein.";
+    if (statusEl) statusEl.textContent = noSrMsg;
+    showVoiceOverlay("Mic Supported Nahi Hai", noSrMsg, true, true);
+    return;
+  }
+
+  if (activeVoiceRecognition) {
+    try { activeVoiceRecognition.abort(); } catch (e) {}
+    activeVoiceRecognition = null;
+  }
+
+  const rec = new SR();
+  rec.lang = "en-IN";
+  rec.interimResults = true;
+  rec.maxAlternatives = 3;
+  activeVoiceRecognition = rec;
+  let finalTranscript = "";
+
+  showVoiceOverlay("Sun raha hu...", "Boliye...", false, false);
+  startIdleVoiceEq();
+
+  rec.onresult = (event) => {
+    let interim = "";
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const t = event.results[i][0].transcript;
+      if (event.results[i].isFinal) finalTranscript += t + " ";
+      else interim += t;
+    }
+    const combined = (finalTranscript + interim).trim();
+    voiceLiveTranscript = combined;
+    const heardEl = document.getElementById("voiceHeard");
+    if (heardEl) heardEl.textContent = combined || "Boliye...";
+    updateVoiceLivePreview(combined);
+  };
+
+  rec.onerror = (event) => {
+    activeVoiceRecognition = null;
+    if (event.error === "aborted") {
+      hideVoiceOverlay();
+      return;
+    }
+    const errMsg = event.error === "not-allowed"
+      ? "Mic permission allow karein aur dobara try karein."
+      : "Voice error: " + event.error;
+    if (statusEl) statusEl.textContent = errMsg;
+    showVoiceOverlay("Mic nahi chala", errMsg, true, false);
+  };
+
+  rec.onend = () => {
+    activeVoiceRecognition = null;
+    const text = (finalTranscript || voiceLiveTranscript).trim();
+    if (text) handleParsedVoiceTranscript(text);
+    else hideVoiceOverlay();
+  };
+
+  try {
+    rec.start();
+  } catch (e) {
+    activeVoiceRecognition = null;
+    hideVoiceOverlay();
+    if (statusEl) statusEl.textContent = "Mic start nahi hua: " + e.message;
+  }
+}
+</script>
+</body></html>
