@@ -72,8 +72,8 @@ jobs:
                   applicationId "com.rojmel.app"
                   minSdk 23
                   targetSdk 34
-                  versionCode 4
-                  versionName "1.3"
+                  versionCode 5
+                  versionName "1.4"
               }
 
               buildTypes {
@@ -191,7 +191,9 @@ jobs:
               private boolean voiceActive = false;
               private boolean voiceFinalSent = false;
               private String lastPartialText = "";
+              private String currentVoiceLang = "hi-IN";
               private long lastRmsSentAt = 0L;
+              private Runnable stopFallbackRunnable = null;
               private final Handler mainHandler = new Handler(Looper.getMainLooper());
               private static final int REQ_VOICE = 1001;
               private static final int REQ_RECORD_AUDIO = 1002;
@@ -229,8 +231,19 @@ jobs:
                       }
 
                       @JavascriptInterface
+                      public String getVoiceVersion() {
+                          return "1.4";
+                      }
+
+                      @JavascriptInterface
                       public void startVoice() {
-                          runOnUiThread(MainActivity.this::beginVoice);
+                          runOnUiThread(() -> beginVoice(currentVoiceLang));
+                      }
+
+                      @JavascriptInterface
+                      public void startVoiceWithLang(String lang) {
+                          final String safeLang = sanitizeVoiceLang(lang);
+                          runOnUiThread(() -> beginVoice(safeLang));
                       }
 
                       @JavascriptInterface
@@ -310,10 +323,27 @@ jobs:
                   webView.loadUrl(LIVE_URL);
               }
 
-              private void beginVoice() {
+              private String sanitizeVoiceLang(String lang) {
+                  if (lang == null) return "hi-IN";
+                  String l = lang.trim();
+                  if ("en-IN".equalsIgnoreCase(l)) return "en-IN";
+                  if ("gu-IN".equalsIgnoreCase(l)) return "gu-IN";
+                  if ("hi-IN".equalsIgnoreCase(l)) return "hi-IN";
+                  return "hi-IN";
+              }
+
+              private void cancelStopFallback() {
+                  if (stopFallbackRunnable != null) {
+                      mainHandler.removeCallbacks(stopFallbackRunnable);
+                      stopFallbackRunnable = null;
+                  }
+              }
+
+              private void beginVoice(String lang) {
+                  currentVoiceLang = sanitizeVoiceLang(lang);
                   boolean canInline = SpeechRecognizer.isRecognitionAvailable(this);
                   if (!canInline) {
-                      launchSpeechIntent();
+                      launchSpeechIntent(currentVoiceLang);
                       return;
                   }
                   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
@@ -321,17 +351,45 @@ jobs:
                       requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_RECORD_AUDIO);
                       return;
                   }
-                  startInlineSpeech();
+                  startInlineSpeech(currentVoiceLang);
               }
 
               private void destroyRecognizer() {
+                  cancelStopFallback();
                   if (speechRecognizer != null) {
                       try { speechRecognizer.destroy(); } catch (Exception ignored) {}
                       speechRecognizer = null;
                   }
               }
 
-              private void startInlineSpeech() {
+              private void applySpeechIntentExtras(Intent intent, String lang, boolean inline) {
+                  String safeLang = sanitizeVoiceLang(lang);
+                  intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                  intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, safeLang);
+                  intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, safeLang);
+                  intent.putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, false);
+                  intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, false);
+                  intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 7);
+                  intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, getPackageName());
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                      try {
+                          intent.putExtra("android.speech.extra.ENABLE_LANGUAGE_SWITCH", "balanced");
+                      } catch (Exception ignored) {}
+                  }
+                  if (inline) {
+                      intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
+                      intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2200L);
+                      intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 1600L);
+                      intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 1500L);
+                  } else {
+                      intent.putExtra(RecognizerIntent.EXTRA_PROMPT,
+                          "en-IN".equals(safeLang)
+                              ? "Say: cash in 5000 Ramesh"
+                              : "Bolo: 5000 cash in Ramesh / 500 petrol kharch");
+                  }
+              }
+
+              private void startInlineSpeech(final String lang) {
                   try {
                       destroyRecognizer();
                       voiceActive = true;
@@ -372,17 +430,20 @@ jobs:
                           public void onError(int error) {
                               if (!voiceActive || voiceFinalSent) return;
                               voiceActive = false;
+                              cancelStopFallback();
                               if (error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS) {
                                   destroyRecognizer();
-                                  launchSpeechIntent();
+                                  launchSpeechIntent(lang);
                                   return;
                               }
-                              if ((error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT)
+                              if ((error == SpeechRecognizer.ERROR_NO_MATCH
+                                      || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT
+                                      || error == SpeechRecognizer.ERROR_CLIENT)
                                   && lastPartialText != null && !lastPartialText.trim().isEmpty()) {
                                   voiceFinalSent = true;
                                   JSONArray arr = new JSONArray();
                                   arr.put(lastPartialText.trim());
-                                  sendVoiceCandidates(arr);
+                                  sendVoiceCandidates(arr, null);
                                   destroyRecognizer();
                                   return;
                               }
@@ -390,7 +451,7 @@ jobs:
                               String msg;
                               switch (error) {
                                   case SpeechRecognizer.ERROR_NO_MATCH:
-                                      msg = "Aawaz saaf nahi suni. Thoda clear dobara boliye.";
+                                      msg = "Aawaz saaf nahi suni. Phone paas rakh ke clear boliye.";
                                       break;
                                   case SpeechRecognizer.ERROR_SPEECH_TIMEOUT:
                                       msg = "Koi aawaz nahi suni. Mic daba ke seedha boliye.";
@@ -400,7 +461,7 @@ jobs:
                                       msg = "Internet slow hai. Connection check karke dobara try karein.";
                                       break;
                                   case SpeechRecognizer.ERROR_AUDIO:
-                                      launchSpeechIntent();
+                                      launchSpeechIntent(lang);
                                       return;
                                   case SpeechRecognizer.ERROR_RECOGNIZER_BUSY:
                                       msg = "Mic busy hai. 1 second ruk ke dobara try karein.";
@@ -417,24 +478,41 @@ jobs:
                               if (voiceFinalSent) return;
                               voiceActive = false;
                               voiceFinalSent = true;
+                              cancelStopFallback();
                               ArrayList<String> list = results != null
                                   ? results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
+                                  : null;
+                              float[] scores = results != null
+                                  ? results.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES)
                                   : null;
                               destroyRecognizer();
                               if (list != null && !list.isEmpty()) {
                                   JSONArray arr = new JSONArray();
-                                  for (String item : list) {
-                                      if (item != null && !item.trim().isEmpty()) arr.put(item.trim());
+                                  JSONArray scoreArr = new JSONArray();
+                                  for (int i = 0; i < list.size(); i++) {
+                                      String item = list.get(i);
+                                      if (item != null && !item.trim().isEmpty()) {
+                                          arr.put(item.trim());
+                                          if (scores != null && i < scores.length) {
+                                              try {
+                                                  scoreArr.put(Float.isNaN(scores[i]) ? -1.0 : scores[i]);
+                                              } catch (Exception ignored) {
+                                                  scoreArr.put(-1.0);
+                                              }
+                                          } else {
+                                              scoreArr.put(-1.0);
+                                          }
+                                      }
                                   }
                                   if (arr.length() > 0) {
-                                      sendVoiceCandidates(arr);
+                                      sendVoiceCandidates(arr, scoreArr);
                                       return;
                                   }
                               }
                               if (lastPartialText != null && !lastPartialText.trim().isEmpty()) {
                                   JSONArray arr = new JSONArray();
                                   arr.put(lastPartialText.trim());
-                                  sendVoiceCandidates(arr);
+                                  sendVoiceCandidates(arr, null);
                                   return;
                               }
                               sendVoiceError("Aawaz samajh nahi aayi. Dobara boliye.");
@@ -458,35 +536,46 @@ jobs:
                       });
 
                       Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-                      intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-                      intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-IN");
-                      intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "en-IN");
-                      intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
-                      intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
-                      intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, getPackageName());
-                      intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1400L);
-                      intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 1100L);
+                      applySpeechIntentExtras(intent, lang, true);
                       sendVoiceState("connecting");
                       speechRecognizer.startListening(intent);
                   } catch (Exception e) {
                       destroyRecognizer();
                       voiceActive = false;
-                      launchSpeechIntent();
+                      launchSpeechIntent(lang);
                   }
               }
 
               private void finishInlineVoice() {
-                  if (speechRecognizer != null && voiceActive) {
+                  if (speechRecognizer != null && voiceActive && !voiceFinalSent) {
                       sendVoiceState("processing");
+                      cancelStopFallback();
+                      stopFallbackRunnable = () -> {
+                          if (!voiceFinalSent && voiceActive) {
+                              voiceFinalSent = true;
+                              voiceActive = false;
+                              String p = lastPartialText != null ? lastPartialText.trim() : "";
+                              destroyRecognizer();
+                              if (!p.isEmpty()) {
+                                  JSONArray arr = new JSONArray();
+                                  arr.put(p);
+                                  sendVoiceCandidates(arr, null);
+                              } else {
+                                  sendVoiceError("Aawaz process nahi hui. Dobara try karein.");
+                              }
+                          }
+                      };
+                      mainHandler.postDelayed(stopFallbackRunnable, 2600L);
                       try {
                           speechRecognizer.stopListening();
                       } catch (Exception ignored) {
+                          cancelStopFallback();
                           if (lastPartialText != null && !lastPartialText.trim().isEmpty()) {
                               voiceFinalSent = true;
                               voiceActive = false;
                               JSONArray arr = new JSONArray();
                               arr.put(lastPartialText.trim());
-                              sendVoiceCandidates(arr);
+                              sendVoiceCandidates(arr, null);
                               destroyRecognizer();
                           }
                       }
@@ -497,20 +586,16 @@ jobs:
                   voiceActive = false;
                   voiceFinalSent = true;
                   lastPartialText = "";
+                  cancelStopFallback();
                   if (speechRecognizer != null) {
                       try { speechRecognizer.cancel(); } catch (Exception ignored) {}
                       destroyRecognizer();
                   }
               }
 
-              private void launchSpeechIntent() {
+              private void launchSpeechIntent(String lang) {
                   Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-                  intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-                  intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-IN");
-                  intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "en-IN");
-                  intent.putExtra(RecognizerIntent.EXTRA_ONLY_RETURN_LANGUAGE_PREFERENCE, false);
-                  intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
-                  intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Bolo: cash in 5000 Ramesh");
+                  applySpeechIntentExtras(intent, lang, false);
                   try {
                       startActivityForResult(intent, REQ_VOICE);
                   } catch (ActivityNotFoundException e) {
@@ -527,9 +612,9 @@ jobs:
                   super.onRequestPermissionsResult(requestCode, permissions, grantResults);
                   if (requestCode == REQ_RECORD_AUDIO) {
                       if (grantResults != null && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                          startInlineSpeech();
+                          startInlineSpeech(currentVoiceLang);
                       } else {
-                          launchSpeechIntent();
+                          launchSpeechIntent(currentVoiceLang);
                       }
                   }
               }
@@ -540,13 +625,27 @@ jobs:
                   if (requestCode == REQ_VOICE) {
                       if (resultCode == RESULT_OK && data != null) {
                           ArrayList<String> results = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+                          float[] scores = data.getFloatArrayExtra(RecognizerIntent.EXTRA_CONFIDENCE_SCORES);
                           if (results != null && !results.isEmpty()) {
                               JSONArray arr = new JSONArray();
-                              for (String item : results) {
-                                  if (item != null && !item.trim().isEmpty()) arr.put(item.trim());
+                              JSONArray scoreArr = new JSONArray();
+                              for (int i = 0; i < results.size(); i++) {
+                                  String item = results.get(i);
+                                  if (item != null && !item.trim().isEmpty()) {
+                                      arr.put(item.trim());
+                                      if (scores != null && i < scores.length) {
+                                          try {
+                                              scoreArr.put(Float.isNaN(scores[i]) ? -1.0 : scores[i]);
+                                          } catch (Exception ignored) {
+                                              scoreArr.put(-1.0);
+                                          }
+                                      } else {
+                                          scoreArr.put(-1.0);
+                                      }
+                                  }
                               }
                               if (arr.length() > 0) {
-                                  sendVoiceCandidates(arr);
+                                  sendVoiceCandidates(arr, scoreArr);
                                   return;
                               }
                           }
@@ -579,10 +678,11 @@ jobs:
                   evalJs("if(window.onNativeVoicePartial)window.onNativeVoicePartial(" + JSONObject.quote(text) + ");");
               }
 
-              private void sendVoiceCandidates(JSONArray arr) {
+              private void sendVoiceCandidates(JSONArray arr, JSONArray scoreArr) {
                   String json = JSONObject.quote(arr.toString());
+                  String sJson = scoreArr != null ? JSONObject.quote(scoreArr.toString()) : "null";
                   String first = arr.optString(0, "");
-                  evalJs("if(window.onNativeVoiceCandidates){window.onNativeVoiceCandidates(JSON.parse(" + json + "));}else if(window.onNativeVoiceResult){window.onNativeVoiceResult(" + JSONObject.quote(first) + ");}");
+                  evalJs("if(window.onNativeVoiceCandidates){window.onNativeVoiceCandidates(JSON.parse(" + json + ")," + (scoreArr != null ? "JSON.parse(" + sJson + ")" : "null") + ");}else if(window.onNativeVoiceResult){window.onNativeVoiceResult(" + JSONObject.quote(first) + ");}");
               }
 
               private void sendVoiceError(String msg) {
