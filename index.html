@@ -65,8 +65,28 @@ body.kb-open #entryScreen .autocomplete-list{max-height:130px}
 .voice-card.error .voice-heard{background:rgba(127,29,29,0.22);border-color:rgba(248,113,113,0.35);color:#fecaca;font-size:14px}
 .voice-apk-btn{display:none;margin-bottom:10px;width:100%;padding:11px 14px;border:none;border-radius:12px;background:#2563eb;color:#fff;font-size:14px;font-weight:700;text-decoration:none;text-align:center}
 .voice-apk-btn.show{display:block}
+.voice-lang-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px}
+.voice-lang-btn{background:rgba(148,163,184,0.16);color:#cbd5e1;border:1px solid rgba(148,163,184,0.28);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.voice-lang-btn.active{background:#2563eb;border-color:#60a5fa;color:#fff}
+.voice-alts{display:none;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}
+.voice-alts.show{display:flex}
+.voice-alt-chip{background:rgba(51,65,85,0.9);color:#e2e8f0;border:1px solid rgba(148,163,184,0.3);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.voice-alt-chip:active{background:#2563eb;border-color:#60a5fa}
+.voice-card.confirm .voice-pulse{background:#059669;animation:none;box-shadow:none}
+.voice-card.confirm .voice-eq{display:none}
+.voice-preview.confirm-mode{cursor:pointer;border-width:1.5px}
+.voice-preview .vp-pill{background:#059669;color:#fff;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:0.3px}
+.voice-preview .vp-match{font-size:11px;color:#5eead4;font-weight:700}
+.voice-confirm-hint{display:none;font-size:11.5px;color:#94a3b8;margin-top:-6px;margin-bottom:10px}
+.voice-card.confirm .voice-confirm-hint{display:block}
+.voice-save-btn{display:none;flex:1.35;background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:13px;padding:12px 14px;font-size:14px;font-weight:800;cursor:pointer}
+.voice-edit-btn{display:none;flex:0.85;background:rgba(59,130,246,0.22);color:#bfdbfe;border:1px solid rgba(96,165,250,0.4);border-radius:13px;padding:12px 10px;font-size:14px;font-weight:700;cursor:pointer}
+.voice-retry-btn{display:none;flex:1;background:rgba(37,99,235,0.28);color:#e0f2fe;border:1px solid rgba(96,165,250,0.45);border-radius:13px;padding:12px 10px;font-size:14px;font-weight:700;cursor:pointer}
+.voice-card.confirm .voice-done-btn{display:none}
+.voice-card.confirm .voice-save-btn,.voice-card.confirm .voice-edit-btn{display:block}
+.voice-card.error .voice-retry-btn{display:block}
 </style></head><body><header><div class="header-left"><button class="book-switcher-btn" id="bookSwitcherBtn" type="button" onclick="openBooksModal()"><span id="activeBookName">Cash Book</span><span class="caret">&#9662;</span></button></div><div class="header-actions"><button class="icon-btn" id="backBtn" style="display:none" onclick="goBackInApp()">Back</button><button class="icon-btn" onclick="openScreen('settingsScreen')">Setup</button></div></header><main><!-- HOME SCREEN --><section id="homeScreen" class="screen active"><div class="summary-strip"><div class="summary-item"><span>AAJ KI SILAK</span><strong id="homeSilak">0.0</strong></div><div class="summary-item bal"><span>AAJ KA BALANCE</span><strong id="homeBalance">0.0</strong></div></div><div class="home-buttons"><button class="big-btn btn-plus" onclick="openEntry('+')"><div class="symbol">+</div><div><div class="label">CASH IN (+)</div><div class="sub">Cash aaya / Cash In entry</div></div></button><button class="big-btn btn-minus" onclick="openEntry('-')"><div class="symbol">&minus;</div><div><div class="label">CASH OUT (&minus;)</div><div class="sub">Payment / Cash Out entry</div></div></button><button class="big-btn btn-view" onclick="openView()"><div class="symbol">&#128202;</div><div><div class="label">EXPENSES VIEW</div><div class="sub">Day by Day Rojmel &amp; Silak</div></div></button><button class="big-btn btn-acct" onclick="openAccounts()"><div class="symbol">&#128210;</div><div><div class="label">ACCOUNT</div><div class="sub">Search Account &amp; Ledger (Income / Expense)</div></div></button><button class="voice-home-btn" type="button" onclick="startVoiceEntry('home')"><div class="mic-icon"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></div><div><div class="label">VOICE ENTRY (MIC)</div><div class="sub">Bolo: "cash in Nilesh 1000" ya "cash out 1000 Nilesh"</div></div></button></div><div class="status-msg" id="syncStatus"></div></section><!-- ENTRY SCREEN --><section id="entryScreen" class="screen"><div class="card"><div class="entry-top-row"><span class="badge" id="entryBadge">CASH IN (+)</span><button type="button" class="entry-mic-btn" onclick="startVoiceEntry('entry')"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg>Speak</button></div><div class="type-toggle" id="editTypeToggle" style="display:none"><button type="button" id="togglePlusBtn" onclick="setEditType('+')">CASH IN (+)</button><button type="button" id="toggleMinusBtn" onclick="setEditType('-')">CASH OUT (-)</button></div><div class="entry-date-row"><label for="entryDate">Date</label><input type="date" id="entryDate"></div><label for="entryAmount">1. Amount</label><input type="number" id="entryAmount" inputmode="decimal" placeholder="0.00" step="any"><label for="entryName">2. Party / Account Name</label><div class="autocomplete-wrap" id="acWrap"><input type="text" id="entryName" placeholder="Type name e.g. SANJAY" autocomplete="off" style="text-transform:uppercase"><div class="autocomplete-list" id="acList"></div></div><div class="ac-hint">Purane accounts A to Z list me aayenge. Naya naam likhne par alag account ban jayega.</div><button class="primary-btn" id="saveBtn" onclick="saveEntry()">Done / Save Entry</button><button class="danger-btn" id="deleteBtn" style="display:none" onclick="deleteEditingEntry()">Delete Entry</button><div class="status-msg" id="entryStatus"></div></div></section><!-- ACCOUNTS SEARCH SCREEN --><section id="accountsScreen" class="screen"><div class="card"><h3 style="margin-top:0;margin-bottom:8px">Account Search</h3><input type="text" id="accountSearch" placeholder="Account naam likhein..." oninput="renderAccountsList()" style="text-transform:uppercase"><div class="accounts-list-box" id="accountsListBox"></div><div class="status-msg" id="accountsCountMsg"></div></div></section><!-- ACCOUNT LEDGER SCREEN --><section id="ledgerScreen" class="screen"><div class="card"><div class="ledger-header"><div class="ledger-title" id="ledgerAccountTitle">ACCOUNT</div><button class="small-btn" onclick="openAccounts()">All Accounts</button></div><div class="ledger-sheet"><div class="ledger-top-head"><div class="inc-h">INCOME (+)</div><div class="exp-h">EXPENSE (&minus;)</div></div><div class="ledger-sub-head"><div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div><div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div></div><div class="ledger-cols"><div class="ledger-col" id="ledgerIncCol"></div><div class="ledger-col" id="ledgerExpCol"></div></div><div class="ledger-totals-row"><div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalInc" style="color:var(--plus)">0.0</div></div><div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalExp" style="color:var(--minus)">0.0</div></div></div></div><div class="edit-hint">Kisi bhi entry par tap karke Edit ya Delete karein</div><div class="ledger-diff-box"><div class="ledger-diff-line"><span>Total Income (+)</span><span id="ledgerSumInc" style="color:var(--plus)">0.0</span></div><div class="ledger-diff-line"><span>Total Expense (&minus;)</span><span id="ledgerSumExp" style="color:var(--minus)">0.0</span></div><div class="ledger-diff-line net"><span>Balance / Difference</span><span id="ledgerNetBal">0.0</span></div></div><div class="share-fab-wrap"><button class="share-wa-btn" onclick="shareLedgerWhatsApp()">&#128228; WhatsApp Share</button></div></div></section><!-- EXPENSES VIEW SCREEN --><section id="viewScreen" class="screen"><div class="date-bar"><button onclick="shiftDate(-1)">&lt;</button><input type="date" id="viewDate" onchange="renderRojmel()"><button onclick="shiftDate(1)">&gt;</button></div><div class="rojmel-sheet"><div class="rojmel-top"><div class="title">ROJMEL</div><div class="datelbl">DATE</div><div class="dateval" id="rojmelDateLabel">--/--/--</div></div><div class="rojmel-grid"><div class="rojmel-col" id="plusCol"></div><div class="rojmel-col" id="minusCol"></div></div><div class="rojmel-totals"><div class="tot-cell"><div class="amt" id="totalPlus">0.0</div><div class="lbl">TOTAL +</div></div><div class="tot-cell"><div class="amt" id="totalMinus">0.0</div><div class="lbl">TOTAL &minus;</div></div></div><div class="rojmel-balance"><div></div><div class="bal-box"><div class="amt" id="closingBalance">0.0</div><div class="lbl">BALANCE</div></div></div></div><div class="edit-hint">Kisi bhi entry par double tap karke Edit ya Delete karein</div><div class="status-msg" id="viewStatus"></div></section><!-- SETUP SCREEN --><section id="settingsScreen" class="screen"><div class="card"><h3 style="margin-top:0">Setup (<span id="settingsBookLabel">Cash Book</span>)</h3><label for="scriptUrlInput">Apps Script Web App URL</label><input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec"><label for="openingSilakInput">Starting Opening Silak (Optional)</label><input type="number" id="openingSilakInput" inputmode="decimal" placeholder="0" step="any"><button class="primary-btn" onclick="saveSettings()">Save Setup</button><button class="primary-btn" style="background:#475569;margin-top:10px" onclick="syncFromSheet()">Refresh from Google Sheet</button><div class="status-msg" id="settingsStatus"></div></div></section></main><!-- ACCOUNTS (BOOKS) SWITCHER MODAL --><div class="modal-overlay" id="booksModalOverlay" onclick="if (event.target === this) closeBooksModal()"><div class="books-modal" role="dialog" aria-modal="true" aria-labelledby="booksModalTitle"><div class="books-modal-head"><div class="books-modal-title" id="booksModalTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v1a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9"/><path d="M5 12v8h14v-8"/><path d="M9 20v-4h6v4"/></svg><span>Accounts</span></div><button type="button" class="books-edit-btn" id="booksEditToggleBtn" onclick="toggleBooksEditMode()">&#9998; Edit</button></div><div class="books-search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" class="books-search-input" id="booksSearchInput" placeholder="Search account..." oninput="renderBooksList()"></div><div class="books-list" id="booksList"></div><div class="books-add-form" id="booksInlineForm"><input type="text" id="booksInlineInput" placeholder="Account name..." maxlength="40"><button type="button" class="save-acc-btn" onclick="submitBookInlineForm()">Save</button><button type="button" class="cancel-acc-btn" onclick="cancelBookInlineForm()">Cancel</button></div><button type="button" class="books-add-btn" id="booksAddBtn" onclick="showAddBookForm()">Add Account</button></div></div>
-<div class="done-overlay" id="doneOverlay" aria-live="polite"><div class="done-card"><div class="done-circle"><svg viewBox="0 0 36 36"><path d="M8 19l6.5 6.5L28 11"/></svg></div><div class="done-text" id="doneOverlayText">Done!</div></div></div><div class="voice-overlay" id="voiceOverlay" aria-live="polite"><div class="voice-card"><div class="voice-handle"></div><div class="voice-orb-wrap"><div class="voice-eq" id="voiceEqL"><span></span><span></span><span></span></div><div class="voice-pulse"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></div><div class="voice-eq" id="voiceEqR"><span></span><span></span><span></span></div></div><div class="voice-title" id="voiceTitle">Sun raha hu...</div><div class="voice-sub" id="voiceSub">Bolo: "cash in 5000 Ramesh" ya "500 petrol kharch"</div><div class="voice-heard" id="voiceHeard">Boliye...</div><div class="voice-preview" id="voicePreview"><span class="vp-pill" id="vpType">CASH IN</span><span id="vpAmt">₹0</span><span id="vpName">Party</span></div><a class="voice-apk-btn" id="voiceApkBtn" href="https://ritakanjani-commits.github.io/rojmel/Rojmel.apk">Naya APK Download Karein</a><div class="voice-actions"><button type="button" class="voice-cancel-btn" id="voiceCloseBtn" onclick="stopVoiceEntry()">Cancel</button><button type="button" class="voice-done-btn" id="voiceDoneBtn" onclick="finishVoiceEntry()">Stop &amp; Done</button></div></div></div><script>
+<div class="done-overlay" id="doneOverlay" aria-live="polite"><div class="done-card"><div class="done-circle"><svg viewBox="0 0 36 36"><path d="M8 19l6.5 6.5L28 11"/></svg></div><div class="done-text" id="doneOverlayText">Done!</div></div></div><div class="voice-overlay" id="voiceOverlay" aria-live="polite"><div class="voice-card"><div class="voice-handle"></div><div class="voice-lang-row"><button type="button" class="voice-lang-btn active" id="vLangHi" onclick="setVoiceLang('hi-IN', true)">हिंदी / Hinglish</button><button type="button" class="voice-lang-btn" id="vLangEn" onclick="setVoiceLang('en-IN', true)">English (IN)</button></div><div class="voice-orb-wrap"><div class="voice-eq" id="voiceEqL"><span></span><span></span><span></span></div><div class="voice-pulse" onclick="retryVoiceFromConfirm()" title="Dubara Bolo"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></div><div class="voice-eq" id="voiceEqR"><span></span><span></span><span></span></div></div><div class="voice-title" id="voiceTitle">Sun raha hu...</div><div class="voice-sub" id="voiceSub">Bolo: "5000 cash in Ramesh" ya "500 petrol kharch"</div><div class="voice-heard" id="voiceHeard">Boliye...</div><div class="voice-preview" id="voicePreview" onclick="toggleVoicePendingType()"><span class="vp-pill" id="vpType">CASH IN</span><span id="vpAmt">₹0</span><span id="vpName">Party</span><span class="vp-match" id="vpMatch"></span></div><div class="voice-confirm-hint" id="voiceConfirmHint">Sahi hai to Save dabayein (ya green/red badge tap karke IN/OUT badlein)</div><div class="voice-alts" id="voiceAlts"></div><a class="voice-apk-btn" id="voiceApkBtn" href="https://ritakanjani-commits.github.io/rojmel/Rojmel.apk">Naya APK Download Karein</a><div class="voice-actions"><button type="button" class="voice-cancel-btn" id="voiceCloseBtn" onclick="stopVoiceEntry()">Cancel</button><button type="button" class="voice-retry-btn" id="voiceRetryBtn" onclick="retryVoiceFromConfirm()">Dubara Bolo</button><button type="button" class="voice-edit-btn" id="voiceEditBtn" onclick="editVoicePending()">Edit</button><button type="button" class="voice-save-btn" id="voiceSaveBtn" onclick="confirmVoicePendingSave()">Save</button><button type="button" class="voice-done-btn" id="voiceDoneBtn" onclick="finishVoiceEntry()">Stop &amp; Done</button></div></div></div><script>
 const STORAGE_KEY = "rojmel_entries_v1";
 const ACCOUNTS_KEY = "rojmel_accounts_v1";
 const URL_KEY = "rojmel_script_url";
@@ -1077,6 +1097,43 @@ let activeVoiceRecognition = null;
 let voiceSourceMode = "home";
 let voiceLiveTranscript = "";
 let voiceEqAnimTimer = null;
+const VOICE_LANG_KEY = "rojmel_voice_lang";
+let voicePendingParsed = null;
+let voiceCandidatesPool = [];
+
+function getVoiceLang() {
+  try {
+    const saved = localStorage.getItem(VOICE_LANG_KEY);
+    if (saved === "en-IN" || saved === "hi-IN") return saved;
+  } catch (e) {}
+  return "hi-IN";
+}
+
+function updateVoiceLangButtons() {
+  const lang = getVoiceLang();
+  const hi = document.getElementById("vLangHi");
+  const en = document.getElementById("vLangEn");
+  const sub = document.getElementById("voiceSub");
+  if (hi) hi.classList.toggle("active", lang === "hi-IN");
+  if (en) en.classList.toggle("active", lang === "en-IN");
+  if (sub) {
+    sub.textContent = lang === "en-IN"
+      ? 'Say: "cash in 5000 Ramesh" or "500 petrol expense"'
+      : 'Bolo: "5000 कैश इन रमेश" ya "500 पेट्रोल खर्च"';
+  }
+}
+
+function setVoiceLang(lang, restartIfOpen) {
+  const safe = (lang === "en-IN") ? "en-IN" : "hi-IN";
+  try { localStorage.setItem(VOICE_LANG_KEY, safe); } catch (e) {}
+  updateVoiceLangButtons();
+  if (restartIfOpen) {
+    const ov = document.getElementById("voiceOverlay");
+    if (ov && ov.classList.contains("show")) {
+      startVoiceEntry(voiceSourceMode);
+    }
+  }
+}
 
 function setVoiceEqLevel(level) {
   const clamped = Math.max(0.08, Math.min(1, Number(level) || 0.08));
@@ -1103,25 +1160,369 @@ function stopIdleVoiceEq() {
   }
 }
 
-function updateVoiceLivePreview(text) {
+function convertDevanagariDigits(s) {
+  return String(s || "").replace(/[\u0966-\u096F]/g, ch => String(ch.charCodeAt(0) - 0x0966));
+}
+
+function convertSpokenIndianNumbers(input) {
+  let s = " " + convertDevanagariDigits(input).toLowerCase() + " ";
+  s = s.replace(/[।,]+/g, " ");
+  // Common Hindi/Hinglish fractional thousands/hundreds
+  const phraseReplacements = [
+    [/(?:सवा\s+दो|sava\s+do|sawa\s+do)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 2250 "],
+    [/(?:सवा\s+तीन|sava\s+teen|sawa\s+teen)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 3250 "],
+    [/(?:डेढ़|डेढ|dedh|dhedh)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 1500 "],
+    [/(?:ढाई|dhai)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 2500 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:तीन|teen|tin)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 3500 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:चार|char|chaar)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 4500 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:पांच|पाँच|panch|paanch)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 5500 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:छह|छः|chhe|che)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 6500 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:सात|saat|sat)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 7500 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:आठ|aath|ath)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 8500 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:नौ|nau)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 9500 "],
+    [/(?:डेढ़|डेढ|dedh|dhedh)\s*(?:सौ|sau)/g, " 150 "],
+    [/(?:ढाई|dhai)\s*(?:सौ|sau)/g, " 250 "],
+    [/(?:डेढ़|डेढ|dedh|dhedh)\s*(?:लाख|lakh|lac)/g, " 150000 "],
+    [/(?:ढाई|dhai)\s*(?:लाख|lakh|lac)/g, " 250000 "],
+    [/(?:पौने|paune)\s*(?:दो|do)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 1750 "],
+    [/(?:पौने|paune)\s*(?:तीन|teen|tin)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 2750 "],
+    [/(?:सवा|sava|sawa)\s*(?:सौ|sau)/g, " 125 "],
+    [/(?:सवा|sava|sawa)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 1250 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:दो|do)\s*(?:सौ|sau)/g, " 250 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:तीन|teen|tin)\s*(?:सौ|sau)/g, " 350 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:चार|char|chaar)\s*(?:सौ|sau)/g, " 450 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:पांच|पाँच|panch|paanch)\s*(?:सौ|sau)/g, " 550 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:छह|छः|chhe|che)\s*(?:सौ|sau)/g, " 650 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:सात|saat|sat)\s*(?:सौ|sau)/g, " 750 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:आठ|aath|ath)\s*(?:सौ|sau)/g, " 850 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:नौ|nau)\s*(?:सौ|sau)/g, " 950 "]
+  ];
+  phraseReplacements.forEach(([re, rep]) => { s = s.replace(re, rep); });
+
+  // Normalize Hindi multipliers to English tokens for clean numeric math
+  s = s.replace(/करोड़|करोड|crores?/g, " crore ");
+  s = s.replace(/लाख|lakhs?|lacs?/g, " lakh ");
+  s = s.replace(/हज़ार|हजार|हज़ार|haza+r|thousands?/g, " hazar ");
+  s = s.replace(/सौ|hundreds?/g, " sau ");
+
+  // Handle Devanagari + Hinglish + English number words (0-99)
+  const wordMap = {
+    "एक": 1, "one": 1, "ek": 1,
+    "दो": 2, "two": 2, "do": 2,
+    "तीन": 3, "three": 3, "teen": 3, "tin": 3,
+    "चार": 4, "four": 4, "char": 4, "chaar": 4,
+    "पांच": 5, "पाँच": 5, "five": 5, "paanch": 5, "panch": 5,
+    "छह": 6, "छः": 6, "छे": 6, "six": 6, "chhe": 6, "che": 6,
+    "सात": 7, "seven": 7, "saat": 7, "sat": 7,
+    "आठ": 8, "eight": 8, "aath": 8, "ath": 8,
+    "नौ": 9, "nine": 9, "nau": 9,
+    "दस": 10, "ten": 10, "das": 10, "dus": 10,
+    "ग्यारह": 11, "eleven": 11, "gyarah": 11,
+    "बारह": 12, "twelve": 12, "barah": 12,
+    "तेरह": 13, "thirteen": 13, "terah": 13,
+    "चौदह": 14, "fourteen": 14, "chaudah": 14,
+    "पंद्रह": 15, "पन्द्रह": 15, "fifteen": 15, "pandrah": 15,
+    "सोलह": 16, "sixteen": 16, "solah": 16,
+    "सत्रह": 17, "seventeen": 17, "satrah": 17,
+    "अठारह": 18, "eighteen": 18, "atharah": 18,
+    "उन्नीस": 19, "nineteen": 19, "unnis": 19,
+    "बीस": 20, "twenty": 20, "bees": 20, "bis": 20,
+    "इक्कीस": 21, "बाईस": 22, "तेईस": 23, "चौबीस": 24,
+    "पच्चीस": 25, "pachis": 25, "pachchis": 25, "twenty five": 25,
+    "छब्बीस": 26, "सत्ताईस": 27, "अट्ठाईस": 28, "उनतीस": 29,
+    "तीस": 30, "thirty": 30, "tees": 30,
+    "पैंतीस": 35, "paintis": 35, "thirty five": 35,
+    "चालीस": 40, "forty": 40, "chalis": 40,
+    "पैंतालीस": 45, "paintalis": 45, "forty five": 45,
+    "पचास": 50, "fifty": 50, "pachas": 50,
+    "साठ": 60, "sixty": 60, "saath": 60,
+    "पैंसठ": 65, "पैसठ": 65,
+    "सत्तर": 70, "seventy": 70, "sattar": 70,
+    "पचहत्तर": 75, "pachhattar": 75, "seventy five": 75,
+    "अस्सी": 80, "eighty": 80, "assi": 80,
+    "पचासी": 85,
+    "नब्बे": 90, "ninety": 90, "nabbe": 90,
+    "पचानवे": 95, "पंच्यानवे": 95
+  };
+
+  Object.keys(wordMap).sort((a, b) => b.length - a.length).forEach(w => {
+    const val = wordMap[w];
+    const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const boundary = "(^|\\s)" + escaped + "(?=\\s*(?:crore|lakh|hazar|sau|k)(?:\\s|$))";
+    s = s.replace(new RegExp(boundary, "g"), "$1 " + val + " ");
+  });
+
+  // Also convert standalone Hindi number words if followed by rupee words
+  Object.keys(wordMap).sort((a, b) => b.length - a.length).forEach(w => {
+    if (w === "दो" || w === "do") return; // avoid eating Hindi verb "do" ("kar do")
+    const val = wordMap[w];
+    const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    s = s.replace(new RegExp("(^|\\s)" + escaped + "(?=\\s*(?:रुपये|रुपया|रूपये|rupees|rupee|rupaye|rs)(?:\\s|$))", "g"), "$1 " + val + " ");
+  });
+
+  return s.replace(/\s+/g, " ").trim();
+}
+
+function transliterateDevanagari(text) {
+  const map = {
+    "अ":"a","आ":"a","इ":"i","ई":"i","उ":"u","ऊ":"u","ए":"e","ऐ":"ai","ओ":"o","औ":"au","ऋ":"ri",
+    "ा":"a","ि":"i","ी":"i","ु":"u","ू":"u","े":"e","ै":"ai","ो":"o","ौ":"au","ृ":"ri",
+    "ं":"n","ँ":"n","ः":"h","्":"",
+    "क":"k","ख":"kh","ग":"g","घ":"gh","ङ":"n",
+    "च":"ch","छ":"chh","ज":"j","झ":"jh","ञ":"n",
+    "ट":"t","ठ":"th","ड":"d","ढ":"dh","ण":"n",
+    "त":"t","थ":"th","द":"d","ध":"dh","न":"n",
+    "प":"p","फ":"f","ब":"b","भ":"bh","म":"m",
+    "य":"y","र":"r","ल":"l","व":"v","श":"sh","ष":"sh","स":"s","ह":"h",
+    "ड़":"r","ढ़":"rh","क़":"k","ख़":"kh","ग़":"g","ज़":"z","फ़":"f","ळ":"l"
+  };
+  let out = "";
+  const s = String(text || "");
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (map[ch] !== undefined) out += map[ch];
+    else out += ch;
+  }
+  return out;
+}
+
+function phoneticKey(text) {
+  let s = transliterateDevanagari(text).toLowerCase();
+  s = s.replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+  // Collapse common Indian English / Hindi vowel & consonant differences
+  s = s.replace(/ph/g, "f")
+    .replace(/w/g, "v")
+    .replace(/ee/g, "i")
+    .replace(/oo/g, "u")
+    .replace(/aa/g, "a")
+    .replace(/([a-z])\1+/g, "$1")
+    .replace(/sh/g, "s")
+    .replace(/z/g, "j")
+    .replace(/bh/g, "b")
+    .replace(/dh/g, "d")
+    .replace(/th/g, "t")
+    .replace(/kh/g, "k")
+    .replace(/gh/g, "g");
+  return s;
+}
+
+function editDistance(a, b) {
+  const m = a.length, n = b.length;
+  if (!m) return n;
+  if (!n) return m;
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+    }
+  }
+  return dp[m][n];
+}
+
+function matchExistingAccount(rawDetail) {
+  const clean = normalizeName(rawDetail);
+  if (!clean) return { name: "", matched: false, score: 0 };
+  const accounts = (typeof getAllAccounts === "function") ? getAllAccounts() : [];
+  if (!accounts.length) return { name: clean, matched: false, score: 0 };
+
+  // 1. Exact match
+  if (accounts.includes(clean)) return { name: clean, matched: true, score: 1.0 };
+
+  const qPhon = phoneticKey(clean).replace(/\s+/g, "");
+  const qCompact = transliterateDevanagari(clean).toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (!qCompact || qCompact.length < 2) return { name: clean, matched: false, score: 0 };
+
+  let bestAcc = "";
+  let bestScore = 0;
+  for (let i = 0; i < accounts.length; i++) {
+    const acc = accounts[i];
+    const aCompact = transliterateDevanagari(acc).toLowerCase().replace(/[^a-z0-9]/g, "");
+    const aPhon = phoneticKey(acc).replace(/\s+/g, "");
+    if (!aCompact) continue;
+
+    if (aCompact === qCompact || aPhon === qPhon) {
+      return { name: acc, matched: true, score: 0.98 };
+    }
+
+    const dRaw = editDistance(qCompact, aCompact) / Math.max(qCompact.length, aCompact.length);
+    const dPhon = editDistance(qPhon, aPhon) / Math.max(qPhon.length, aPhon.length);
+    let sim = 1 - Math.min(dRaw, dPhon);
+
+    // Bonus for prefix match
+    if (qPhon.length >= 3 && (aPhon.startsWith(qPhon) || qPhon.startsWith(aPhon))) {
+      sim = Math.max(sim, 0.8);
+    }
+    if (sim > bestScore) {
+      bestScore = sim;
+      bestAcc = acc;
+    }
+  }
+  if (bestAcc && bestScore >= 0.72) {
+    return { name: bestAcc, matched: true, score: bestScore };
+  }
+  return { name: clean, matched: false, score: bestScore };
+}
+
+function extractAmountFromText(text) {
+  let s = " " + text + " ";
+  let total = 0;
+  let found = false;
+
+  const croreMatch = s.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*crore(?=\s|$)/i);
+  if (croreMatch) {
+    total += parseFloat(croreMatch[1]) * 10000000;
+    s = s.replace(croreMatch[0], " ");
+    found = true;
+  }
+  const lakhMatch = s.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*lakh(?=\s|$)/i);
+  if (lakhMatch) {
+    total += parseFloat(lakhMatch[1]) * 100000;
+    s = s.replace(lakhMatch[0], " ");
+    found = true;
+  }
+  const kMatch = s.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*(?:hazar|k)(?=\s|$)/i);
+  if (kMatch) {
+    total += parseFloat(kMatch[1]) * 1000;
+    s = s.replace(kMatch[0], " ");
+    found = true;
+  }
+  const hMatch = s.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*sau(?=\s|$)/i);
+  if (hMatch) {
+    total += parseFloat(hMatch[1]) * 100;
+    s = s.replace(hMatch[0], " ");
+    found = true;
+  }
+  if (found) {
+    // Capture trailing small number like "2 hazar 50" -> 2050
+    const tailMatch = s.match(/(?:^|\s)(\d{1,3}(?:\.\d+)?)(?=\s|$)/);
+    if (tailMatch && parseFloat(tailMatch[1]) < 1000) {
+      total += parseFloat(tailMatch[1]);
+      s = s.replace(tailMatch[0], " ");
+    }
+    return { amount: total, rest: s.replace(/\s+/g, " ").trim() };
+  }
+
+  // Handle "2 500" or plain "5000"
+  const plainNums = s.match(/\d+(?:\.\d+)?/g);
+  if (plainNums && plainNums.length) {
+    const first = plainNums[0];
+    const amt = parseFloat(first);
+    s = s.replace(first, " ");
+    return { amount: amt, rest: s.replace(/\s+/g, " ").trim() };
+  }
+  return { amount: NaN, rest: s.replace(/\s+/g, " ").trim() };
+}
+
+function parseVoiceEntry(rawText, fallbackType) {
+  const orig = String(rawText || "").trim();
+  if (!orig) return { type: null, amount: NaN, detail: "", rawDetail: "", matched: false, raw: orig };
+
+  let s = convertSpokenIndianNumbers(orig)
+    .replace(/₹|rs\.?/gi, " ")
+    .replace(/\/\-/g, " ")
+    .replace(/(\d),(\d)/g, "$1$2")
+    .replace(/,/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  // Detect CASH IN / CASH OUT using Hindi (Devanagari) + Hinglish + English keywords
+  let type = null;
+  const outRe = /(?:^|\s)(cash\s*out|cashout|cash-out|कैश\s*आउट|कैशआउट|केस\s*आउट|खर्च|खर्चा|खर्चे|खर्ची|पेमेंट|भुगतान|दिया|दिए|दी|निकाला|निकाले|भेजा|भेजे|गया|गए|माइनस|डेबिट|उधार\s*दिया|kharch|kharcha|kharche|expense|expenses|debit|paid|payment|pay|diya|diye|nikala|nikale|spent|bheja|bheje|minus|gaya|gaye)(?=\s|$)/i;
+  const inRe = /(?:^|\s)(cash\s*in|cashin|cash-in|कैश\s*इन|कैशइन|केस\s*इन|जमा|आया|आए|आई|मिला|मिले|मिली|प्लस|क्रेडिट|इनकम|वसूली|वसूल|रसीद|नकद\s*आया|पैसा\s*आया|jama|income|credit|receive|received|aaya|aaye|mila|mile|plus|deposit|vasuli|vasul)(?=\s|$)/i;
+
+  if (outRe.test(s)) {
+    type = "-";
+    s = s.replace(new RegExp(outRe.source, "gi"), " ");
+  } else if (inRe.test(s)) {
+    type = "+";
+    s = s.replace(new RegExp(inRe.source, "gi"), " ");
+  } else if (/^\s*(out|आउट)\s+/i.test(s)) {
+    type = "-";
+    s = s.replace(/^\s*(out|आउट)\s+/i, " ");
+  } else if (/^\s*(in|इन)\s+/i.test(s)) {
+    type = "+";
+    s = s.replace(/^\s*(in|इन)\s+/i, " ");
+  } else if (fallbackType === "+" || fallbackType === "-") {
+    type = fallbackType;
+  }
+
+  // Extract amount cleanly
+  const amtObj = extractAmountFromText(s);
+  const amount = amtObj.amount;
+  s = amtObj.rest;
+
+  // Strip Hindi + Hinglish + English filler words (preserving Devanagari & English letters)
+  const fillerRe = /(?:^|\s)(रुपये|रुपया|रूपये|रूपया|रु|पैसे|पैसा|का|की|के|को|से|में|मे|ने|पर|एंट्री|डालो|लिखो|करो|कर\s*दो|करदो|करना|हैं|है|था|थी|थे|प्लीज|ना|जी|rupees|rupee|rupaye|rupaya|inr|entry|add|karo|kar|kardo|karna|done|do|de|me|mein|ka|ki|ke|ko|se|to|for|from|at|name|party|account|amount|please|pls)(?=\s|$)/gi;
+  s = s.replace(fillerRe, " ");
+  s = s.replace(/[^a-zA-Z0-9\u0900-\u097F\s.&'-]/g, " ").replace(/\s+/g, " ").trim();
+
+  const rawDetail = normalizeName(s);
+  const matchedObj = matchExistingAccount(rawDetail);
+  return {
+    type,
+    amount,
+    detail: matchedObj.name || rawDetail,
+    rawDetail,
+    matched: matchedObj.matched,
+    matchScore: matchedObj.score || 0,
+    raw: orig
+  };
+}
+
+function scoreVoiceCandidate(txt, conf, fallbackType) {
+  const p = parseVoiceEntry(txt, fallbackType);
+  let score = 0;
+  if (p.type) score += 3;
+  if (!isNaN(p.amount) && p.amount > 0) score += 5;
+  if (p.detail && p.detail.length >= 2) score += 3;
+  if (p.matched) score += 4;
+  if (typeof conf === "number" && conf >= 0) score += conf * 2.5;
+  return { text: txt, parsed: p, score };
+}
+
+function pickBestVoiceCandidate(candidates, scores, fallbackType) {
+  if (!Array.isArray(candidates) || !candidates.length) return { best: "", ranked: [] };
+  const seen = new Set();
+  const ranked = [];
+  candidates.forEach((c, idx) => {
+    const txt = String(c || "").trim();
+    if (!txt || seen.has(txt.toLowerCase())) return;
+    seen.add(txt.toLowerCase());
+    const conf = (Array.isArray(scores) && typeof scores[idx] === "number") ? scores[idx] : -1;
+    ranked.push(scoreVoiceCandidate(txt, conf, fallbackType));
+  });
+  ranked.sort((a, b) => b.score - a.score);
+  return { best: ranked.length ? ranked[0].text : "", ranked };
+}
+
+function renderVoicePreviewPill(p) {
   const prev = document.getElementById("voicePreview");
   if (!prev) return;
-  const fallbackType = (voiceSourceMode === "entry") ? currentType : null;
-  const p = parseVoiceEntry(text, fallbackType);
-  const hasAny = p.type || (!isNaN(p.amount) && p.amount > 0) || p.detail;
+  const hasAny = p && (p.type || (!isNaN(p.amount) && p.amount > 0) || p.detail);
   if (!hasAny) {
-    prev.classList.remove("show", "out");
+    prev.classList.remove("show", "out", "confirm-mode");
     return;
   }
   const typeEl = document.getElementById("vpType");
   const amtEl = document.getElementById("vpAmt");
   const nameEl = document.getElementById("vpName");
+  const matchEl = document.getElementById("vpMatch");
   const isOut = p.type === "-";
   prev.classList.toggle("out", isOut);
   if (typeEl) typeEl.textContent = p.type ? (isOut ? "CASH OUT" : "CASH IN") : "TYPE?";
   if (amtEl) amtEl.textContent = (!isNaN(p.amount) && p.amount > 0) ? ("₹" + p.amount) : "Amount?";
   if (nameEl) nameEl.textContent = p.detail || "Name?";
+  if (matchEl) matchEl.textContent = p.matched ? "✓ Saved A/c" : "";
   prev.classList.add("show");
+}
+
+function updateVoiceLivePreview(text) {
+  const fallbackType = (voiceSourceMode === "entry") ? currentType : null;
+  const p = parseVoiceEntry(text, fallbackType);
+  renderVoicePreviewPill(p);
 }
 
 function showVoiceOverlay(title, heard, isError, showApkBtn) {
@@ -1132,11 +1533,20 @@ function showVoiceOverlay(title, heard, isError, showApkBtn) {
   const apkBtn = document.getElementById("voiceApkBtn");
   const closeBtn = document.getElementById("voiceCloseBtn");
   const prev = document.getElementById("voicePreview");
-  if (card) card.classList.toggle("error", !!isError);
+  const alts = document.getElementById("voiceAlts");
+  updateVoiceLangButtons();
+  if (card) {
+    card.classList.toggle("error", !!isError);
+    card.classList.remove("confirm");
+  }
   if (t) t.textContent = title || (isError ? "Mic issue" : "Sun raha hu...");
   if (h) h.textContent = heard || (isError ? "" : "Boliye...");
   if (prev && (isError || !heard || heard === "Boliye..." || heard === "Android mic khul raha hai...")) {
-    prev.classList.remove("show", "out");
+    prev.classList.remove("show", "out", "confirm-mode");
+  }
+  if (alts) {
+    alts.innerHTML = "";
+    alts.classList.remove("show");
   }
   if (apkBtn) apkBtn.classList.toggle("show", !!showApkBtn);
   if (closeBtn) closeBtn.textContent = isError ? "Close" : "Cancel";
@@ -1147,15 +1557,22 @@ function showVoiceOverlay(title, heard, isError, showApkBtn) {
 function hideVoiceOverlay() {
   stopIdleVoiceEq();
   voiceLiveTranscript = "";
+  voicePendingParsed = null;
+  voiceCandidatesPool = [];
   const ov = document.getElementById("voiceOverlay");
   const card = ov ? ov.querySelector(".voice-card") : null;
   const apkBtn = document.getElementById("voiceApkBtn");
   const closeBtn = document.getElementById("voiceCloseBtn");
   const prev = document.getElementById("voicePreview");
-  if (card) card.classList.remove("error");
+  const alts = document.getElementById("voiceAlts");
+  if (card) card.classList.remove("error", "confirm");
   if (apkBtn) apkBtn.classList.remove("show");
   if (closeBtn) closeBtn.textContent = "Cancel";
-  if (prev) prev.classList.remove("show", "out");
+  if (prev) prev.classList.remove("show", "out", "confirm-mode");
+  if (alts) {
+    alts.innerHTML = "";
+    alts.classList.remove("show");
+  }
   if (ov) ov.classList.remove("show");
 }
 
@@ -1184,161 +1601,50 @@ function finishVoiceEntry() {
     return;
   }
   if (voiceLiveTranscript.trim()) {
-    handleParsedVoiceTranscript(voiceLiveTranscript.trim());
+    handleParsedVoiceTranscript(voiceLiveTranscript.trim(), []);
   } else {
     hideVoiceOverlay();
   }
 }
 
-function convertSpokenIndianNumbers(input) {
-  let s = input.toLowerCase();
-  // Quick compound phrases first
-  s = s.replace(/\bdedh\s+haza+r\b|\bdh?edh\s+haza+r\b/g, " 1500 ");
-  s = s.replace(/\bdhai\s+haza+r\b/g, " 2500 ");
-  s = s.replace(/\bsadhe\s+teen\s+haza+r\b/g, " 3500 ");
-  s = s.replace(/\bsadhe\s+char\s+haza+r\b/g, " 4500 ");
-  s = s.replace(/\bsadhe\s+pa+nch\s+haza+r\b/g, " 5500 ");
-  s = s.replace(/\bdedh\s+sau\b/g, " 150 ");
-  s = s.replace(/\bdhai\s+sau\b/g, " 250 ");
-
-  const wordMap = {
-    "one": 1, "ek": 1, "two": 2, "do": 2, "three": 3, "teen": 3, "tin": 3,
-    "four": 4, "char": 4, "chaar": 4, "five": 5, "paanch": 5, "panch": 5,
-    "six": 6, "chhe": 6, "che": 6, "seven": 7, "saat": 7, "sat": 7,
-    "eight": 8, "aath": 8, "ath": 8, "nine": 9, "nau": 9, "no": 9,
-    "ten": 10, "das": 10, "dus": 10, "twenty": 20, "bees": 20, "bis": 20,
-    "thirty": 30, "tees": 30, "forty": 40, "chalis": 40, "fifty": 50, "pachas": 50,
-    "sixty": 60, "saath": 60, "seventy": 70, "sattar": 70, "eighty": 80, "assi": 80,
-    "ninety": 90, "nabbe": 90, "fifteen": 15, "pandrah": 15, "twelve": 12, "barah": 12,
-    "twenty five": 25, "pachis": 25, "pachchis": 25
-  };
-
-  Object.keys(wordMap).sort((a, b) => b.length - a.length).forEach(w => {
-    const val = wordMap[w];
-    s = s.replace(new RegExp("\\b" + w + "\\s*(lakh|lac|lakhs)\\b", "g"), " " + (val * 100000) + " ");
-    s = s.replace(new RegExp("\\b" + w + "\\s*(hazar|hazaar|thousand|k)\\b", "g"), " " + (val * 1000) + " ");
-    s = s.replace(new RegExp("\\b" + w + "\\s*(sau|so|hundred)\\b", "g"), " " + (val * 100) + " ");
-  });
-  return s;
+function toggleVoicePendingType() {
+  if (!voicePendingParsed) return;
+  const ov = document.getElementById("voiceOverlay");
+  const card = ov ? ov.querySelector(".voice-card") : null;
+  if (!card || !card.classList.contains("confirm")) return;
+  voicePendingParsed.type = (voicePendingParsed.type === "-") ? "+" : "-";
+  renderVoicePreviewPill(voicePendingParsed);
+  if (typeof triggerHaptic === "function") triggerHaptic(15);
 }
 
-function parseVoiceEntry(rawText, fallbackType) {
-  const orig = String(rawText || "").trim();
-  if (!orig) return { type: null, amount: NaN, detail: "", raw: orig };
-  let s = convertSpokenIndianNumbers(orig)
-    .replace(/₹/g, " ")
-    .replace(/\/\-/g, " ")
-    .replace(/,/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-
-  // Detect type with broad Hinglish business keywords
-  let type = null;
-  const outRe = /\b(cash\s*out|cashout|cash-out|kharch|kharcha|expense|expenses|debit|paid|payment|pay|diya|diye|nikala|nikale|spent|bheja|bheje|minus|gaya|gaye)\b/i;
-  const inRe = /\b(cash\s*in|cashin|cash-in|jama|income|credit|receive|received|aaya|aaye|mila|mile|plus|deposit|vasuli|vasul)\b/i;
-  if (outRe.test(s)) {
-    type = "-";
-    s = s.replace(new RegExp(outRe.source, "gi"), " ");
-  } else if (inRe.test(s)) {
-    type = "+";
-    s = s.replace(new RegExp(inRe.source, "gi"), " ");
-  } else if (/^\s*out\b/i.test(s)) {
-    type = "-";
-    s = s.replace(/^\s*out\b/i, " ");
-  } else if (/^\s*in\b/i.test(s)) {
-    type = "+";
-    s = s.replace(/^\s*in\b/i, " ");
-  } else if (fallbackType === "+" || fallbackType === "-") {
-    type = fallbackType;
-  }
-
-  // Handle spoken "lakh", "hazar/thousand/k", "sau/hundred" after digits, including sums like "1000 500"
-  let amount = NaN;
-  const lakhMatch = s.match(/(\d+(?:\.\d+)?)\s*(lakh|lac|lakhs)\b/i);
-  if (lakhMatch) {
-    amount = parseFloat(lakhMatch[1]) * 100000;
-    s = s.replace(lakhMatch[0], " ");
-  } else {
-    const kMatch = s.match(/(\d+(?:\.\d+)?)\s*(k|hazar|hazaar|thousand)\b/i);
-    if (kMatch) {
-      amount = parseFloat(kMatch[1]) * 1000;
-      s = s.replace(kMatch[0], " ");
-      const tailHundred = s.match(/\b(\d+(?:\.\d+)?)\s*(sau|hundred)\b/i);
-      if (tailHundred) {
-        amount += parseFloat(tailHundred[1]) * 100;
-        s = s.replace(tailHundred[0], " ");
-      }
-    } else {
-      const hMatch = s.match(/(\d+(?:\.\d+)?)\s*(sau|hundred)\b/i);
-      if (hMatch) {
-        amount = parseFloat(hMatch[1]) * 100;
-        s = s.replace(hMatch[0], " ");
-      } else {
-        const plainNums = s.match(/(\d+(?:\.\d+)?)/g);
-        if (plainNums && plainNums.length) {
-          amount = parseFloat(plainNums[0]);
-          s = s.replace(plainNums[0], " ");
-        }
-      }
-    }
-  }
-
-  // Remove filler words to extract clean party / account name
-  const fillerRe = /\b(rupees|rupee|rupaye|rupaya|rs|inr|entry|add|karo|kar|kardo|karna|done|do|de|me|mein|ka|ki|ke|ko|se|to|for|from|at|name|party|account|amount|please|pls)\b/gi;
-  const detail = normalizeName(s.replace(fillerRe, " ").replace(/[^a-zA-Z0-9\s.&'-]/g, " ").replace(/\s+/g, " ").trim());
-  return { type, amount, detail, raw: orig };
-}
-
-function pickBestVoiceCandidate(candidates, fallbackType) {
-  if (!Array.isArray(candidates) || !candidates.length) return "";
-  let bestText = String(candidates[0] || "");
-  let bestScore = -1;
-  candidates.forEach(c => {
-    const txt = String(c || "").trim();
-    if (!txt) return;
-    const p = parseVoiceEntry(txt, fallbackType);
-    let score = 0;
-    if (p.type) score += 3;
-    if (!isNaN(p.amount) && p.amount > 0) score += 4;
-    if (p.detail && p.detail.length >= 2) score += 3;
-    if (score > bestScore) {
-      bestScore = score;
-      bestText = txt;
-    }
-  });
-  return bestText;
-}
-
-function handleParsedVoiceTranscript(transcript) {
-  hideVoiceOverlay();
-  const fallbackType = (voiceSourceMode === "entry") ? currentType : null;
-  const parsed = parseVoiceEntry(transcript, fallbackType);
-  const statusEl = voiceSourceMode === "entry" ? document.getElementById("entryStatus") : document.getElementById("syncStatus");
-
-  if (!parsed.raw) {
-    if (statusEl) statusEl.textContent = "Aawaz samajh nahi aayi. Dobara boliye.";
+function renderVoiceAltChips(ranked, selectedText) {
+  const alts = document.getElementById("voiceAlts");
+  if (!alts) return;
+  alts.innerHTML = "";
+  const shown = (ranked || []).filter(item => item.text !== selectedText).slice(0, 3);
+  if (!shown.length) {
+    alts.classList.remove("show");
     return;
   }
+  shown.forEach(item => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "voice-alt-chip";
+    btn.textContent = item.text;
+    btn.onclick = () => {
+      voicePendingParsed = item.parsed;
+      const h = document.getElementById("voiceHeard");
+      if (h) h.textContent = item.text;
+      renderVoicePreviewPill(voicePendingParsed);
+      renderVoiceAltChips(ranked, item.text);
+      if (typeof triggerHaptic === "function") triggerHaptic(15);
+    };
+    alts.appendChild(btn);
+  });
+  alts.classList.add("show");
+}
 
-  if (parsed.type && parsed.detail && !isNaN(parsed.amount) && parsed.amount > 0) {
-    editingIndex = -1;
-    editReturnScreen = "homeScreen";
-    document.getElementById("editTypeToggle").style.display = "none";
-    document.getElementById("deleteBtn").style.display = "none";
-    resetSaveBtnState("Done / Save Entry");
-    document.getElementById("saveBtn").textContent = "Done / Save Entry";
-    document.getElementById("entryDate").value = todayISO();
-    document.getElementById("entryAmount").value = String(parsed.amount);
-    document.getElementById("entryName").value = parsed.detail;
-    applyEntryTypeUI(parsed.type, false);
-    closeAutocomplete();
-    openScreen("entryScreen");
-    document.getElementById("entryStatus").textContent = "Voice: " + (parsed.type === "+" ? "CASH IN" : "CASH OUT") + " | " + parsed.detail + " | ₹" + parsed.amount;
-    saveEntry();
-    return;
-  }
-
-  // Partial parse: open Entry screen prefilled with what was detected
+function prefillEntryFromParsed(parsed) {
   editingIndex = -1;
   editReturnScreen = "homeScreen";
   document.getElementById("editTypeToggle").style.display = "none";
@@ -1346,15 +1652,81 @@ function handleParsedVoiceTranscript(transcript) {
   resetSaveBtnState("Done / Save Entry");
   document.getElementById("saveBtn").textContent = "Done / Save Entry";
   document.getElementById("entryDate").value = todayISO();
-  if (parsed.type) applyEntryTypeUI(parsed.type, false);
-  else applyEntryTypeUI(currentType || "+", false);
-  if (!isNaN(parsed.amount) && parsed.amount > 0) document.getElementById("entryAmount").value = String(parsed.amount);
-  else document.getElementById("entryAmount").value = "";
-  if (parsed.detail) document.getElementById("entryName").value = parsed.detail;
-  else document.getElementById("entryName").value = "";
+  applyEntryTypeUI(parsed.type || currentType || "+", false);
+  document.getElementById("entryAmount").value = (!isNaN(parsed.amount) && parsed.amount > 0) ? String(parsed.amount) : "";
+  document.getElementById("entryName").value = parsed.detail || "";
   closeAutocomplete();
   openScreen("entryScreen");
-  document.getElementById("entryStatus").textContent = "Suna: \"" + parsed.raw + "\". Baki detail check karke Done dabayein.";
+}
+
+function confirmVoicePendingSave() {
+  if (!voicePendingParsed) return;
+  const p = voicePendingParsed;
+  if (!p.type || !p.detail || isNaN(p.amount) || p.amount <= 0) {
+    editVoicePending();
+    return;
+  }
+  hideVoiceOverlay();
+  prefillEntryFromParsed(p);
+  document.getElementById("entryStatus").textContent =
+    "Voice: " + (p.type === "+" ? "CASH IN" : "CASH OUT") + " | " + p.detail + " | ₹" + p.amount;
+  saveEntry();
+}
+
+function editVoicePending() {
+  const p = voicePendingParsed || parseVoiceEntry(voiceLiveTranscript, (voiceSourceMode === "entry") ? currentType : null);
+  hideVoiceOverlay();
+  prefillEntryFromParsed(p);
+  document.getElementById("entryStatus").textContent =
+    p.raw ? ('Suna: "' + p.raw + '". Detail check karke Done dabayein.') : "Detail check karke Done dabayein.";
+  if (isNaN(p.amount) || p.amount <= 0) document.getElementById("entryAmount").focus();
+  else if (!p.detail) document.getElementById("entryName").focus();
+}
+
+function retryVoiceFromConfirm() {
+  startVoiceEntry(voiceSourceMode);
+}
+
+function handleParsedVoiceTranscript(transcript, rankedCandidates) {
+  stopIdleVoiceEq();
+  const fallbackType = (voiceSourceMode === "entry") ? currentType : null;
+  const parsed = parseVoiceEntry(transcript, fallbackType);
+  const statusEl = voiceSourceMode === "entry" ? document.getElementById("entryStatus") : document.getElementById("syncStatus");
+
+  if (!parsed.raw) {
+    hideVoiceOverlay();
+    if (statusEl) statusEl.textContent = "Aawaz samajh nahi aayi. Dobara boliye.";
+    return;
+  }
+
+  // If complete entry detected, show quick 1-tap Confirm card (no blind wrong auto-save!)
+  if (parsed.type && parsed.detail && !isNaN(parsed.amount) && parsed.amount > 0) {
+    voicePendingParsed = parsed;
+    voiceCandidatesPool = rankedCandidates || [];
+    const ov = document.getElementById("voiceOverlay");
+    const card = ov ? ov.querySelector(".voice-card") : null;
+    const t = document.getElementById("voiceTitle");
+    const h = document.getElementById("voiceHeard");
+    const closeBtn = document.getElementById("voiceCloseBtn");
+    const prev = document.getElementById("voicePreview");
+    if (card) {
+      card.classList.remove("error");
+      card.classList.add("confirm");
+    }
+    if (t) t.textContent = "Entry check karein";
+    if (h) h.textContent = parsed.raw;
+    if (closeBtn) closeBtn.textContent = "Cancel";
+    renderVoicePreviewPill(parsed);
+    if (prev) prev.classList.add("confirm-mode");
+    renderVoiceAltChips(voiceCandidatesPool, parsed.raw);
+    if (ov) ov.classList.add("show");
+    return;
+  }
+
+  // Partial parse: open Entry screen prefilled with what was detected
+  hideVoiceOverlay();
+  prefillEntryFromParsed(parsed);
+  document.getElementById("entryStatus").textContent = 'Suna: "' + parsed.raw + '". Baki detail check karke Done dabayein.';
   if (isNaN(parsed.amount) || parsed.amount <= 0) document.getElementById("entryAmount").focus();
   else if (!parsed.detail) document.getElementById("entryName").focus();
 }
@@ -1363,7 +1735,7 @@ window.onNativeVoiceState = function(state) {
   const t = document.getElementById("voiceTitle");
   if (!t) return;
   if (state === "connecting") t.textContent = "Mic ready ho raha hai...";
-  else if (state === "listening") t.textContent = "Sun raha hu...";
+  else if (state === "listening") t.textContent = getVoiceLang() === "hi-IN" ? "Sun raha hu (हिंदी)..." : "Listening (EN)...";
   else if (state === "speaking") t.textContent = "Likh raha hu...";
   else if (state === "processing") {
     stopIdleVoiceEq();
@@ -1383,14 +1755,14 @@ window.onNativeVoicePartial = function(text) {
   updateVoiceLivePreview(voiceLiveTranscript);
 };
 
-window.onNativeVoiceCandidates = function(candidates) {
+window.onNativeVoiceCandidates = function(candidates, scores) {
   const fallbackType = (voiceSourceMode === "entry") ? currentType : null;
-  const best = pickBestVoiceCandidate(candidates, fallbackType);
-  handleParsedVoiceTranscript(best);
+  const result = pickBestVoiceCandidate(candidates, scores, fallbackType);
+  handleParsedVoiceTranscript(result.best, result.ranked);
 };
 
 window.onNativeVoiceResult = function(text) {
-  handleParsedVoiceTranscript(text);
+  handleParsedVoiceTranscript(text, []);
 };
 
 window.onNativeVoiceError = function(msg) {
@@ -1407,12 +1779,26 @@ window.onNativeVoiceError = function(msg) {
 function startVoiceEntry(source) {
   voiceSourceMode = source || "home";
   voiceLiveTranscript = "";
+  voicePendingParsed = null;
+  voiceCandidatesPool = [];
+  const lang = getVoiceLang();
   const statusEl = voiceSourceMode === "entry" ? document.getElementById("entryStatus") : document.getElementById("syncStatus");
   if (typeof triggerHaptic === "function") triggerHaptic(22);
 
   // 1. Native Android APK bridge (inline WhatsApp-style SpeechRecognizer)
   if (window.RojmelNative) {
-    if (typeof window.RojmelNative.startVoice === "function") {
+    if (typeof window.RojmelNative.startVoiceWithLang === "function") {
+      try {
+        showVoiceOverlay(lang === "hi-IN" ? "Sun raha hu (हिंदी)..." : "Listening (EN)...", "Boliye...", false, false);
+        startIdleVoiceEq();
+        window.RojmelNative.startVoiceWithLang(lang);
+        return;
+      } catch (e) {
+        const em = (e && e.message) ? e.message : "unknown";
+        showVoiceOverlay("Mic nahi chala", "Android mic error: " + em, true, true);
+        return;
+      }
+    } else if (typeof window.RojmelNative.startVoice === "function") {
       try {
         showVoiceOverlay("Sun raha hu...", "Boliye...", false, false);
         startIdleVoiceEq();
@@ -1424,7 +1810,7 @@ function startVoiceEntry(source) {
         return;
       }
     } else {
-      const oldMsg = "Purana APK hai. Branded voice mic ke liye naya Rojmel.apk download karke install karein.";
+      const oldMsg = "Purana APK hai. Hindi/Hinglish voice mic ke liye naya Rojmel.apk download karke install karein.";
       if (statusEl) statusEl.textContent = oldMsg;
       showVoiceOverlay("APK Update Chahiye", oldMsg, true, true);
       return;
@@ -1446,21 +1832,30 @@ function startVoiceEntry(source) {
   }
 
   const rec = new SR();
-  rec.lang = "en-IN";
+  rec.lang = lang;
   rec.interimResults = true;
-  rec.maxAlternatives = 3;
+  rec.maxAlternatives = 5;
   activeVoiceRecognition = rec;
   let finalTranscript = "";
+  let finalAlts = [];
 
-  showVoiceOverlay("Sun raha hu...", "Boliye...", false, false);
+  showVoiceOverlay(lang === "hi-IN" ? "Sun raha hu (हिंदी)..." : "Listening (EN)...", "Boliye...", false, false);
   startIdleVoiceEq();
 
   rec.onresult = (event) => {
     let interim = "";
+    finalAlts = [];
     for (let i = event.resultIndex; i < event.results.length; i++) {
-      const t = event.results[i][0].transcript;
-      if (event.results[i].isFinal) finalTranscript += t + " ";
-      else interim += t;
+      const res = event.results[i];
+      const t = res[0].transcript;
+      if (res.isFinal) {
+        finalTranscript += t + " ";
+        for (let k = 0; k < res.length; k++) {
+          if (res[k] && res[k].transcript) finalAlts.push(res[k].transcript);
+        }
+      } else {
+        interim += t;
+      }
     }
     const combined = (finalTranscript + interim).trim();
     voiceLiveTranscript = combined;
@@ -1485,8 +1880,14 @@ function startVoiceEntry(source) {
   rec.onend = () => {
     activeVoiceRecognition = null;
     const text = (finalTranscript || voiceLiveTranscript).trim();
-    if (text) handleParsedVoiceTranscript(text);
-    else hideVoiceOverlay();
+    if (text) {
+      const pool = finalAlts.length ? finalAlts : [text];
+      const fallbackType = (voiceSourceMode === "entry") ? currentType : null;
+      const result = pickBestVoiceCandidate(pool, null, fallbackType);
+      handleParsedVoiceTranscript(result.best || text, result.ranked);
+    } else {
+      hideVoiceOverlay();
+    }
   };
 
   try {
