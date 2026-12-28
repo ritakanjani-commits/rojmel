@@ -90,6 +90,7 @@ body.kb-open #entryScreen .autocomplete-list{max-height:130px}
 const STORAGE_KEY = "rojmel_entries_v1";
 const ACCOUNTS_KEY = "rojmel_accounts_v1";
 const URL_KEY = "rojmel_script_url";
+const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwM_JddJh9xYVaA6OLPezZxuHBmF7VV_0cgY-BgMYQywRMN1nvOYL-eR51XpSLr4d0J/exec";
 const SILAK_KEY = "rojmel_base_silak";
 const BOOKS_KEY = "rojmel_books_v1";
 const ACTIVE_BOOK_KEY = "rojmel_active_book_v1";
@@ -511,7 +512,7 @@ const fromEntries = (entries || []).map(e => normalizeName(e.detail)).filter(Boo
 return setStoredAccounts([...current, ...fromEntries]);
 }
 function getScriptUrl() {
-return localStorage.getItem(URL_KEY) || "";
+return (localStorage.getItem(URL_KEY) || "").trim() || DEFAULT_SCRIPT_URL;
 }
 function getBaseSilak() {
 return parseFloat(localStorage.getItem(silakStorageKey()) || "0") || 0;
@@ -1052,6 +1053,9 @@ submitBookInlineForm();
 updateHeaderBookName();
 rebuildAccountsFromEntries(getEntries());
 updateHomeSummary();
+if (getScriptUrl() && getEntries().length === 0) {
+  syncFromSheet().catch(() => {});
+}
 try { history.replaceState({ screen: "homeScreen", modal: false }, "", "#homeScreen"); } catch (e) {}
 
 (function setupKeyboardViewport() {
