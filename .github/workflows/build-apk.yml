@@ -76,7 +76,25 @@ jobs:
                   versionName "1.4"
               }
 
+              signingConfigs {
+                  fixed {
+                      def ksFile = file('rojmel.p12')
+                      if (ksFile.exists() && System.getenv('ROJMEL_KEYSTORE_PASS')) {
+                          storeFile ksFile
+                          storeType 'PKCS12'
+                          storePassword System.getenv('ROJMEL_KEYSTORE_PASS')
+                          keyAlias System.getenv('ROJMEL_KEY_ALIAS') ?: 'rojmel'
+                          keyPassword System.getenv('ROJMEL_KEY_PASS') ?: System.getenv('ROJMEL_KEYSTORE_PASS')
+                      }
+                  }
+              }
+
               buildTypes {
+                  debug {
+                      if (file('rojmel.p12').exists() && System.getenv('ROJMEL_KEYSTORE_PASS')) {
+                          signingConfig signingConfigs.fixed
+                      }
+                  }
                   release {
                       minifyEnabled false
                   }
@@ -495,12 +513,12 @@ jobs:
                                           arr.put(item.trim());
                                           if (scores != null && i < scores.length) {
                                               try {
-                                                  scoreArr.put(Float.isNaN(scores[i]) ? -1.0 : scores[i]);
+                                                  scoreArr.put(Double.valueOf(Float.isNaN(scores[i]) ? -1.0 : (double) scores[i]));
                                               } catch (Exception ignored) {
-                                                  scoreArr.put(-1.0);
+                                                  scoreArr.put(-1);
                                               }
                                           } else {
-                                              scoreArr.put(-1.0);
+                                              scoreArr.put(-1);
                                           }
                                       }
                                   }
@@ -635,12 +653,12 @@ jobs:
                                       arr.put(item.trim());
                                       if (scores != null && i < scores.length) {
                                           try {
-                                              scoreArr.put(Float.isNaN(scores[i]) ? -1.0 : scores[i]);
+                                              scoreArr.put(Double.valueOf(Float.isNaN(scores[i]) ? -1.0 : (double) scores[i]));
                                           } catch (Exception ignored) {
-                                              scoreArr.put(-1.0);
+                                              scoreArr.put(-1);
                                           }
                                       } else {
-                                          scoreArr.put(-1.0);
+                                          scoreArr.put(-1);
                                       }
                                   }
                               }
@@ -734,8 +752,24 @@ jobs:
           }
           INNER_EOF
 
+      - name: Decode Fixed Signing Keystore
+        env:
+          ROJMEL_KEYSTORE_BASE64: ${{ secrets.ROJMEL_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$ROJMEL_KEYSTORE_BASE64" ]; then
+            echo "$ROJMEL_KEYSTORE_BASE64" | base64 --decode > android-app/app/rojmel.p12
+            ls -lh android-app/app/rojmel.p12
+          else
+            echo "ERROR: ROJMEL_KEYSTORE_BASE64 secret is missing"
+            exit 1
+          fi
+
       - name: Build Debug APK
         working-directory: android-app
+        env:
+          ROJMEL_KEYSTORE_PASS: ${{ secrets.ROJMEL_KEYSTORE_PASS }}
+          ROJMEL_KEY_ALIAS: ${{ secrets.ROJMEL_KEY_ALIAS }}
+          ROJMEL_KEY_PASS: ${{ secrets.ROJMEL_KEY_PASS }}
         run: gradle assembleDebug --no-daemon
 
       - name: Rename APK
