@@ -1,0 +1,36 @@
+name: Sync Rojmel v1.4
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/sync-v14.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download and verify v1.4 files
+        run: |
+          curl -fsSL "https://airtap.ai/files/blob_r1Mit9w8oV7IxWsTEiL4Plls5ILI/build-apk.yml" -o .github/workflows/build-apk.yml
+          curl -fsSL "https://airtap.ai/files/blob_5nFgu9bdhvevccQBKc6tUx8HincM/index.html" -o index.html
+          echo "49dc8000e91b5b7050952059ef9e941edeb2071e9557b21326f0d5fbc2598b1c  .github/workflows/build-apk.yml" | sha256sum -c -
+          echo "080fd33d002c12f35c7071202fdc09af90363062d89bc8560b93d23e7f9d0617  index.html" | sha256sum -c -
+          rm -f .github/workflows/sync-v14.yml
+
+      - name: Commit and push v1.4
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/workflows/build-apk.yml index.html
+          git rm -f .github/workflows/sync-v14.yml
+          git commit -m "feat: improve Hindi and Hinglish voice recognition (v1.4)"
+          git push origin main
