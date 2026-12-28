@@ -1,0 +1,64 @@
+name: Set Default Script URL
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/set-default-url.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Patch index.html with default Apps Script URL and auto-sync
+        run: |
+          python3 - <<'EOF'
+          p = "index.html"
+          with open(p, "r", encoding="utf-8") as f:
+              txt = f.read()
+
+          old_key = 'const URL_KEY = "rojmel_script_url";'
+          new_key = (
+              'const URL_KEY = "rojmel_script_url";\n'
+              'const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwM_JddJh9xYVaA6OLPezZxuHBmF7VV_0cgY-BgMYQywRMN1nvOYL-eR51XpSLr4d0J/exec";'
+          )
+          assert txt.count(old_key) == 1, f"old_key count={txt.count(old_key)}"
+          txt = txt.replace(old_key, new_key, 1)
+
+          old_fn = 'function getScriptUrl() {\nreturn localStorage.getItem(URL_KEY) || "";\n}'
+          new_fn = 'function getScriptUrl() {\nreturn (localStorage.getItem(URL_KEY) || "").trim() || DEFAULT_SCRIPT_URL;\n}'
+          assert txt.count(old_fn) == 1, f"old_fn count={txt.count(old_fn)}"
+          txt = txt.replace(old_fn, new_fn, 1)
+
+          old_init = 'updateHeaderBookName();\nrebuildAccountsFromEntries(getEntries());\nupdateHomeSummary();'
+          new_init = (
+              'updateHeaderBookName();\n'
+              'rebuildAccountsFromEntries(getEntries());\n'
+              'updateHomeSummary();\n'
+              'if (getScriptUrl() && getEntries().length === 0) {\n'
+              '  syncFromSheet().catch(() => {});\n'
+              '}'
+          )
+          assert txt.count(old_init) == 1, f"old_init count={txt.count(old_init)}"
+          txt = txt.replace(old_init, new_init, 1)
+
+          with open(p, "w", encoding="utf-8") as f:
+              f.write(txt)
+          print("Patched index.html successfully:", len(txt.encode("utf-8")), "bytes")
+          EOF
+
+      - name: Commit patched index.html and remove temp workflow
+        run: |
+          git config user.name "ritakanjani-commits"
+          git config user.email "ritakanjani@gmail.com"
+          git add index.html
+          git rm -f .github/workflows/set-default-url.yml
+          git commit -m "feat: set default Apps Script URL and auto-sync on fresh install"
+          git push origin main
