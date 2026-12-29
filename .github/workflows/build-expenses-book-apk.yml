@@ -1,0 +1,91 @@
+name: Build Expenses Book APK
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'expenses-book/index.html'
+      - '.github/workflows/build-expenses-book-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Generate Android Project
+        run: |
+          python3 - << 'PYEOF'
+          with open(".github/workflows/build-apk.yml", "r", encoding="utf-8") as f:
+              src = f.read()
+          start = src.index("          mkdir -p android-app/app/src/main/java/com/rojmel/app")
+          end = src.index("\n      - name: Decode Fixed Signing Keystore")
+          script = "\n".join(line[10:] if line.startswith("          ") else line for line in src[start:end].splitlines())
+          repls = [
+              ("com/rojmel/app", "com/expensesbook/app"),
+              ("cp index.html android-app/app/src/main/assets/index.html", "cp expenses-book/index.html android-app/app/src/main/assets/index.html"),
+              ('rootProject.name = "Rojmel"', 'rootProject.name = "ExpensesBook"'),
+              ("com.rojmel.app", "com.expensesbook.app"),
+              ("versionCode 5", "versionCode 1"),
+              ('versionName "1.4"', 'versionName "1.0"'),
+              ('<string name="app_name">Rojmel</string>', '<string name="app_name">Expenses Book</string>'),
+              ("https://ritakanjani-commits.github.io/rojmel/", "https://ritakanjani-commits.github.io/rojmel/expenses-book/"),
+              ("#0F172A", "#042F2E"),
+              ("#2563EB", "#0D9488"),
+              ("M24,24h60v60h-60z", "M22,22h64v64h-64z"),
+              ("M38,38h32v6h-32zM38,51h32v6h-32zM38,64h20v6h-20z", "M42,38h32v6h-32zM42,51h28v6h-28zM42,64h19v6h-19z"),
+          ]
+          for old, new in repls:
+              assert old in script, f"Missing marker: {old}"
+              script = script.replace(old, new)
+          with open("/tmp/gen_eb.sh", "w", encoding="utf-8") as out:
+              out.write(script + "\n")
+          PYEOF
+          bash -e /tmp/gen_eb.sh
+
+      - name: Decode Fixed Signing Keystore
+        env:
+          ROJMEL_KEYSTORE_BASE64: ${{ secrets.ROJMEL_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$ROJMEL_KEYSTORE_BASE64" ]; then
+            echo "$ROJMEL_KEYSTORE_BASE64" | base64 --decode > android-app/app/rojmel.p12
+            ls -lh android-app/app/rojmel.p12
+          else
+            echo "ERROR: ROJMEL_KEYSTORE_BASE64 secret is missing"
+            exit 1
+          fi
+
+      - name: Build Debug APK
+        working-directory: android-app
+        env:
+          ROJMEL_KEYSTORE_PASS: ${{ secrets.ROJMEL_KEYSTORE_PASS }}
+          ROJMEL_KEY_ALIAS: ${{ secrets.ROJMEL_KEY_ALIAS }}
+          ROJMEL_KEY_PASS: ${{ secrets.ROJMEL_KEY_PASS }}
+        run: gradle assembleDebug --no-daemon
+
+      - name: Rename APK
+        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk ExpensesBook.apk
+
+      - name: Upload APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: expenses-book-latest
+          name: Expenses Book Android APK
+          files: ExpensesBook.apk
