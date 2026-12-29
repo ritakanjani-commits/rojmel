@@ -1,0 +1,1906 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><meta name="theme-color" content="#064e3b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Expenses Book"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="manifest" href="manifest.json"><title>Expenses Book</title><style>:root{--bg:#f0fdfa;--card:#ffffff;--text:#042f2e;--muted:#475569;--brand:#065f46;--brand-dark:#042f2e;--brand-accent:#0d9488;--plus:#059669;--plus-bg:#ecfdf5;--minus:#dc2626;--minus-bg:#fef2f2;--view:#0f766e;--view-bg:#f0fdfa;--acct:#0369a1;--acct-bg:#f0f9ff;--border:#b6d7d2;--rojmel-header:#ccfbf1;--rojmel-date:#065f46;--rojmel-bal:#ccfbf1}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;display:flex;flex-direction:column}header{background:linear-gradient(135deg,#042f2e 0%,#065f46 55%,#0f766e 100%);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(4,47,46,0.26)}header h1{margin:0;font-size:20px;font-weight:700;letter-spacing:0.4px;cursor:pointer}.header-actions{display:flex;gap:8px;align-items:center}.icon-btn{background:rgba(255,255,255,0.14);border:none;color:#fff;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;cursor:pointer}main{flex:1;padding:16px;max-width:520px;width:100%;margin:0 auto;display:flex;flex-direction:column}.screen{display:none;flex-direction:column;flex:1}.screen.active{display:flex}.summary-strip{background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;box-shadow:0 2px 10px rgba(15,23,42,0.05)}.summary-item span{display:block;font-size:12px;color:var(--muted);font-weight:600}.summary-item strong{display:block;font-size:20px;margin-top:2px}.summary-item.bal strong{color:var(--minus)}.home-buttons{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center}.big-btn{border:none;border-radius:20px;padding:20px 18px;display:flex;align-items:center;gap:16px;cursor:pointer;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,0.06);transition:transform 0.08s ease}.big-btn:active{transform:scale(0.98)}.big-btn .symbol{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;flex-shrink:0}.big-btn .label{font-size:20px;font-weight:700}.big-btn .sub{font-size:13px;opacity:0.8;margin-top:3px}.btn-plus{background:var(--plus-bg);color:var(--plus);border:1.5px solid #a7f3d0}.btn-plus .symbol{background:var(--plus);color:#fff}.btn-minus{background:var(--minus-bg);color:var(--minus);border:1.5px solid #fecaca}.btn-minus .symbol{background:var(--minus);color:#fff}.btn-view{background:var(--view-bg);color:var(--view);border:1.5px solid #99f6e4}.btn-view .symbol{background:var(--view);color:#fff;font-size:24px}.btn-acct{background:var(--acct-bg);color:var(--acct);border:1.5px solid #bae6fd}.btn-acct .symbol{background:var(--acct);color:#fff;font-size:24px}.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px}.badge{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:14px}.badge.plus{background:var(--plus-bg);color:var(--plus)}.badge.minus{background:var(--minus-bg);color:var(--minus)}label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px;margin-top:12px}input{width:100%;padding:13px 14px;font-size:17px;border:1.5px solid var(--border);border-radius:12px;background:#fff;color:var(--text)}input:focus{outline:none;border-color:var(--brand-accent);box-shadow:0 0 0 3px rgba(13,148,136,0.16)}.autocomplete-wrap{position:relative}.autocomplete-wrap.open input{border-bottom-left-radius:0;border-bottom-right-radius:0;border-color:var(--brand-accent)}.autocomplete-list{position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid var(--brand-accent);border-top:none;border-radius:0 0 12px 12px;max-height:230px;overflow-y:auto;z-index:30;box-shadow:0 10px 24px rgba(0,0,0,0.12);display:none}.autocomplete-wrap.open .autocomplete-list{display:block}.ac-item{padding:12px 14px;font-size:15px;font-weight:600;border-top:1px solid #e2e8f0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;text-transform:uppercase}.ac-item:first-child{border-top:none}.ac-item:active,.ac-item.active{background:#f0fdfa}.ac-item.ac-new{background:#f0fdfa;color:#0f766e}.ac-tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:#ccfbf1;color:#0f766e;flex-shrink:0}.ac-hint{font-size:12px;color:var(--muted);margin-top:5px}.primary-btn{width:100%;margin-top:12px;padding:13px;border:none;border-radius:12px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(135deg,#042f2e 0%,#065f46 55%,#0f766e 100%);cursor:pointer;box-shadow:0 4px 12px rgba(4,47,46,0.26)}.primary-btn.plus,.primary-btn.minus{background:linear-gradient(135deg,#042f2e 0%,#065f46 55%,#0f766e 100%)}.primary-btn:active{opacity:0.92;transform:scale(0.99)}.account-row{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-bottom:1px solid #e2e8f0;font-size:15px;font-weight:600;text-transform:uppercase;cursor:pointer;gap:8px}.account-row:last-child{border-bottom:none}.account-row:active{background:#f5f3ff}.account-row .arrow{color:var(--muted);font-size:14px;font-weight:700}.accounts-list-box{margin-top:12px;border:1px solid var(--border);border-radius:12px;max-height:400px;overflow-y:auto;background:#fff}.ledger-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.ledger-title{font-size:18px;font-weight:800;text-transform:uppercase;word-break:break-word}.small-btn{background:#e0f2fe;color:var(--acct);border:none;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0}.ledger-summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}.ledger-stat{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:10px 8px;text-align:center}.ledger-stat span{display:block;font-size:11px;color:var(--muted);font-weight:700}.ledger-stat strong{display:block;font-size:15px;margin-top:3px;font-variant-numeric:tabular-nums}.ledger-stat.inc strong{color:var(--plus)}.ledger-stat.exp strong{color:var(--minus)}.ledger-sheet{border:1.5px solid #374151;border-radius:8px;overflow:hidden;background:#fff;font-size:13px}.ledger-top-head{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid #374151;font-weight:800;text-align:center;font-size:12px}.ledger-top-head .inc-h{background:var(--plus-bg);color:var(--plus);padding:7px 6px;border-right:1.5px solid #374151}.ledger-top-head .exp-h{background:var(--minus-bg);color:var(--minus);padding:7px 6px}.ledger-sub-head{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid #374151;background:#f1f5f9;font-weight:700;font-size:11px;color:#334155}.ledger-sub-cell{display:grid;grid-template-columns:1fr 1fr;border-right:1.5px solid #374151}.ledger-sub-cell:last-child{border-right:none}.ledger-sub-cell div{padding:6px 8px}.ledger-sub-cell div:first-child{border-right:1px solid #cbd5e1}.ledger-sub-cell div:last-child{text-align:right}.ledger-cols{display:grid;grid-template-columns:1fr 1fr}.ledger-col{border-right:1.5px solid #374151}.ledger-col:last-child{border-right:none}.ledger-cell-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e2e8f0;min-height:30px;align-items:center}.ledger-cell-row:last-child{border-bottom:none}.ledger-cell-row .dt{padding:6px 7px;font-size:12px;color:#334155;border-right:1px solid #e2e8f0;white-space:nowrap}.ledger-cell-row .amt{padding:6px 8px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.ledger-cell-row .amt.inc{color:var(--plus)}.ledger-cell-row .amt.exp{color:var(--minus)}.ledger-totals-row{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid #374151;background:#f8fafc;font-weight:800}.ledger-tot-cell{display:grid;grid-template-columns:1fr 1fr;border-right:1.5px solid #374151}.ledger-tot-cell:last-child{border-right:none}.ledger-tot-cell div{padding:7px 8px}.ledger-tot-cell div:first-child{font-size:11px;color:#475569;border-right:1px solid #cbd5e1}.ledger-tot-cell div:last-child{text-align:right;font-variant-numeric:tabular-nums}.ledger-diff-box{margin-top:12px;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:13px}.ledger-diff-line{display:flex;justify-content:space-between;padding:3px 0;font-weight:600}.ledger-diff-line.net{border-top:1px solid var(--border);margin-top:4px;padding-top:6px;font-weight:800;font-size:14px}.share-fab-wrap{display:flex;justify-content:flex-end;margin-top:14px}.share-wa-btn{background:#16a34a;color:#fff;border:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(22,163,74,0.28);display:inline-flex;align-items:center;gap:8px}.share-wa-btn:active{transform:scale(0.97)}.date-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.date-bar button{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:16px;font-weight:700;cursor:pointer}.date-bar input[type="date"]{flex:1;padding:9px 12px;font-size:15px;text-align:center}.rojmel-sheet{background:#fff;border:1.5px solid #374151;border-radius:8px;overflow:hidden;font-size:13px}.rojmel-top{display:grid;grid-template-columns:2fr 1fr 1fr;border-bottom:1.5px solid #374151;font-weight:700;text-align:center}.rojmel-top div{padding:8px 6px;border-right:1px solid #9ca3af}.rojmel-top div:last-child{border-right:none}.rojmel-top .title{background:var(--rojmel-header)}.rojmel-top .datelbl{background:var(--rojmel-header)}.rojmel-top .dateval{background:var(--rojmel-date);color:#fff}.rojmel-grid{display:grid;grid-template-columns:1fr 1fr}.rojmel-col{border-right:1.5px solid #374151}.rojmel-col:last-child{border-right:none}.rojmel-row{display:grid;grid-template-columns:82px 1fr;border-bottom:1px solid #d1d5db;min-height:30px;align-items:center}.rojmel-row .amt{padding:5px 6px;text-align:right;border-right:1px solid #d1d5db;font-variant-numeric:tabular-nums;font-weight:600}.rojmel-row .name{padding:5px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:uppercase}.silak-row{color:#dc2626;font-weight:700}.rojmel-totals{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid #374151;background:#d1d5db;font-weight:700}.rojmel-totals .tot-cell{display:grid;grid-template-columns:82px 1fr;border-right:1.5px solid #374151}.rojmel-totals .tot-cell:last-child{border-right:none}.rojmel-totals .amt{padding:7px 6px;text-align:right;border-right:1px solid #9ca3af}.rojmel-totals .lbl{padding:7px 6px;color:#374151}.rojmel-balance{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid #374151;font-weight:800}.rojmel-balance .bal-box{display:grid;grid-template-columns:82px 1fr;background:var(--rojmel-bal);color:#115e59}.rojmel-balance .amt{padding:7px 6px;text-align:right;border-right:1px solid #d1d5db}.rojmel-balance .lbl{padding:7px 6px;text-align:center}.status-msg{margin-top:12px;font-size:13px;text-align:center;color:var(--muted)}.sync-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px;background:#f59e0b}.sync-dot.ok{background:#22c55e}.rojmel-row.editable,.ledger-cell-row.editable{cursor:pointer}.rojmel-row.editable:active,.ledger-cell-row.editable:active{background:#f1f5f9}.edit-hint{text-align:center;font-size:12px;color:var(--muted);margin-top:8px}.type-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.type-toggle button{padding:10px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-size:14px;font-weight:700;cursor:pointer;color:var(--muted)}.type-toggle button.active-plus{background:var(--plus-bg);color:var(--plus);border-color:#6ee7b7}.type-toggle button.active-minus{background:var(--minus-bg);color:var(--minus);border-color:#fca5a5}.danger-btn{width:100%;margin-top:10px;padding:13px;border:1.5px solid #fca5a5;border-radius:14px;font-size:15px;font-weight:700;color:var(--minus);background:var(--minus-bg);cursor:pointer}.header-left{display:flex;align-items:center;min-width:0;flex:1;margin-right:8px}.book-switcher-btn{background:transparent;border:none;color:#fff;padding:4px 6px 4px 0;display:inline-flex;align-items:center;gap:6px;font-size:19px;font-weight:700;letter-spacing:0.2px;cursor:pointer;max-width:100%;text-align:left}.book-switcher-btn span#activeBookName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.book-switcher-btn .caret{font-size:13px;opacity:0.85;flex-shrink:0}.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;padding:16px}.modal-overlay.open{display:flex}.books-modal{background:#ffffff;border-radius:14px;width:100%;max-width:400px;max-height:82dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,0.28);padding:16px}.books-modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.books-modal-title{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;color:#111827}.books-modal-title svg{width:22px;height:22px;color:#0d9488;flex-shrink:0}.books-edit-btn{background:#ccfbf1;color:#0f766e;border:none;border-radius:8px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}.books-edit-btn.done{background:#ccfbf1;color:#0f766e}.books-search-wrap{position:relative;margin-bottom:8px}.books-search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#0d9488;pointer-events:none}.books-search-input{width:100%;border:1.5px solid #cbd5e1;border-radius:8px;padding:9px 12px 9px 36px;font-size:15px;outline:none;color:#111827;margin:0}.books-search-input:focus{border-color:#0d9488}.books-list{overflow-y:auto;flex:1;min-height:120px;max-height:44dvh;margin:4px 0 12px 0}.book-row{display:flex;align-items:center;justify-content:space-between;padding:13px 10px;border-bottom:1px solid #e5e7eb;font-size:16px;color:#111827;cursor:pointer;gap:8px}.book-row:last-child{border-bottom:none}.book-row.active{background:#f0fdfa;font-weight:700;color:#1e40af;border-radius:8px;border-bottom-color:transparent;margin:2px 0}.book-row-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.book-row-meta{font-size:12px;color:#64748b;font-weight:500;flex-shrink:0}.book-row-check{color:#2563eb;font-weight:800;font-size:16px;flex-shrink:0}.book-row-actions{display:flex;gap:6px;flex-shrink:0}.book-mini-btn{border:none;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer}.book-mini-btn.rename{background:#e0f2fe;color:#0369a1}.book-mini-btn.del{background:#fee2e2;color:#b91c1c}.books-add-form{display:none;gap:8px;margin-bottom:10px;align-items:center}.books-add-form.open{display:flex}.books-add-form input{flex:1;margin:0;padding:10px 12px;border:1.5px solid #2196f3;border-radius:8px;font-size:15px}.books-add-form button{border:none;border-radius:8px;padding:10px 12px;font-size:14px;font-weight:700;cursor:pointer;flex-shrink:0}.books-add-form .save-acc-btn{background:#2563eb;color:#fff}.books-add-form .cancel-acc-btn{background:#e2e8f0;color:#334155}.books-add-btn{width:100%;background:#1e293b;color:#ffffff;border:none;border-radius:6px;padding:13px;font-size:16px;font-weight:600;cursor:pointer}.books-add-btn:active{background:#0f172a}.books-empty{text-align:center;color:#64748b;padding:24px 8px;font-size:14px}.done-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,0.28);backdrop-filter:blur(2px);z-index:2000;opacity:0;pointer-events:none;transition:opacity 0.18s ease}
+.done-overlay.show{opacity:1}
+.done-card{background:#fff;border-radius:20px;padding:24px 30px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 16px 40px rgba(0,0,0,0.22);transform:scale(0.8);transition:transform 0.22s cubic-bezier(0.2,1.2,0.4,1)}
+.done-overlay.show .done-card{transform:scale(1)}
+.done-circle{width:64px;height:64px;border-radius:50%;background:#059669;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(22,163,74,0.35)}
+.done-circle svg{width:36px;height:36px;stroke:#fff;stroke-width:3.6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:48;stroke-dashoffset:48}
+.done-overlay.show .done-circle svg{animation:doneTick 0.32s 0.06s ease forwards}
+.done-text{font-size:17px;font-weight:700;color:#0f172a;letter-spacing:0.2px}
+@keyframes doneTick{to{stroke-dashoffset:0}}
+#entryScreen .card{padding:12px 14px;border-radius:16px}
+.entry-top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.entry-top-row .badge{margin-bottom:0;padding:4px 10px;font-size:12px}
+#entryScreen label{margin-top:8px;margin-bottom:3px;font-size:12px}
+#entryScreen input{padding:10px 12px;font-size:16px;border-radius:10px}
+.entry-date-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.entry-date-row label{margin:0!important;flex-shrink:0;font-size:12px;color:var(--muted)}
+.entry-date-row input[type="date"]{flex:1;max-width:190px;padding:7px 10px!important;font-size:14px!important}
+#entryScreen .ac-hint{font-size:11px;margin-top:4px;line-height:1.25}
+#entryScreen .primary-btn{margin-top:10px;padding:12px;font-size:16px}
+#entryScreen .danger-btn{margin-top:8px;padding:10px;font-size:14px}
+#entryScreen .status-msg{margin-top:6px;font-size:12px}
+body.kb-open main{padding:6px 10px 10px 10px}
+body.kb-open header{padding:8px 14px}
+body.kb-open #entryScreen .card{padding:10px 12px}
+body.kb-open #entryScreen .ac-hint{display:none}
+body.kb-open #entryScreen label{margin-top:6px;margin-bottom:2px}
+body.kb-open #entryScreen input{padding:8px 10px;font-size:15px}
+body.kb-open #entryScreen .primary-btn{margin-top:8px;padding:11px;font-size:15px}
+body.kb-open #entryScreen .autocomplete-list{max-height:130px}
+.voice-home-btn{width:100%;margin-top:12px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 55%,#2563eb 100%);color:#fff;border:none;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;text-align:left;box-shadow:0 6px 16px rgba(4,47,46,0.26);transition:transform 0.08s ease}
+.voice-home-btn:active{transform:scale(0.98)}
+.voice-home-btn .mic-icon{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,0.16);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.voice-home-btn .mic-icon svg{width:24px;height:24px;fill:#fff}
+.voice-home-btn .label{font-size:17px;font-weight:700}
+.voice-home-btn .sub{font-size:12px;opacity:0.86;margin-top:2px}
+.entry-mic-btn{background:#f0fdfa;color:#0f766e;border:1.5px solid #99f6e4;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.entry-mic-btn:active{background:#ccfbf1}
+.entry-mic-btn svg{width:14px;height:14px;fill:currentColor}
+.voice-overlay{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;background:rgba(15,23,42,0.58);backdrop-filter:blur(4px);z-index:2100;padding:12px}
+.voice-overlay.show{display:flex;animation:voiceFade .16s ease-out}
+@keyframes voiceFade{from{opacity:0}to{opacity:1}}
+@keyframes voiceSlideUp{from{transform:translateY(28px);opacity:.85}to{transform:translateY(0);opacity:1}}
+.voice-card{background:#0f172a;color:#f8fafc;border:1px solid rgba(148,163,184,0.2);border-radius:26px;padding:20px 18px 18px 18px;width:100%;max-width:410px;text-align:center;box-shadow:0 22px 54px rgba(0,0,0,0.45);animation:voiceSlideUp .2s ease-out}
+.voice-handle{width:38px;height:4px;border-radius:99px;background:rgba(148,163,184,0.35);margin:0 auto 14px auto}
+.voice-orb-wrap{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 12px auto}
+.voice-eq{display:flex;align-items:center;gap:4px;height:34px;min-width:34px;justify-content:center}
+.voice-eq span{width:4px;height:10px;border-radius:99px;background:#38bdf8;transition:height .09s ease,opacity .15s ease;opacity:.85}
+.voice-card.error .voice-eq{display:none}
+.voice-pulse{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#0ea5e9);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(56,189,248,0.5);animation:voicePulse 1.3s infinite;flex-shrink:0}
+.voice-pulse svg{width:28px;height:28px;fill:#fff}
+@keyframes voicePulse{0%{box-shadow:0 0 0 0 rgba(56,189,248,0.5)}70%{box-shadow:0 0 0 18px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+.voice-title{font-size:18px;font-weight:800;color:#f8fafc;margin-bottom:3px}
+.voice-sub{font-size:12.5px;color:#94a3b8;margin-bottom:12px}
+.voice-heard{font-size:16px;font-weight:700;color:#e2e8f0;background:rgba(30,41,59,0.92);border:1px solid rgba(148,163,184,0.18);border-radius:14px;padding:11px 13px;min-height:46px;margin-bottom:10px;word-break:break-word;line-height:1.35}
+.voice-preview{display:none;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:rgba(15,118,110,0.2);border:1px solid rgba(45,212,191,0.35);border-radius:12px;padding:8px 10px;margin-bottom:12px;font-size:13px;font-weight:700;color:#f8fafc}
+.voice-preview.show{display:flex}
+.voice-preview.out{background:rgba(153,27,27,0.24);border-color:rgba(248,113,113,0.4)}
+.vp-pill{padding:2px 8px;border-radius:99px;font-size:11px;font-weight:800;background:#16a34a;color:#fff;letter-spacing:.3px}
+.voice-preview.out .vp-pill{background:#dc2626}
+.voice-actions{display:flex;gap:10px;margin-top:4px}
+.voice-cancel-btn{flex:1;background:rgba(148,163,184,0.18);color:#e2e8f0;border:1px solid rgba(148,163,184,0.22);border-radius:13px;padding:12px 14px;font-size:14px;font-weight:700;cursor:pointer}
+.voice-done-btn{flex:1.25;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;border:none;border-radius:13px;padding:12px 14px;font-size:14px;font-weight:800;cursor:pointer}
+.voice-card.error .voice-done-btn{display:none}
+.voice-card.error .voice-pulse{background:#dc2626;animation:none;box-shadow:none}
+.voice-card.error .voice-heard{background:rgba(127,29,29,0.22);border-color:rgba(248,113,113,0.35);color:#fecaca;font-size:14px}
+.voice-apk-btn{display:none;margin-bottom:10px;width:100%;padding:11px 14px;border:none;border-radius:12px;background:#2563eb;color:#fff;font-size:14px;font-weight:700;text-decoration:none;text-align:center}
+.voice-apk-btn.show{display:block}
+.voice-lang-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px}
+.voice-lang-btn{background:rgba(148,163,184,0.16);color:#cbd5e1;border:1px solid rgba(148,163,184,0.28);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.voice-lang-btn.active{background:#2563eb;border-color:#60a5fa;color:#fff}
+.voice-alts{display:none;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}
+.voice-alts.show{display:flex}
+.voice-alt-chip{background:rgba(51,65,85,0.9);color:#e2e8f0;border:1px solid rgba(148,163,184,0.3);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.voice-alt-chip:active{background:#2563eb;border-color:#60a5fa}
+.voice-card.confirm .voice-pulse{background:#059669;animation:none;box-shadow:none}
+.voice-card.confirm .voice-eq{display:none}
+.voice-preview.confirm-mode{cursor:pointer;border-width:1.5px}
+.voice-preview .vp-pill{background:#059669;color:#fff;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:0.3px}
+.voice-preview .vp-match{font-size:11px;color:#5eead4;font-weight:700}
+.voice-confirm-hint{display:none;font-size:11.5px;color:#94a3b8;margin-top:-6px;margin-bottom:10px}
+.voice-card.confirm .voice-confirm-hint{display:block}
+.voice-save-btn{display:none;flex:1.35;background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:13px;padding:12px 14px;font-size:14px;font-weight:800;cursor:pointer}
+.voice-edit-btn{display:none;flex:0.85;background:rgba(59,130,246,0.22);color:#bfdbfe;border:1px solid rgba(96,165,250,0.4);border-radius:13px;padding:12px 10px;font-size:14px;font-weight:700;cursor:pointer}
+.voice-retry-btn{display:none;flex:1;background:rgba(37,99,235,0.28);color:#e0f2fe;border:1px solid rgba(96,165,250,0.45);border-radius:13px;padding:12px 10px;font-size:14px;font-weight:700;cursor:pointer}
+.voice-card.confirm .voice-done-btn{display:none}
+.voice-card.confirm .voice-save-btn,.voice-card.confirm .voice-edit-btn{display:block}
+.voice-card.error .voice-retry-btn{display:block}
+</style></head><body><header><div class="header-left"><button class="book-switcher-btn" id="bookSwitcherBtn" type="button" onclick="openBooksModal()"><span id="activeBookName">Cash Book</span><span class="caret">&#9662;</span></button></div><div class="header-actions"><button class="icon-btn" id="backBtn" style="display:none" onclick="goBackInApp()">Back</button><button class="icon-btn" onclick="openScreen('settingsScreen')">Setup</button></div></header><main><!-- HOME SCREEN --><section id="homeScreen" class="screen active"><div class="summary-strip"><div class="summary-item"><span>AAJ KI SILAK</span><strong id="homeSilak">0.0</strong></div><div class="summary-item bal"><span>AAJ KA BALANCE</span><strong id="homeBalance">0.0</strong></div></div><div class="home-buttons"><button class="big-btn btn-plus" onclick="openEntry('+')"><div class="symbol">+</div><div><div class="label">CASH IN (+)</div><div class="sub">Cash aaya / Cash In entry</div></div></button><button class="big-btn btn-minus" onclick="openEntry('-')"><div class="symbol">&minus;</div><div><div class="label">CASH OUT (&minus;)</div><div class="sub">Payment / Cash Out entry</div></div></button><button class="big-btn btn-view" onclick="openView()"><div class="symbol">&#128202;</div><div><div class="label">EXPENSES VIEW</div><div class="sub">Daily Expenses &amp; Cash Book</div></div></button><button class="big-btn btn-acct" onclick="openAccounts()"><div class="symbol">&#128210;</div><div><div class="label">ACCOUNT</div><div class="sub">Search Account &amp; Ledger (Income / Expense)</div></div></button><button class="voice-home-btn" type="button" onclick="startVoiceEntry('home')"><div class="mic-icon"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></div><div><div class="label">VOICE ENTRY (MIC)</div><div class="sub">Bolo: "cash in Nilesh 1000" ya "cash out 1000 Nilesh"</div></div></button></div><div class="status-msg" id="syncStatus"></div></section><!-- ENTRY SCREEN --><section id="entryScreen" class="screen"><div class="card"><div class="entry-top-row"><span class="badge" id="entryBadge">CASH IN (+)</span><button type="button" class="entry-mic-btn" onclick="startVoiceEntry('entry')"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg>Speak</button></div><div class="type-toggle" id="editTypeToggle" style="display:none"><button type="button" id="togglePlusBtn" onclick="setEditType('+')">CASH IN (+)</button><button type="button" id="toggleMinusBtn" onclick="setEditType('-')">CASH OUT (-)</button></div><div class="entry-date-row"><label for="entryDate">Date</label><input type="date" id="entryDate"></div><label for="entryAmount">1. Amount</label><input type="number" id="entryAmount" inputmode="decimal" placeholder="0.00" step="any"><label for="entryName">2. Party / Account Name</label><div class="autocomplete-wrap" id="acWrap"><input type="text" id="entryName" placeholder="Type name e.g. SANJAY" autocomplete="off" style="text-transform:uppercase"><div class="autocomplete-list" id="acList"></div></div><div class="ac-hint">Purane accounts A to Z list me aayenge. Naya naam likhne par alag account ban jayega.</div><button class="primary-btn" id="saveBtn" onclick="saveEntry()">Done / Save Entry</button><button class="danger-btn" id="deleteBtn" style="display:none" onclick="deleteEditingEntry()">Delete Entry</button><div class="status-msg" id="entryStatus"></div></div></section><!-- ACCOUNTS SEARCH SCREEN --><section id="accountsScreen" class="screen"><div class="card"><h3 style="margin-top:0;margin-bottom:8px">Account Search</h3><input type="text" id="accountSearch" placeholder="Account naam likhein..." oninput="renderAccountsList()" style="text-transform:uppercase"><div class="accounts-list-box" id="accountsListBox"></div><div class="status-msg" id="accountsCountMsg"></div></div></section><!-- ACCOUNT LEDGER SCREEN --><section id="ledgerScreen" class="screen"><div class="card"><div class="ledger-header"><div class="ledger-title" id="ledgerAccountTitle">ACCOUNT</div><button class="small-btn" onclick="openAccounts()">All Accounts</button></div><div class="ledger-sheet"><div class="ledger-top-head"><div class="inc-h">INCOME (+)</div><div class="exp-h">EXPENSE (&minus;)</div></div><div class="ledger-sub-head"><div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div><div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div></div><div class="ledger-cols"><div class="ledger-col" id="ledgerIncCol"></div><div class="ledger-col" id="ledgerExpCol"></div></div><div class="ledger-totals-row"><div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalInc" style="color:var(--plus)">0.0</div></div><div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalExp" style="color:var(--minus)">0.0</div></div></div></div><div class="edit-hint">Kisi bhi entry par tap karke Edit ya Delete karein</div><div class="ledger-diff-box"><div class="ledger-diff-line"><span>Total Income (+)</span><span id="ledgerSumInc" style="color:var(--plus)">0.0</span></div><div class="ledger-diff-line"><span>Total Expense (&minus;)</span><span id="ledgerSumExp" style="color:var(--minus)">0.0</span></div><div class="ledger-diff-line net"><span>Balance / Difference</span><span id="ledgerNetBal">0.0</span></div></div><div class="share-fab-wrap"><button class="share-wa-btn" onclick="shareLedgerWhatsApp()">&#128228; WhatsApp Share</button></div></div></section><!-- EXPENSES VIEW SCREEN --><section id="viewScreen" class="screen"><div class="date-bar"><button onclick="shiftDate(-1)">&lt;</button><input type="date" id="viewDate" onchange="renderRojmel()"><button onclick="shiftDate(1)">&gt;</button></div><div class="rojmel-sheet"><div class="rojmel-top"><div class="title">ROJMEL</div><div class="datelbl">DATE</div><div class="dateval" id="rojmelDateLabel">--/--/--</div></div><div class="rojmel-grid"><div class="rojmel-col" id="plusCol"></div><div class="rojmel-col" id="minusCol"></div></div><div class="rojmel-totals"><div class="tot-cell"><div class="amt" id="totalPlus">0.0</div><div class="lbl">TOTAL +</div></div><div class="tot-cell"><div class="amt" id="totalMinus">0.0</div><div class="lbl">TOTAL &minus;</div></div></div><div class="rojmel-balance"><div></div><div class="bal-box"><div class="amt" id="closingBalance">0.0</div><div class="lbl">BALANCE</div></div></div></div><div class="edit-hint">Kisi bhi entry par double tap karke Edit ya Delete karein</div><div class="status-msg" id="viewStatus"></div></section><!-- SETUP SCREEN --><section id="settingsScreen" class="screen"><div class="card"><h3 style="margin-top:0">Setup (<span id="settingsBookLabel">Cash Book</span>)</h3><label for="scriptUrlInput">Apps Script Web App URL</label><input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec"><label for="openingSilakInput">Starting Opening Silak (Optional)</label><input type="number" id="openingSilakInput" inputmode="decimal" placeholder="0" step="any"><button class="primary-btn" onclick="saveSettings()">Save Setup</button><button class="primary-btn" style="background:#475569;margin-top:10px" onclick="syncFromSheet()">Refresh from Google Sheet</button><div class="status-msg" id="settingsStatus"></div></div></section></main><!-- ACCOUNTS (BOOKS) SWITCHER MODAL --><div class="modal-overlay" id="booksModalOverlay" onclick="if (event.target === this) closeBooksModal()"><div class="books-modal" role="dialog" aria-modal="true" aria-labelledby="booksModalTitle"><div class="books-modal-head"><div class="books-modal-title" id="booksModalTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v1a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9"/><path d="M5 12v8h14v-8"/><path d="M9 20v-4h6v4"/></svg><span>Accounts</span></div><button type="button" class="books-edit-btn" id="booksEditToggleBtn" onclick="toggleBooksEditMode()">&#9998; Edit</button></div><div class="books-search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" class="books-search-input" id="booksSearchInput" placeholder="Search account..." oninput="renderBooksList()"></div><div class="books-list" id="booksList"></div><div class="books-add-form" id="booksInlineForm"><input type="text" id="booksInlineInput" placeholder="Account name..." maxlength="40"><button type="button" class="save-acc-btn" onclick="submitBookInlineForm()">Save</button><button type="button" class="cancel-acc-btn" onclick="cancelBookInlineForm()">Cancel</button></div><button type="button" class="books-add-btn" id="booksAddBtn" onclick="showAddBookForm()">Add Account</button></div></div>
+<div class="done-overlay" id="doneOverlay" aria-live="polite"><div class="done-card"><div class="done-circle"><svg viewBox="0 0 36 36"><path d="M8 19l6.5 6.5L28 11"/></svg></div><div class="done-text" id="doneOverlayText">Done!</div></div></div><div class="voice-overlay" id="voiceOverlay" aria-live="polite"><div class="voice-card"><div class="voice-handle"></div><div class="voice-lang-row"><button type="button" class="voice-lang-btn active" id="vLangHi" onclick="setVoiceLang('hi-IN', true)">हिंदी / Hinglish</button><button type="button" class="voice-lang-btn" id="vLangEn" onclick="setVoiceLang('en-IN', true)">English (IN)</button></div><div class="voice-orb-wrap"><div class="voice-eq" id="voiceEqL"><span></span><span></span><span></span></div><div class="voice-pulse" onclick="retryVoiceFromConfirm()" title="Dubara Bolo"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></div><div class="voice-eq" id="voiceEqR"><span></span><span></span><span></span></div></div><div class="voice-title" id="voiceTitle">Sun raha hu...</div><div class="voice-sub" id="voiceSub">Bolo: "5000 cash in Ramesh" ya "500 petrol kharch"</div><div class="voice-heard" id="voiceHeard">Boliye...</div><div class="voice-preview" id="voicePreview" onclick="toggleVoicePendingType()"><span class="vp-pill" id="vpType">CASH IN</span><span id="vpAmt">₹0</span><span id="vpName">Party</span><span class="vp-match" id="vpMatch"></span></div><div class="voice-confirm-hint" id="voiceConfirmHint">Sahi hai to Save dabayein (ya green/red badge tap karke IN/OUT badlein)</div><div class="voice-alts" id="voiceAlts"></div><a class="voice-apk-btn" id="voiceApkBtn" href="https://github.com/ritakanjani-commits/rojmel/releases/download/expenses-book-latest/ExpensesBook.apk">Naya APK Download Karein</a><div class="voice-actions"><button type="button" class="voice-cancel-btn" id="voiceCloseBtn" onclick="stopVoiceEntry()">Cancel</button><button type="button" class="voice-retry-btn" id="voiceRetryBtn" onclick="retryVoiceFromConfirm()">Dubara Bolo</button><button type="button" class="voice-edit-btn" id="voiceEditBtn" onclick="editVoicePending()">Edit</button><button type="button" class="voice-save-btn" id="voiceSaveBtn" onclick="confirmVoicePendingSave()">Save</button><button type="button" class="voice-done-btn" id="voiceDoneBtn" onclick="finishVoiceEntry()">Stop &amp; Done</button></div></div></div><script>
+const STORAGE_KEY = "expenses_book_entries_v1";
+const ACCOUNTS_KEY = "expenses_book_accounts_v1";
+const URL_KEY = "expenses_book_script_url";
+const DEFAULT_SCRIPT_URL = "";
+const SILAK_KEY = "expenses_book_base_silak";
+const BOOKS_KEY = "expenses_book_books_v1";
+const ACTIVE_BOOK_KEY = "expenses_book_active_book_v1";
+const DEFAULT_BOOK_ID = "default";
+let currentType = "+";
+let editingIndex = -1;
+let editReturnScreen = "homeScreen";
+let booksEditMode = false;
+let booksFormMode = null; // "add" | "rename"
+let renamingBookId = null;
+function getBooks() {
+try {
+const arr = JSON.parse(localStorage.getItem(BOOKS_KEY) || "[]");
+if (Array.isArray(arr) && arr.length > 0) return arr;
+} catch (e) {}
+return [{ id: DEFAULT_BOOK_ID, name: "Cash Book" }];
+}
+function saveBooks(list) {
+localStorage.setItem(BOOKS_KEY, JSON.stringify(list));
+}
+function getActiveBookId() {
+const id = localStorage.getItem(ACTIVE_BOOK_KEY) || DEFAULT_BOOK_ID;
+const books = getBooks();
+if (books.some(b => b.id === id)) return id;
+return books[0].id;
+}
+function getActiveBook() {
+const id = getActiveBookId();
+return getBooks().find(b => b.id === id) || { id: DEFAULT_BOOK_ID, name: "Cash Book" };
+}
+function isDefaultBook() {
+return getActiveBookId() === DEFAULT_BOOK_ID;
+}
+function sanitizeSheetName(raw) {
+let name = String(raw || "").trim();
+if (!name || name.toLowerCase() === "default" || name.toLowerCase() === "sheet1" || name.toLowerCase() === "cash book") {
+return "Sheet1";
+}
+name = name.replace(/[:\\/?*\[\]]/g, " ").replace(/\s+/g, " ").trim();
+if (!name) return "Sheet1";
+if (name.length > 95) name = name.slice(0, 95).trim();
+return name;
+}
+function makeUniqueSheetName(rawName, books, ignoreId) {
+const base = sanitizeSheetName(rawName);
+const used = new Set(
+books
+.filter(b => b.id !== ignoreId)
+.map(b => (b.id === DEFAULT_BOOK_ID ? "Sheet1" : sanitizeSheetName(b.sheetName || b.name)).toLowerCase())
+);
+if (!used.has(base.toLowerCase())) return base;
+let i = 2;
+while (used.has((base + " " + i).toLowerCase())) i++;
+return (base + " " + i).slice(0, 95).trim();
+}
+function getActiveSheetName() {
+const book = getActiveBook();
+if (book.id === DEFAULT_BOOK_ID) return "Sheet1";
+if (book.sheetName) return sanitizeSheetName(book.sheetName);
+const books = getBooks();
+const idx = books.findIndex(b => b.id === book.id);
+const derived = makeUniqueSheetName(book.name, books, book.id);
+if (idx >= 0) {
+books[idx].sheetName = derived;
+saveBooks(books);
+}
+return derived;
+}
+function entriesStorageKey() {
+const id = getActiveBookId();
+return id === DEFAULT_BOOK_ID ? STORAGE_KEY : `${STORAGE_KEY}_${id}`;
+}
+function accountsStorageKey() {
+const id = getActiveBookId();
+return id === DEFAULT_BOOK_ID ? ACCOUNTS_KEY : `${ACCOUNTS_KEY}_${id}`;
+}
+function silakStorageKey() {
+const id = getActiveBookId();
+return id === DEFAULT_BOOK_ID ? SILAK_KEY : `${SILAK_KEY}_${id}`;
+}
+function updateHeaderBookName() {
+const book = getActiveBook();
+const el = document.getElementById("activeBookName");
+if (el) el.textContent = book.name;
+const lbl = document.getElementById("settingsBookLabel");
+if (lbl) lbl.textContent = book.name;
+}
+let navApplyingPop = false;
+let doneOverlayTimer = null;
+function triggerMildVibrate(ms) {
+const d = ms || 45;
+try {
+if (window.RojmelNative && typeof window.RojmelNative.vibrate === "function") {
+window.RojmelNative.vibrate(d);
+return;
+}
+} catch (e) {}
+try {
+if (navigator && typeof navigator.vibrate === "function") navigator.vibrate(d);
+} catch (e) {}
+}
+function showDoneFeedback(label) {
+const el = document.getElementById("doneOverlay");
+const txt = document.getElementById("doneOverlayText");
+if (txt) txt.textContent = label || "Done!";
+if (el) {
+el.classList.remove("show");
+void el.offsetWidth;
+el.classList.add("show");
+if (doneOverlayTimer) clearTimeout(doneOverlayTimer);
+doneOverlayTimer = setTimeout(() => el.classList.remove("show"), 950);
+}
+triggerMildVibrate(45);
+}
+function getActiveScreenId() {
+const active = document.querySelector(".screen.active");
+return active ? active.id : "homeScreen";
+}
+function syncHistoryState(screenId, modalOpen) {
+if (navApplyingPop) return;
+try {
+const st = history.state || {};
+if (st.screen === screenId && !!st.modal === !!modalOpen) return;
+history.pushState({ screen: screenId, modal: !!modalOpen }, "", modalOpen ? "#accounts-modal" : ("#" + screenId));
+} catch (e) {}
+}
+function goBackInApp() {
+const modal = document.getElementById("booksModalOverlay");
+if (modal && modal.classList.contains("open")) {
+closeBooksModal();
+return true;
+}
+const cur = getActiveScreenId();
+if (cur === "entryScreen") {
+if (editingIndex >= 0) {
+finishEditNavigation();
+} else {
+goHome();
+}
+return true;
+}
+if (cur === "ledgerScreen") {
+openAccounts();
+return true;
+}
+if (cur !== "homeScreen") {
+goHome();
+return true;
+}
+return false;
+}
+window.handleAppBack = function () {
+return goBackInApp();
+};
+window.addEventListener("popstate", (e) => {
+const st = e.state || { screen: "homeScreen", modal: false };
+const modal = document.getElementById("booksModalOverlay");
+navApplyingPop = true;
+try {
+if (st.modal) {
+if (modal && !modal.classList.contains("open")) openBooksModal();
+} else {
+if (modal && modal.classList.contains("open")) {
+cancelBookInlineForm();
+modal.classList.remove("open");
+}
+const target = st.screen || "homeScreen";
+closeAutocomplete();
+if (target === "homeScreen") {
+updateHomeSummary();
+openScreen("homeScreen");
+} else if (target === "viewScreen") {
+renderRojmel();
+openScreen("viewScreen");
+} else if (target === "accountsScreen") {
+renderAccountsList();
+openScreen("accountsScreen");
+} else if (target === "ledgerScreen" && currentLedgerAccount) {
+openScreen("ledgerScreen");
+} else {
+openScreen(target);
+}
+}
+} finally {
+navApplyingPop = false;
+}
+});
+function openBooksModal() {
+booksEditMode = false;
+cancelBookInlineForm();
+document.getElementById("booksSearchInput").value = "";
+const editBtn = document.getElementById("booksEditToggleBtn");
+editBtn.classList.remove("done");
+editBtn.innerHTML = "&#9998; Edit";
+renderBooksList();
+document.getElementById("booksModalOverlay").classList.add("open");
+syncHistoryState(getActiveScreenId(), true);
+}
+function closeBooksModal() {
+cancelBookInlineForm();
+document.getElementById("booksModalOverlay").classList.remove("open");
+if (!navApplyingPop && history.state && history.state.modal) {
+try { history.back(); } catch (e) {}
+}
+}
+function toggleBooksEditMode() {
+booksEditMode = !booksEditMode;
+cancelBookInlineForm();
+const editBtn = document.getElementById("booksEditToggleBtn");
+if (booksEditMode) {
+editBtn.classList.add("done");
+editBtn.textContent = "Done";
+} else {
+editBtn.classList.remove("done");
+editBtn.innerHTML = "&#9998; Edit";
+}
+renderBooksList();
+}
+function renderBooksList() {
+const q = String(document.getElementById("booksSearchInput").value || "").trim().toLowerCase();
+const books = getBooks();
+const activeId = getActiveBookId();
+const filtered = q ? books.filter(b => b.name.toLowerCase().includes(q)) : books;
+const listEl = document.getElementById("booksList");
+listEl.innerHTML = "";
+if (filtered.length === 0) {
+listEl.innerHTML = '<div class="books-empty">Koi account nahi mila</div>';
+return;
+}
+filtered.forEach(book => {
+const row = document.createElement("div");
+row.className = "book-row" + (!booksEditMode && book.id === activeId ? " active" : "");
+const nameSpan = document.createElement("span");
+nameSpan.className = "book-row-name";
+nameSpan.textContent = book.name;
+row.appendChild(nameSpan);
+if (booksEditMode) {
+const actions = document.createElement("div");
+actions.className = "book-row-actions";
+const renameBtn = document.createElement("button");
+renameBtn.type = "button";
+renameBtn.className = "book-mini-btn rename";
+renameBtn.textContent = "Rename";
+renameBtn.addEventListener("click", (e) => {
+e.stopPropagation();
+showRenameBookForm(book.id, book.name);
+});
+actions.appendChild(renameBtn);
+if (book.id !== DEFAULT_BOOK_ID && books.length > 1) {
+const delBtn = document.createElement("button");
+delBtn.type = "button";
+delBtn.className = "book-mini-btn del";
+delBtn.textContent = "Delete";
+delBtn.addEventListener("click", (e) => {
+e.stopPropagation();
+deleteBook(book.id, book.name);
+});
+actions.appendChild(delBtn);
+}
+row.appendChild(actions);
+} else {
+if (book.id === activeId) {
+const chk = document.createElement("span");
+chk.className = "book-row-check";
+chk.textContent = "✓";
+row.appendChild(chk);
+}
+row.addEventListener("click", () => switchBook(book.id));
+}
+listEl.appendChild(row);
+});
+}
+function switchBook(id) {
+localStorage.setItem(ACTIVE_BOOK_KEY, id);
+updateHeaderBookName();
+closeBooksModal();
+currentLedgerAccount = "";
+goHome();
+}
+function showAddBookForm() {
+booksFormMode = "add";
+renamingBookId = null;
+const form = document.getElementById("booksInlineForm");
+const input = document.getElementById("booksInlineInput");
+input.value = "";
+input.placeholder = "New account name...";
+form.classList.add("open");
+document.getElementById("booksAddBtn").style.display = "none";
+setTimeout(() => input.focus(), 60);
+}
+function showRenameBookForm(id, currentName) {
+booksFormMode = "rename";
+renamingBookId = id;
+const form = document.getElementById("booksInlineForm");
+const input = document.getElementById("booksInlineInput");
+input.value = currentName;
+input.placeholder = "Rename account...";
+form.classList.add("open");
+document.getElementById("booksAddBtn").style.display = "none";
+setTimeout(() => { input.focus(); input.select(); }, 60);
+}
+function cancelBookInlineForm() {
+booksFormMode = null;
+renamingBookId = null;
+const form = document.getElementById("booksInlineForm");
+if (form) form.classList.remove("open");
+const addBtn = document.getElementById("booksAddBtn");
+if (addBtn) addBtn.style.display = "block";
+}
+function submitBookInlineForm() {
+const input = document.getElementById("booksInlineInput");
+const name = String(input.value || "").trim().replace(/\s+/g, " ");
+if (!name) return;
+const books = getBooks();
+if (booksFormMode === "add") {
+const sheetName = makeUniqueSheetName(name, books, null);
+const newBook = { id: "book_" + Date.now(), name, sheetName };
+books.push(newBook);
+saveBooks(books);
+const url = getScriptUrl();
+if (url) {
+fetch(url, {
+method: "POST",
+mode: "no-cors",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ action: "create_book", sheet: sheetName })
+}).catch(() => {});
+}
+cancelBookInlineForm();
+switchBook(newBook.id);
+return;
+}
+if (booksFormMode === "rename" && renamingBookId) {
+const idx = books.findIndex(b => b.id === renamingBookId);
+if (idx >= 0) {
+books[idx].name = name;
+saveBooks(books);
+updateHeaderBookName();
+}
+cancelBookInlineForm();
+renderBooksList();
+}
+}
+function deleteBook(id, name) {
+if (id === DEFAULT_BOOK_ID) return;
+if (!confirm(`"${name}" account aur uski saari entries delete karni hain?`)) return;
+const books = getBooks().filter(b => b.id !== id);
+saveBooks(books);
+localStorage.removeItem(`${STORAGE_KEY}_${id}`);
+localStorage.removeItem(`${ACCOUNTS_KEY}_${id}`);
+localStorage.removeItem(`${SILAK_KEY}_${id}`);
+if (getActiveBookId() === id) {
+localStorage.setItem(ACTIVE_BOOK_KEY, DEFAULT_BOOK_ID);
+}
+updateHeaderBookName();
+updateHomeSummary();
+renderBooksList();
+}
+function escapeHTML(str) {
+return String(str || "")
+.replace(/&/g, "&amp;")
+.replace(/</g, "&lt;")
+.replace(/>/g, "&gt;")
+.replace(/"/g, "&quot;");
+}
+function normalizeName(name) {
+return String(name || "").trim().replace(/\s+/g, " ").toUpperCase();
+}
+function todayISO() {
+const d = new Date();
+const off = d.getTimezoneOffset();
+const local = new Date(d.getTime() - off * 60000);
+return local.toISOString().slice(0, 10);
+}
+function formatShortDate(iso) {
+if (!iso || !iso.includes("-")) return iso || "";
+const [y, m, d] = iso.split("-");
+return `${d}/${m}/${y.slice(2)}`;
+}
+function getEntries() {
+try { return JSON.parse(localStorage.getItem(entriesStorageKey()) || "[]"); }
+catch { return []; }
+}
+function setEntries(list) {
+localStorage.setItem(entriesStorageKey(), JSON.stringify(list));
+rebuildAccountsFromEntries(list);
+}
+function getStoredAccounts() {
+try {
+const arr = JSON.parse(localStorage.getItem(accountsStorageKey()) || "[]");
+return Array.isArray(arr) ? arr : [];
+} catch { return []; }
+}
+function setStoredAccounts(list) {
+const unique = [...new Set(list.map(normalizeName).filter(Boolean))];
+unique.sort((a, b) => a.localeCompare(b));
+localStorage.setItem(accountsStorageKey(), JSON.stringify(unique));
+return unique;
+}
+function getAllAccounts() {
+const stored = getStoredAccounts();
+const fromEntries = getEntries().map(e => normalizeName(e.detail)).filter(Boolean);
+const merged = [...new Set([...stored, ...fromEntries])];
+merged.sort((a, b) => a.localeCompare(b));
+return merged;
+}
+function addAccount(name) {
+const clean = normalizeName(name);
+if (!clean) return getAllAccounts();
+const current = getAllAccounts();
+if (!current.includes(clean)) {
+current.push(clean);
+}
+return setStoredAccounts(current);
+}
+function rebuildAccountsFromEntries(entries) {
+const current = getStoredAccounts();
+const fromEntries = (entries || []).map(e => normalizeName(e.detail)).filter(Boolean);
+return setStoredAccounts([...current, ...fromEntries]);
+}
+function getScriptUrl() {
+return (localStorage.getItem(URL_KEY) || "").trim() || DEFAULT_SCRIPT_URL;
+}
+function getBaseSilak() {
+return parseFloat(localStorage.getItem(silakStorageKey()) || "0") || 0;
+}
+function computeDaySummary(targetIso) {
+const entries = getEntries().map((e, idx) => ({ ...e, _idx: idx })).sort((a, b) => a.date.localeCompare(b.date));
+let silak = getBaseSilak();
+const datesBefore = [...new Set(entries.filter(e => e.date < targetIso).map(e => e.date))].sort();
+for (const dt of datesBefore) {
+const dayItems = entries.filter(e => e.date === dt);
+const p = dayItems.filter(e => e.type === "+").reduce((s, e) => s + Number(e.amount), 0);
+const m = dayItems.filter(e => e.type === "-").reduce((s, e) => s + Number(e.amount), 0);
+silak = silak + p - m;
+}
+const todayItems = entries.filter(e => e.date === targetIso);
+const plusItems = todayItems.filter(e => e.type === "+");
+const minusItems = todayItems.filter(e => e.type === "-");
+const totalPlus = silak + plusItems.reduce((s, e) => s + Number(e.amount), 0);
+const totalMinus = minusItems.reduce((s, e) => s + Number(e.amount), 0);
+const balance = totalPlus - totalMinus;
+return { silak, plusItems, minusItems, totalPlus, totalMinus, balance };
+}
+function updateHomeSummary() {
+const today = todayISO();
+const s = computeDaySummary(today);
+document.getElementById("homeSilak").textContent = s.silak.toFixed(1);
+document.getElementById("homeBalance").textContent = s.balance.toFixed(1);
+const url = getScriptUrl();
+const el = document.getElementById("syncStatus");
+if (url) {
+const label = isDefaultBook() ? 'Google Sheet connected' : 'Google Sheet connected (' + escapeHTML(getActiveSheetName()) + ')';
+el.innerHTML = '<span class="sync-dot ok"></span>' + label;
+} else {
+el.innerHTML = '<span class="sync-dot"></span>Local mode (Setup me Apps Script URL daalein)';
+}
+}
+function openScreen(id) {
+document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.getElementById("backBtn").style.display = id === "homeScreen" ? "none" : "inline-block";
+if (!navApplyingPop) {
+if (id === "homeScreen") {
+try { history.replaceState({ screen: "homeScreen", modal: false }, "", "#homeScreen"); } catch (e) {}
+} else {
+syncHistoryState(id, false);
+}
+}
+if (id === "settingsScreen") {
+document.getElementById("scriptUrlInput").value = getScriptUrl();
+document.getElementById("openingSilakInput").value = getBaseSilak() || "";
+}
+}
+function goHome() {
+closeAutocomplete();
+updateHomeSummary();
+openScreen("homeScreen");
+}
+function applyEntryTypeUI(type, isEdit) {
+currentType = type;
+const badge = document.getElementById("entryBadge");
+const btn = document.getElementById("saveBtn");
+if (type === "+") {
+badge.textContent = isEdit ? "EDIT CASH IN (+)" : "CASH IN (+)";
+badge.className = "badge plus";
+btn.className = "primary-btn plus";
+} else {
+badge.textContent = isEdit ? "EDIT CASH OUT (-)" : "CASH OUT (-)";
+badge.className = "badge minus";
+btn.className = "primary-btn minus";
+}
+document.getElementById("togglePlusBtn").className = type === "+" ? "active-plus" : "";
+document.getElementById("toggleMinusBtn").className = type === "-" ? "active-minus" : "";
+}
+function setEditType(type) {
+applyEntryTypeUI(type, true);
+}
+let isSavingEntry = false;
+let isDeletingEntry = false;
+function resetSaveBtnState(label) {
+isSavingEntry = false;
+const btn = document.getElementById("saveBtn");
+if (btn) {
+btn.disabled = false;
+btn.style.opacity = "";
+if (label) btn.textContent = label;
+}
+}
+function syncSheetInBackground(url, payload, okMsg, failMsg) {
+if (!url) return;
+const syncEl = document.getElementById("syncStatus");
+if (syncEl) syncEl.textContent = "Google Sheet me sync ho raha hai...";
+try {
+fetch(url, {
+method: "POST",
+mode: "no-cors",
+keepalive: true,
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify(payload)
+}).then(() => {
+if (syncEl) syncEl.textContent = okMsg || "Google Sheet me save ho gaya!";
+}).catch(() => {
+if (syncEl) syncEl.textContent = failMsg || "Phone me save hai, sheet sync failed.";
+});
+} catch (err) {
+if (syncEl) syncEl.textContent = failMsg || "Phone me save hai, sheet sync failed.";
+}
+}
+function openEntry(type) {
+resetSaveBtnState("Done / Save Entry");
+editingIndex = -1;
+editReturnScreen = "homeScreen";
+document.getElementById("editTypeToggle").style.display = "none";
+document.getElementById("deleteBtn").style.display = "none";
+document.getElementById("saveBtn").textContent = "Done / Save Entry";
+document.getElementById("entryDate").value = todayISO();
+document.getElementById("entryName").value = "";
+document.getElementById("entryAmount").value = "";
+document.getElementById("entryStatus").textContent = "";
+applyEntryTypeUI(type, false);
+openScreen("entryScreen");
+setTimeout(() => {
+closeAutocomplete();
+document.getElementById("entryAmount").focus();
+}, 100);
+}
+function openEditEntry(idx, returnScreen) {
+resetSaveBtnState("Update Entry");
+isDeletingEntry = false;
+const list = getEntries();
+const entry = list[idx];
+if (!entry) return;
+editingIndex = idx;
+editReturnScreen = returnScreen || "viewScreen";
+document.getElementById("editTypeToggle").style.display = "grid";
+document.getElementById("deleteBtn").style.display = "block";
+document.getElementById("saveBtn").textContent = "Update Entry";
+document.getElementById("entryDate").value = entry.date || todayISO();
+document.getElementById("entryName").value = entry.detail || "";
+document.getElementById("entryAmount").value = entry.amount || "";
+document.getElementById("entryStatus").textContent = "";
+applyEntryTypeUI(entry.type === "-" ? "-" : "+", true);
+openScreen("entryScreen");
+}
+function finishEditNavigation() {
+closeAutocomplete();
+updateHomeSummary();
+if (editReturnScreen === "viewScreen") {
+renderRojmel();
+openScreen("viewScreen");
+} else if (editReturnScreen === "ledgerScreen" && currentLedgerAccount) {
+openLedger(currentLedgerAccount);
+} else {
+goHome();
+}
+}
+/* Autocomplete Logic */
+function closeAutocomplete() {
+document.getElementById("acWrap").classList.remove("open");
+}
+function selectAccount(name) {
+const input = document.getElementById("entryName");
+input.value = name;
+closeAutocomplete();
+document.getElementById("saveBtn").focus();
+}
+function renderAutocomplete() {
+const wrap = document.getElementById("acWrap");
+const listEl = document.getElementById("acList");
+const raw = document.getElementById("entryName").value;
+const q = normalizeName(raw);
+const accounts = getAllAccounts();
+const matches = q
+? accounts.filter(acc => acc.includes(q))
+: accounts;
+listEl.innerHTML = "";
+matches.forEach(acc => {
+const item = document.createElement("div");
+item.className = "ac-item";
+item.innerHTML = `<span>${escapeHTML(acc)}</span>`;
+item.addEventListener("pointerdown", (e) => {
+e.preventDefault();
+selectAccount(acc);
+});
+listEl.appendChild(item);
+});
+if (q && !accounts.includes(q)) {
+const newItem = document.createElement("div");
+newItem.className = "ac-item ac-new";
+newItem.innerHTML = `<span>+ ${escapeHTML(q)}</span><span class="ac-tag">NEW ACCOUNT</span>`;
+newItem.addEventListener("pointerdown", (e) => {
+e.preventDefault();
+addAccount(q);
+selectAccount(q);
+});
+listEl.appendChild(newItem);
+}
+if (listEl.children.length > 0) {
+wrap.classList.add("open");
+} else {
+wrap.classList.remove("open");
+}
+}
+document.getElementById("entryName").addEventListener("input", renderAutocomplete);
+document.getElementById("entryName").addEventListener("focus", renderAutocomplete);
+document.getElementById("entryName").addEventListener("blur", () => {
+setTimeout(closeAutocomplete, 140);
+});
+document.getElementById("entryAmount").addEventListener("keydown", (e) => {
+if (e.key === "Enter") {
+e.preventDefault();
+document.getElementById("entryName").focus();
+}
+});
+document.getElementById("entryName").addEventListener("keydown", (e) => {
+if (e.key === "Enter") {
+e.preventDefault();
+const q = normalizeName(e.target.value);
+if (q) addAccount(q);
+closeAutocomplete();
+saveEntry();
+}
+});
+/* Accounts & Ledger Screen */
+function openAccounts() {
+document.getElementById("accountSearch").value = "";
+renderAccountsList();
+openScreen("accountsScreen");
+setTimeout(() => document.getElementById("accountSearch").focus(), 100);
+}
+function renderAccountsList() {
+const q = normalizeName(document.getElementById("accountSearch").value);
+const all = getAllAccounts();
+const filtered = q ? all.filter(a => a.includes(q)) : all;
+const box = document.getElementById("accountsListBox");
+box.innerHTML = "";
+if (filtered.length === 0) {
+box.innerHTML = '<div class="account-row" style="color:var(--muted);justify-content:center;cursor:default">Koi account nahi mila</div>';
+} else {
+filtered.forEach(acc => {
+const row = document.createElement("div");
+row.className = "account-row";
+row.innerHTML = `<span>${escapeHTML(acc)}</span><span class="arrow">Ledger &gt;</span>`;
+row.addEventListener("click", () => openLedger(acc));
+box.appendChild(row);
+});
+}
+document.getElementById("accountsCountMsg").textContent = `Total Accounts: ${all.length} (Tap to open ledger)`;
+}
+document.getElementById("accountSearch").addEventListener("keydown", (e) => {
+if (e.key === "Enter") {
+e.preventDefault();
+const q = normalizeName(e.target.value);
+const all = getAllAccounts();
+const exact = all.find(a => a === q);
+if (exact) {
+openLedger(exact);
+} else {
+const first = all.find(a => a.includes(q));
+if (first) openLedger(first);
+}
+}
+});
+let currentLedgerAccount = "";
+function openLedger(accountName) {
+const clean = normalizeName(accountName);
+currentLedgerAccount = clean;
+const entries = getEntries()
+.map((e, idx) => ({ ...e, _idx: idx }))
+.filter(e => normalizeName(e.detail) === clean)
+.sort((a, b) => a.date.localeCompare(b.date) || ((a.id || 0) - (b.id || 0)));
+const incItems = entries.filter(e => e.type === "+");
+const expItems = entries.filter(e => e.type === "-");
+const totalInc = incItems.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+const totalExp = expItems.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+const net = totalInc - totalExp;
+document.getElementById("ledgerAccountTitle").textContent = clean;
+document.getElementById("ledgerTotalInc").textContent = totalInc.toFixed(1);
+document.getElementById("ledgerTotalExp").textContent = totalExp.toFixed(1);
+document.getElementById("ledgerSumInc").textContent = totalInc.toFixed(1);
+document.getElementById("ledgerSumExp").textContent = totalExp.toFixed(1);
+const netEl = document.getElementById("ledgerNetBal");
+netEl.textContent = net.toFixed(1);
+netEl.style.color = net >= 0 ? "var(--plus)" : "var(--minus)";
+const incCol = document.getElementById("ledgerIncCol");
+const expCol = document.getElementById("ledgerExpCol");
+incCol.innerHTML = "";
+expCol.innerHTML = "";
+const rowCount = Math.max(incItems.length, expItems.length, 6);
+for (let i = 0; i < rowCount; i++) {
+const inc = incItems[i];
+const exp = expItems[i];
+const incRow = document.createElement("div");
+incRow.className = "ledger-cell-row" + (inc ? " editable" : "");
+incRow.innerHTML = `<div class="dt">${inc ? escapeHTML(formatShortDate(inc.date)) : ""}</div><div class="amt inc">${inc ? Number(inc.amount).toFixed(1) : ""}</div>`;
+if (inc) incRow.addEventListener("click", () => openEditEntry(inc._idx, "ledgerScreen"));
+incCol.appendChild(incRow);
+const expRow = document.createElement("div");
+expRow.className = "ledger-cell-row" + (exp ? " editable" : "");
+expRow.innerHTML = `<div class="dt">${exp ? escapeHTML(formatShortDate(exp.date)) : ""}</div><div class="amt exp">${exp ? Number(exp.amount).toFixed(1) : ""}</div>`;
+if (exp) expRow.addEventListener("click", () => openEditEntry(exp._idx, "ledgerScreen"));
+expCol.appendChild(expRow);
+}
+openScreen("ledgerScreen");
+}
+function shareLedgerWhatsApp() {
+if (!currentLedgerAccount) return;
+const clean = currentLedgerAccount;
+const entries = getEntries()
+.filter(e => normalizeName(e.detail) === clean)
+.sort((a, b) => a.date.localeCompare(b.date) || (a.id - b.id));
+const incItems = entries.filter(e => e.type === "+");
+const expItems = entries.filter(e => e.type === "-");
+const totalInc = incItems.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+const totalExp = expItems.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+const net = totalInc - totalExp;
+const bookLabel = isDefaultBook() ? "" : ` (${getActiveBook().name})`;
+let lines = [`*PARTY LEDGER: ${clean}${bookLabel}*`, ""];
+lines.push("*INCOME (+)*");
+if (incItems.length === 0) {
+lines.push("No income entries");
+} else {
+incItems.forEach(e => lines.push(`${formatShortDate(e.date)} : ${Number(e.amount).toFixed(1)}`));
+}
+lines.push(`Total Income: ${totalInc.toFixed(1)}`, "");
+lines.push("*EXPENSE (-)*");
+if (expItems.length === 0) {
+lines.push("No expense entries");
+} else {
+expItems.forEach(e => lines.push(`${formatShortDate(e.date)} : ${Number(e.amount).toFixed(1)}`));
+}
+lines.push(`Total Expense: ${totalExp.toFixed(1)}`, "");
+lines.push(`*Balance: ${net.toFixed(1)}*`);
+const text = encodeURIComponent(lines.join("\n"));
+window.open("https://wa.me/?text=" + text, "_blank");
+}
+async function saveEntry() {
+if (isSavingEntry) return;
+const date = document.getElementById("entryDate").value || todayISO();
+const detail = normalizeName(document.getElementById("entryName").value);
+const amount = parseFloat(document.getElementById("entryAmount").value);
+const status = document.getElementById("entryStatus");
+if (!detail || isNaN(amount) || amount <= 0) {
+status.textContent = "Party naam aur sahi amount daalein.";
+return;
+}
+isSavingEntry = true;
+const saveBtn = document.getElementById("saveBtn");
+if (saveBtn) {
+saveBtn.disabled = true;
+saveBtn.style.opacity = "0.6";
+saveBtn.textContent = "Saving...";
+}
+try {
+if (document.activeElement && typeof document.activeElement.blur === "function") {
+document.activeElement.blur();
+}
+} catch (e) {}
+addAccount(detail);
+const list = getEntries();
+const url = getScriptUrl();
+const sheetName = getActiveSheetName();
+if (editingIndex >= 0 && list[editingIndex]) {
+const oldEntry = list[editingIndex];
+const updated = {
+...oldEntry,
+date,
+type: currentType,
+detail,
+amount,
+timestamp: new Date().toISOString()
+};
+list[editingIndex] = updated;
+setEntries(list);
+if (url) {
+syncSheetInBackground(
+url,
+{ action: "update", sheet: sheetName, oldEntry, entry: updated },
+"Google Sheet update ho gayi!",
+"Phone me update hai, sheet sync failed."
+);
+}
+status.textContent = "Entry update ho gayi!";
+showDoneFeedback("Entry Updated!");
+if (editReturnScreen === "ledgerScreen") currentLedgerAccount = detail;
+setTimeout(() => {
+resetSaveBtnState("Done / Save Entry");
+finishEditNavigation();
+}, 450);
+return;
+}
+const entry = {
+id: Date.now() + "-" + Math.floor(Math.random() * 10000),
+date,
+type: currentType,
+detail,
+amount,
+timestamp: new Date().toISOString()
+};
+list.push(entry);
+setEntries(list);
+if (url) {
+syncSheetInBackground(
+url,
+{ ...entry, action: "add", sheet: sheetName },
+"Google Sheet me save ho gaya!",
+"Phone me save hai, sheet sync failed."
+);
+}
+status.textContent = "Save ho gaya!";
+showDoneFeedback(currentType === "+" ? "Cash In Done!" : "Cash Out Done!");
+setTimeout(() => {
+resetSaveBtnState("Done / Save Entry");
+goHome();
+}, 450);
+}
+async function deleteEditingEntry() {
+if (isDeletingEntry) return;
+const list = getEntries();
+if (editingIndex < 0 || !list[editingIndex]) return;
+if (!confirm("Kya aap ye entry delete karna chahte hain?")) return;
+isDeletingEntry = true;
+const delBtn = document.getElementById("deleteBtn");
+if (delBtn) delBtn.disabled = true;
+const removed = list.splice(editingIndex, 1)[0];
+setEntries(list);
+const status = document.getElementById("entryStatus");
+const url = getScriptUrl();
+const sheetName = getActiveSheetName();
+if (url) {
+syncSheetInBackground(
+url,
+{ action: "delete", sheet: sheetName, entry: removed },
+"Google Sheet se delete ho gayi!",
+"Phone se delete hai, sheet sync failed."
+);
+}
+status.textContent = "Entry delete ho gayi!";
+setTimeout(() => {
+isDeletingEntry = false;
+if (delBtn) delBtn.disabled = false;
+finishEditNavigation();
+}, 300);
+}
+function openView() {
+document.getElementById("viewDate").value = todayISO();
+renderRojmel();
+openScreen("viewScreen");
+}
+function onDoubleTap(el, fn) {
+let lastTap = 0;
+el.addEventListener("click", () => {
+const now = Date.now();
+if (now - lastTap < 350) {
+lastTap = 0;
+fn();
+} else {
+lastTap = now;
+}
+});
+}
+function shiftDate(days) {
+const el = document.getElementById("viewDate");
+const cur = el.value || todayISO();
+const parts = cur.split("-").map(Number);
+const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + days));
+el.value = d.toISOString().slice(0, 10);
+renderRojmel();
+}
+function renderRojmel() {
+const iso = document.getElementById("viewDate").value || todayISO();
+document.getElementById("rojmelDateLabel").textContent = formatShortDate(iso);
+const s = computeDaySummary(iso);
+const plusCol = document.getElementById("plusCol");
+const minusCol = document.getElementById("minusCol");
+plusCol.innerHTML = "";
+minusCol.innerHTML = "";
+const leftRows = [{ amt: s.silak.toFixed(1), name: "SILAK", isSilak: true }];
+s.plusItems.forEach(e => leftRows.push({ amt: Number(e.amount).toFixed(1), name: e.detail, _idx: e._idx }));
+const rightRows = [{ amt: "", name: "" }];
+s.minusItems.forEach(e => rightRows.push({ amt: Number(e.amount).toFixed(1), name: e.detail, _idx: e._idx }));
+const rowCount = Math.max(leftRows.length, rightRows.length, 8);
+for (let i = 0; i < rowCount; i++) {
+const l = leftRows[i] || { amt: "", name: "" };
+const r = rightRows[i] || { amt: "", name: "" };
+const lEl = document.createElement("div");
+lEl.className = "rojmel-row" + (l.isSilak ? " silak-row" : (l._idx !== undefined ? " editable" : ""));
+lEl.innerHTML = `<div class="amt">${l.amt}</div><div class="name">${escapeHTML(l.name)}</div>`;
+if (l._idx !== undefined) onDoubleTap(lEl, () => openEditEntry(l._idx, "viewScreen"));
+plusCol.appendChild(lEl);
+const rEl = document.createElement("div");
+rEl.className = "rojmel-row" + (r._idx !== undefined ? " editable" : "");
+rEl.innerHTML = `<div class="amt">${r.amt}</div><div class="name">${escapeHTML(r.name)}</div>`;
+if (r._idx !== undefined) onDoubleTap(rEl, () => openEditEntry(r._idx, "viewScreen"));
+minusCol.appendChild(rEl);
+}
+document.getElementById("totalPlus").textContent = s.totalPlus.toFixed(1);
+document.getElementById("totalMinus").textContent = s.totalMinus.toFixed(1);
+document.getElementById("closingBalance").textContent = s.balance.toFixed(1);
+}
+function saveSettings() {
+const url = document.getElementById("scriptUrlInput").value.trim();
+const silak = document.getElementById("openingSilakInput").value.trim();
+localStorage.setItem(URL_KEY, url);
+localStorage.setItem(silakStorageKey(), silak || "0");
+document.getElementById("settingsStatus").textContent = "Setup save ho gaya!";
+updateHomeSummary();
+}
+async function syncFromSheet() {
+const status = document.getElementById("settingsStatus");
+const url = getScriptUrl();
+if (!url) {
+status.textContent = "Pehle Apps Script URL daalein.";
+return;
+}
+const sheetName = getActiveSheetName();
+status.textContent = "Sheet (" + sheetName + ") se data la rahe hain...";
+try {
+const res = await fetch(url + "?action=list&sheet=" + encodeURIComponent(sheetName));
+const data = await res.json();
+if (Array.isArray(data.entries)) {
+setEntries(data.entries);
+rebuildAccountsFromEntries(data.entries);
+status.textContent = "Sync complete (" + sheetName + ")! " + data.entries.length + " entries mili.";
+updateHomeSummary();
+} else {
+status.textContent = "Sheet response valid nahi hai.";
+}
+} catch (e) {
+status.textContent = "Sync error: " + e.message;
+}
+}
+document.getElementById("booksInlineInput").addEventListener("keydown", (e) => {
+if (e.key === "Enter") {
+e.preventDefault();
+submitBookInlineForm();
+}
+});
+updateHeaderBookName();
+rebuildAccountsFromEntries(getEntries());
+updateHomeSummary();
+if (getScriptUrl() && getEntries().length === 0) {
+  syncFromSheet().catch(() => {});
+}
+try { history.replaceState({ screen: "homeScreen", modal: false }, "", "#homeScreen"); } catch (e) {}
+
+(function setupKeyboardViewport() {
+  const applyKbState = () => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const isKb = (window.innerHeight - vv.height) > 120;
+    document.body.classList.toggle("kb-open", isKb);
+    if (isKb && getActiveScreenId() === "entryScreen") {
+      setTimeout(() => {
+        const btn = document.getElementById("saveBtn");
+        if (btn) btn.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }, 80);
+    }
+  };
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", applyKbState);
+  }
+  ["entryDate", "entryAmount", "entryName"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("focus", () => {
+      document.body.classList.add("kb-open");
+      setTimeout(() => {
+        const btn = document.getElementById("saveBtn");
+        if (btn && getActiveScreenId() === "entryScreen") {
+          btn.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+      }, 220);
+    });
+    el.addEventListener("blur", () => {
+      setTimeout(() => {
+        const a = document.activeElement;
+        if (!a || (a.id !== "entryDate" && a.id !== "entryAmount" && a.id !== "entryName")) {
+          document.body.classList.remove("kb-open");
+        }
+      }, 150);
+    });
+  });
+})();
+
+let activeVoiceRecognition = null;
+let voiceSourceMode = "home";
+let voiceLiveTranscript = "";
+let voiceEqAnimTimer = null;
+const VOICE_LANG_KEY = "expenses_book_voice_lang";
+let voicePendingParsed = null;
+let voiceCandidatesPool = [];
+
+function getVoiceLang() {
+  try {
+    const saved = localStorage.getItem(VOICE_LANG_KEY);
+    if (saved === "en-IN" || saved === "hi-IN") return saved;
+  } catch (e) {}
+  return "hi-IN";
+}
+
+function updateVoiceLangButtons() {
+  const lang = getVoiceLang();
+  const hi = document.getElementById("vLangHi");
+  const en = document.getElementById("vLangEn");
+  const sub = document.getElementById("voiceSub");
+  if (hi) hi.classList.toggle("active", lang === "hi-IN");
+  if (en) en.classList.toggle("active", lang === "en-IN");
+  if (sub) {
+    sub.textContent = lang === "en-IN"
+      ? 'Say: "cash in 5000 Ramesh" or "500 petrol expense"'
+      : 'Bolo: "5000 कैश इन रमेश" ya "500 पेट्रोल खर्च"';
+  }
+}
+
+function setVoiceLang(lang, restartIfOpen) {
+  const safe = (lang === "en-IN") ? "en-IN" : "hi-IN";
+  try { localStorage.setItem(VOICE_LANG_KEY, safe); } catch (e) {}
+  updateVoiceLangButtons();
+  if (restartIfOpen) {
+    const ov = document.getElementById("voiceOverlay");
+    if (ov && ov.classList.contains("show")) {
+      startVoiceEntry(voiceSourceMode);
+    }
+  }
+}
+
+function setVoiceEqLevel(level) {
+  const clamped = Math.max(0.08, Math.min(1, Number(level) || 0.08));
+  const bars = document.querySelectorAll("#voiceEqL span, #voiceEqR span");
+  const weights = [0.55, 1.0, 0.72, 0.72, 1.0, 0.55];
+  bars.forEach((b, i) => {
+    const jitter = 0.8 + Math.random() * 0.4;
+    const h = Math.round(7 + clamped * 26 * (weights[i] || 0.8) * jitter);
+    b.style.height = Math.max(7, Math.min(34, h)) + "px";
+  });
+}
+
+function startIdleVoiceEq() {
+  stopIdleVoiceEq();
+  voiceEqAnimTimer = setInterval(() => {
+    setVoiceEqLevel(0.18 + Math.random() * 0.34);
+  }, 160);
+}
+
+function stopIdleVoiceEq() {
+  if (voiceEqAnimTimer) {
+    clearInterval(voiceEqAnimTimer);
+    voiceEqAnimTimer = null;
+  }
+}
+
+function convertDevanagariDigits(s) {
+  return String(s || "").replace(/[\u0966-\u096F]/g, ch => String(ch.charCodeAt(0) - 0x0966));
+}
+
+function convertSpokenIndianNumbers(input) {
+  let s = " " + convertDevanagariDigits(input).toLowerCase() + " ";
+  s = s.replace(/[।,]+/g, " ");
+  // Common Hindi/Hinglish fractional thousands/hundreds
+  const phraseReplacements = [
+    [/(?:सवा\s+दो|sava\s+do|sawa\s+do)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 2250 "],
+    [/(?:सवा\s+तीन|sava\s+teen|sawa\s+teen)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 3250 "],
+    [/(?:डेढ़|डेढ|dedh|dhedh)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 1500 "],
+    [/(?:ढाई|dhai)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 2500 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:तीन|teen|tin)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 3500 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:चार|char|chaar)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 4500 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:पांच|पाँच|panch|paanch)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 5500 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:छह|छः|chhe|che)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 6500 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:सात|saat|sat)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 7500 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:आठ|aath|ath)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 8500 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:नौ|nau)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 9500 "],
+    [/(?:डेढ़|डेढ|dedh|dhedh)\s*(?:सौ|sau)/g, " 150 "],
+    [/(?:ढाई|dhai)\s*(?:सौ|sau)/g, " 250 "],
+    [/(?:डेढ़|डेढ|dedh|dhedh)\s*(?:लाख|lakh|lac)/g, " 150000 "],
+    [/(?:ढाई|dhai)\s*(?:लाख|lakh|lac)/g, " 250000 "],
+    [/(?:पौने|paune)\s*(?:दो|do)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 1750 "],
+    [/(?:पौने|paune)\s*(?:तीन|teen|tin)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 2750 "],
+    [/(?:सवा|sava|sawa)\s*(?:सौ|sau)/g, " 125 "],
+    [/(?:सवा|sava|sawa)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 1250 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:दो|do)\s*(?:सौ|sau)/g, " 250 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:तीन|teen|tin)\s*(?:सौ|sau)/g, " 350 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:चार|char|chaar)\s*(?:सौ|sau)/g, " 450 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:पांच|पाँच|panch|paanch)\s*(?:सौ|sau)/g, " 550 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:छह|छः|chhe|che)\s*(?:सौ|sau)/g, " 650 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:सात|saat|sat)\s*(?:सौ|sau)/g, " 750 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:आठ|aath|ath)\s*(?:सौ|sau)/g, " 850 "],
+    [/(?:साढ़े|साढे|sadhe)\s*(?:नौ|nau)\s*(?:सौ|sau)/g, " 950 "]
+  ];
+  phraseReplacements.forEach(([re, rep]) => { s = s.replace(re, rep); });
+
+  // Normalize Hindi multipliers to English tokens for clean numeric math
+  s = s.replace(/करोड़|करोड|crores?/g, " crore ");
+  s = s.replace(/लाख|lakhs?|lacs?/g, " lakh ");
+  s = s.replace(/हज़ार|हजार|हज़ार|haza+r|thousands?/g, " hazar ");
+  s = s.replace(/सौ|hundreds?/g, " sau ");
+
+  // Handle Devanagari + Hinglish + English number words (0-99)
+  const wordMap = {
+    "एक": 1, "one": 1, "ek": 1,
+    "दो": 2, "two": 2, "do": 2,
+    "तीन": 3, "three": 3, "teen": 3, "tin": 3,
+    "चार": 4, "four": 4, "char": 4, "chaar": 4,
+    "पांच": 5, "पाँच": 5, "five": 5, "paanch": 5, "panch": 5,
+    "छह": 6, "छः": 6, "छे": 6, "six": 6, "chhe": 6, "che": 6,
+    "सात": 7, "seven": 7, "saat": 7, "sat": 7,
+    "आठ": 8, "eight": 8, "aath": 8, "ath": 8,
+    "नौ": 9, "nine": 9, "nau": 9,
+    "दस": 10, "ten": 10, "das": 10, "dus": 10,
+    "ग्यारह": 11, "eleven": 11, "gyarah": 11,
+    "बारह": 12, "twelve": 12, "barah": 12,
+    "तेरह": 13, "thirteen": 13, "terah": 13,
+    "चौदह": 14, "fourteen": 14, "chaudah": 14,
+    "पंद्रह": 15, "पन्द्रह": 15, "fifteen": 15, "pandrah": 15,
+    "सोलह": 16, "sixteen": 16, "solah": 16,
+    "सत्रह": 17, "seventeen": 17, "satrah": 17,
+    "अठारह": 18, "eighteen": 18, "atharah": 18,
+    "उन्नीस": 19, "nineteen": 19, "unnis": 19,
+    "बीस": 20, "twenty": 20, "bees": 20, "bis": 20,
+    "इक्कीस": 21, "बाईस": 22, "तेईस": 23, "चौबीस": 24,
+    "पच्चीस": 25, "pachis": 25, "pachchis": 25, "twenty five": 25,
+    "छब्बीस": 26, "सत्ताईस": 27, "अट्ठाईस": 28, "उनतीस": 29,
+    "तीस": 30, "thirty": 30, "tees": 30,
+    "पैंतीस": 35, "paintis": 35, "thirty five": 35,
+    "चालीस": 40, "forty": 40, "chalis": 40,
+    "पैंतालीस": 45, "paintalis": 45, "forty five": 45,
+    "पचास": 50, "fifty": 50, "pachas": 50,
+    "साठ": 60, "sixty": 60, "saath": 60,
+    "पैंसठ": 65, "पैसठ": 65,
+    "सत्तर": 70, "seventy": 70, "sattar": 70,
+    "पचहत्तर": 75, "pachhattar": 75, "seventy five": 75,
+    "अस्सी": 80, "eighty": 80, "assi": 80,
+    "पचासी": 85,
+    "नब्बे": 90, "ninety": 90, "nabbe": 90,
+    "पचानवे": 95, "पंच्यानवे": 95
+  };
+
+  Object.keys(wordMap).sort((a, b) => b.length - a.length).forEach(w => {
+    const val = wordMap[w];
+    const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const boundary = "(^|\\s)" + escaped + "(?=\\s*(?:crore|lakh|hazar|sau|k)(?:\\s|$))";
+    s = s.replace(new RegExp(boundary, "g"), "$1 " + val + " ");
+  });
+
+  // Also convert standalone Hindi number words if followed by rupee words
+  Object.keys(wordMap).sort((a, b) => b.length - a.length).forEach(w => {
+    if (w === "दो" || w === "do") return; // avoid eating Hindi verb "do" ("kar do")
+    const val = wordMap[w];
+    const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    s = s.replace(new RegExp("(^|\\s)" + escaped + "(?=\\s*(?:रुपये|रुपया|रूपये|rupees|rupee|rupaye|rs)(?:\\s|$))", "g"), "$1 " + val + " ");
+  });
+
+  return s.replace(/\s+/g, " ").trim();
+}
+
+function transliterateDevanagari(text) {
+  const map = {
+    "अ":"a","आ":"a","इ":"i","ई":"i","उ":"u","ऊ":"u","ए":"e","ऐ":"ai","ओ":"o","औ":"au","ऋ":"ri",
+    "ा":"a","ि":"i","ी":"i","ु":"u","ू":"u","े":"e","ै":"ai","ो":"o","ौ":"au","ृ":"ri",
+    "ं":"n","ँ":"n","ः":"h","्":"",
+    "क":"k","ख":"kh","ग":"g","घ":"gh","ङ":"n",
+    "च":"ch","छ":"chh","ज":"j","झ":"jh","ञ":"n",
+    "ट":"t","ठ":"th","ड":"d","ढ":"dh","ण":"n",
+    "त":"t","थ":"th","द":"d","ध":"dh","न":"n",
+    "प":"p","फ":"f","ब":"b","भ":"bh","म":"m",
+    "य":"y","र":"r","ल":"l","व":"v","श":"sh","ष":"sh","स":"s","ह":"h",
+    "ड़":"r","ढ़":"rh","क़":"k","ख़":"kh","ग़":"g","ज़":"z","फ़":"f","ळ":"l"
+  };
+  let out = "";
+  const s = String(text || "");
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (map[ch] !== undefined) out += map[ch];
+    else out += ch;
+  }
+  return out;
+}
+
+function phoneticKey(text) {
+  let s = transliterateDevanagari(text).toLowerCase();
+  s = s.replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+  // Collapse common Indian English / Hindi vowel & consonant differences
+  s = s.replace(/ph/g, "f")
+    .replace(/w/g, "v")
+    .replace(/ee/g, "i")
+    .replace(/oo/g, "u")
+    .replace(/aa/g, "a")
+    .replace(/([a-z])\1+/g, "$1")
+    .replace(/sh/g, "s")
+    .replace(/z/g, "j")
+    .replace(/bh/g, "b")
+    .replace(/dh/g, "d")
+    .replace(/th/g, "t")
+    .replace(/kh/g, "k")
+    .replace(/gh/g, "g");
+  return s;
+}
+
+function editDistance(a, b) {
+  const m = a.length, n = b.length;
+  if (!m) return n;
+  if (!n) return m;
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+    }
+  }
+  return dp[m][n];
+}
+
+function matchExistingAccount(rawDetail) {
+  const clean = normalizeName(rawDetail);
+  if (!clean) return { name: "", matched: false, score: 0 };
+  const accounts = (typeof getAllAccounts === "function") ? getAllAccounts() : [];
+  if (!accounts.length) return { name: clean, matched: false, score: 0 };
+
+  // 1. Exact match
+  if (accounts.includes(clean)) return { name: clean, matched: true, score: 1.0 };
+
+  const qPhon = phoneticKey(clean).replace(/\s+/g, "");
+  const qCompact = transliterateDevanagari(clean).toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (!qCompact || qCompact.length < 2) return { name: clean, matched: false, score: 0 };
+
+  let bestAcc = "";
+  let bestScore = 0;
+  for (let i = 0; i < accounts.length; i++) {
+    const acc = accounts[i];
+    const aCompact = transliterateDevanagari(acc).toLowerCase().replace(/[^a-z0-9]/g, "");
+    const aPhon = phoneticKey(acc).replace(/\s+/g, "");
+    if (!aCompact) continue;
+
+    if (aCompact === qCompact || aPhon === qPhon) {
+      return { name: acc, matched: true, score: 0.98 };
+    }
+
+    const dRaw = editDistance(qCompact, aCompact) / Math.max(qCompact.length, aCompact.length);
+    const dPhon = editDistance(qPhon, aPhon) / Math.max(qPhon.length, aPhon.length);
+    let sim = 1 - Math.min(dRaw, dPhon);
+
+    // Bonus for prefix match
+    if (qPhon.length >= 3 && (aPhon.startsWith(qPhon) || qPhon.startsWith(aPhon))) {
+      sim = Math.max(sim, 0.8);
+    }
+    if (sim > bestScore) {
+      bestScore = sim;
+      bestAcc = acc;
+    }
+  }
+  if (bestAcc && bestScore >= 0.72) {
+    return { name: bestAcc, matched: true, score: bestScore };
+  }
+  return { name: clean, matched: false, score: bestScore };
+}
+
+function extractAmountFromText(text) {
+  let s = " " + text + " ";
+  let total = 0;
+  let found = false;
+
+  const croreMatch = s.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*crore(?=\s|$)/i);
+  if (croreMatch) {
+    total += parseFloat(croreMatch[1]) * 10000000;
+    s = s.replace(croreMatch[0], " ");
+    found = true;
+  }
+  const lakhMatch = s.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*lakh(?=\s|$)/i);
+  if (lakhMatch) {
+    total += parseFloat(lakhMatch[1]) * 100000;
+    s = s.replace(lakhMatch[0], " ");
+    found = true;
+  }
+  const kMatch = s.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*(?:hazar|k)(?=\s|$)/i);
+  if (kMatch) {
+    total += parseFloat(kMatch[1]) * 1000;
+    s = s.replace(kMatch[0], " ");
+    found = true;
+  }
+  const hMatch = s.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*sau(?=\s|$)/i);
+  if (hMatch) {
+    total += parseFloat(hMatch[1]) * 100;
+    s = s.replace(hMatch[0], " ");
+    found = true;
+  }
+  if (found) {
+    // Capture trailing small number like "2 hazar 50" -> 2050
+    const tailMatch = s.match(/(?:^|\s)(\d{1,3}(?:\.\d+)?)(?=\s|$)/);
+    if (tailMatch && parseFloat(tailMatch[1]) < 1000) {
+      total += parseFloat(tailMatch[1]);
+      s = s.replace(tailMatch[0], " ");
+    }
+    return { amount: total, rest: s.replace(/\s+/g, " ").trim() };
+  }
+
+  // Handle "2 500" or plain "5000"
+  const plainNums = s.match(/\d+(?:\.\d+)?/g);
+  if (plainNums && plainNums.length) {
+    const first = plainNums[0];
+    const amt = parseFloat(first);
+    s = s.replace(first, " ");
+    return { amount: amt, rest: s.replace(/\s+/g, " ").trim() };
+  }
+  return { amount: NaN, rest: s.replace(/\s+/g, " ").trim() };
+}
+
+function parseVoiceEntry(rawText, fallbackType) {
+  const orig = String(rawText || "").trim();
+  if (!orig) return { type: null, amount: NaN, detail: "", rawDetail: "", matched: false, raw: orig };
+
+  let s = convertSpokenIndianNumbers(orig)
+    .replace(/₹|rs\.?/gi, " ")
+    .replace(/\/\-/g, " ")
+    .replace(/(\d),(\d)/g, "$1$2")
+    .replace(/,/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  // Detect CASH IN / CASH OUT using Hindi (Devanagari) + Hinglish + English keywords
+  let type = null;
+  const outRe = /(?:^|\s)(cash\s*out|cashout|cash-out|कैश\s*आउट|कैशआउट|केस\s*आउट|खर्च|खर्चा|खर्चे|खर्ची|पेमेंट|भुगतान|दिया|दिए|दी|निकाला|निकाले|भेजा|भेजे|गया|गए|माइनस|डेबिट|उधार\s*दिया|kharch|kharcha|kharche|expense|expenses|debit|paid|payment|pay|diya|diye|nikala|nikale|spent|bheja|bheje|minus|gaya|gaye)(?=\s|$)/i;
+  const inRe = /(?:^|\s)(cash\s*in|cashin|cash-in|कैश\s*इन|कैशइन|केस\s*इन|जमा|आया|आए|आई|मिला|मिले|मिली|प्लस|क्रेडिट|इनकम|वसूली|वसूल|रसीद|नकद\s*आया|पैसा\s*आया|jama|income|credit|receive|received|aaya|aaye|mila|mile|plus|deposit|vasuli|vasul)(?=\s|$)/i;
+
+  if (outRe.test(s)) {
+    type = "-";
+    s = s.replace(new RegExp(outRe.source, "gi"), " ");
+  } else if (inRe.test(s)) {
+    type = "+";
+    s = s.replace(new RegExp(inRe.source, "gi"), " ");
+  } else if (/^\s*(out|आउट)\s+/i.test(s)) {
+    type = "-";
+    s = s.replace(/^\s*(out|आउट)\s+/i, " ");
+  } else if (/^\s*(in|इन)\s+/i.test(s)) {
+    type = "+";
+    s = s.replace(/^\s*(in|इन)\s+/i, " ");
+  } else if (fallbackType === "+" || fallbackType === "-") {
+    type = fallbackType;
+  }
+
+  // Extract amount cleanly
+  const amtObj = extractAmountFromText(s);
+  const amount = amtObj.amount;
+  s = amtObj.rest;
+
+  // Strip Hindi + Hinglish + English filler words (preserving Devanagari & English letters)
+  const fillerRe = /(?:^|\s)(रुपये|रुपया|रूपये|रूपया|रु|पैसे|पैसा|का|की|के|को|से|में|मे|ने|पर|एंट्री|डालो|लिखो|करो|कर\s*दो|करदो|करना|हैं|है|था|थी|थे|प्लीज|ना|जी|rupees|rupee|rupaye|rupaya|inr|entry|add|karo|kar|kardo|karna|done|do|de|me|mein|ka|ki|ke|ko|se|to|for|from|at|name|party|account|amount|please|pls)(?=\s|$)/gi;
+  s = s.replace(fillerRe, " ");
+  s = s.replace(/[^a-zA-Z0-9\u0900-\u097F\s.&'-]/g, " ").replace(/\s+/g, " ").trim();
+
+  const rawDetail = normalizeName(s);
+  const matchedObj = matchExistingAccount(rawDetail);
+  return {
+    type,
+    amount,
+    detail: matchedObj.name || rawDetail,
+    rawDetail,
+    matched: matchedObj.matched,
+    matchScore: matchedObj.score || 0,
+    raw: orig
+  };
+}
+
+function scoreVoiceCandidate(txt, conf, fallbackType) {
+  const p = parseVoiceEntry(txt, fallbackType);
+  let score = 0;
+  if (p.type) score += 3;
+  if (!isNaN(p.amount) && p.amount > 0) score += 5;
+  if (p.detail && p.detail.length >= 2) score += 3;
+  if (p.matched) score += 4;
+  if (typeof conf === "number" && conf >= 0) score += conf * 2.5;
+  return { text: txt, parsed: p, score };
+}
+
+function pickBestVoiceCandidate(candidates, scores, fallbackType) {
+  if (!Array.isArray(candidates) || !candidates.length) return { best: "", ranked: [] };
+  const seen = new Set();
+  const ranked = [];
+  candidates.forEach((c, idx) => {
+    const txt = String(c || "").trim();
+    if (!txt || seen.has(txt.toLowerCase())) return;
+    seen.add(txt.toLowerCase());
+    const conf = (Array.isArray(scores) && typeof scores[idx] === "number") ? scores[idx] : -1;
+    ranked.push(scoreVoiceCandidate(txt, conf, fallbackType));
+  });
+  ranked.sort((a, b) => b.score - a.score);
+  return { best: ranked.length ? ranked[0].text : "", ranked };
+}
+
+function renderVoicePreviewPill(p) {
+  const prev = document.getElementById("voicePreview");
+  if (!prev) return;
+  const hasAny = p && (p.type || (!isNaN(p.amount) && p.amount > 0) || p.detail);
+  if (!hasAny) {
+    prev.classList.remove("show", "out", "confirm-mode");
+    return;
+  }
+  const typeEl = document.getElementById("vpType");
+  const amtEl = document.getElementById("vpAmt");
+  const nameEl = document.getElementById("vpName");
+  const matchEl = document.getElementById("vpMatch");
+  const isOut = p.type === "-";
+  prev.classList.toggle("out", isOut);
+  if (typeEl) typeEl.textContent = p.type ? (isOut ? "CASH OUT" : "CASH IN") : "TYPE?";
+  if (amtEl) amtEl.textContent = (!isNaN(p.amount) && p.amount > 0) ? ("₹" + p.amount) : "Amount?";
+  if (nameEl) nameEl.textContent = p.detail || "Name?";
+  if (matchEl) matchEl.textContent = p.matched ? "✓ Saved A/c" : "";
+  prev.classList.add("show");
+}
+
+function updateVoiceLivePreview(text) {
+  const fallbackType = (voiceSourceMode === "entry") ? currentType : null;
+  const p = parseVoiceEntry(text, fallbackType);
+  renderVoicePreviewPill(p);
+}
+
+function showVoiceOverlay(title, heard, isError, showApkBtn) {
+  const ov = document.getElementById("voiceOverlay");
+  const card = ov ? ov.querySelector(".voice-card") : null;
+  const t = document.getElementById("voiceTitle");
+  const h = document.getElementById("voiceHeard");
+  const apkBtn = document.getElementById("voiceApkBtn");
+  const closeBtn = document.getElementById("voiceCloseBtn");
+  const prev = document.getElementById("voicePreview");
+  const alts = document.getElementById("voiceAlts");
+  updateVoiceLangButtons();
+  if (card) {
+    card.classList.toggle("error", !!isError);
+    card.classList.remove("confirm");
+  }
+  if (t) t.textContent = title || (isError ? "Mic issue" : "Sun raha hu...");
+  if (h) h.textContent = heard || (isError ? "" : "Boliye...");
+  if (prev && (isError || !heard || heard === "Boliye..." || heard === "Android mic khul raha hai...")) {
+    prev.classList.remove("show", "out", "confirm-mode");
+  }
+  if (alts) {
+    alts.innerHTML = "";
+    alts.classList.remove("show");
+  }
+  if (apkBtn) apkBtn.classList.toggle("show", !!showApkBtn);
+  if (closeBtn) closeBtn.textContent = isError ? "Close" : "Cancel";
+  if (ov) ov.classList.add("show");
+  if (isError) stopIdleVoiceEq();
+}
+
+function hideVoiceOverlay() {
+  stopIdleVoiceEq();
+  voiceLiveTranscript = "";
+  voicePendingParsed = null;
+  voiceCandidatesPool = [];
+  const ov = document.getElementById("voiceOverlay");
+  const card = ov ? ov.querySelector(".voice-card") : null;
+  const apkBtn = document.getElementById("voiceApkBtn");
+  const closeBtn = document.getElementById("voiceCloseBtn");
+  const prev = document.getElementById("voicePreview");
+  const alts = document.getElementById("voiceAlts");
+  if (card) card.classList.remove("error", "confirm");
+  if (apkBtn) apkBtn.classList.remove("show");
+  if (closeBtn) closeBtn.textContent = "Cancel";
+  if (prev) prev.classList.remove("show", "out", "confirm-mode");
+  if (alts) {
+    alts.innerHTML = "";
+    alts.classList.remove("show");
+  }
+  if (ov) ov.classList.remove("show");
+}
+
+function stopVoiceEntry() {
+  if (window.RojmelNative && typeof window.RojmelNative.cancelVoice === "function") {
+    try { window.RojmelNative.cancelVoice(); } catch (e) {}
+  }
+  if (activeVoiceRecognition) {
+    try { activeVoiceRecognition.abort(); } catch (e) {}
+    activeVoiceRecognition = null;
+  }
+  hideVoiceOverlay();
+}
+
+function finishVoiceEntry() {
+  if (window.RojmelNative && typeof window.RojmelNative.stopVoice === "function") {
+    try {
+      const t = document.getElementById("voiceTitle");
+      if (t) t.textContent = "Samajh raha hu...";
+      window.RojmelNative.stopVoice();
+      return;
+    } catch (e) {}
+  }
+  if (activeVoiceRecognition) {
+    try { activeVoiceRecognition.stop(); } catch (e) {}
+    return;
+  }
+  if (voiceLiveTranscript.trim()) {
+    handleParsedVoiceTranscript(voiceLiveTranscript.trim(), []);
+  } else {
+    hideVoiceOverlay();
+  }
+}
+
+function toggleVoicePendingType() {
+  if (!voicePendingParsed) return;
+  const ov = document.getElementById("voiceOverlay");
+  const card = ov ? ov.querySelector(".voice-card") : null;
+  if (!card || !card.classList.contains("confirm")) return;
+  voicePendingParsed.type = (voicePendingParsed.type === "-") ? "+" : "-";
+  renderVoicePreviewPill(voicePendingParsed);
+  if (typeof triggerHaptic === "function") triggerHaptic(15);
+}
+
+function renderVoiceAltChips(ranked, selectedText) {
+  const alts = document.getElementById("voiceAlts");
+  if (!alts) return;
+  alts.innerHTML = "";
+  const shown = (ranked || []).filter(item => item.text !== selectedText).slice(0, 3);
+  if (!shown.length) {
+    alts.classList.remove("show");
+    return;
+  }
+  shown.forEach(item => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "voice-alt-chip";
+    btn.textContent = item.text;
+    btn.onclick = () => {
+      voicePendingParsed = item.parsed;
+      const h = document.getElementById("voiceHeard");
+      if (h) h.textContent = item.text;
+      renderVoicePreviewPill(voicePendingParsed);
+      renderVoiceAltChips(ranked, item.text);
+      if (typeof triggerHaptic === "function") triggerHaptic(15);
+    };
+    alts.appendChild(btn);
+  });
+  alts.classList.add("show");
+}
+
+function prefillEntryFromParsed(parsed) {
+  editingIndex = -1;
+  editReturnScreen = "homeScreen";
+  document.getElementById("editTypeToggle").style.display = "none";
+  document.getElementById("deleteBtn").style.display = "none";
+  resetSaveBtnState("Done / Save Entry");
+  document.getElementById("saveBtn").textContent = "Done / Save Entry";
+  document.getElementById("entryDate").value = todayISO();
+  applyEntryTypeUI(parsed.type || currentType || "+", false);
+  document.getElementById("entryAmount").value = (!isNaN(parsed.amount) && parsed.amount > 0) ? String(parsed.amount) : "";
+  document.getElementById("entryName").value = parsed.detail || "";
+  closeAutocomplete();
+  openScreen("entryScreen");
+}
+
+function confirmVoicePendingSave() {
+  if (!voicePendingParsed) return;
+  const p = voicePendingParsed;
+  if (!p.type || !p.detail || isNaN(p.amount) || p.amount <= 0) {
+    editVoicePending();
+    return;
+  }
+  hideVoiceOverlay();
+  prefillEntryFromParsed(p);
+  document.getElementById("entryStatus").textContent =
+    "Voice: " + (p.type === "+" ? "CASH IN" : "CASH OUT") + " | " + p.detail + " | ₹" + p.amount;
+  saveEntry();
+}
+
+function editVoicePending() {
+  const p = voicePendingParsed || parseVoiceEntry(voiceLiveTranscript, (voiceSourceMode === "entry") ? currentType : null);
+  hideVoiceOverlay();
+  prefillEntryFromParsed(p);
+  document.getElementById("entryStatus").textContent =
+    p.raw ? ('Suna: "' + p.raw + '". Detail check karke Done dabayein.') : "Detail check karke Done dabayein.";
+  if (isNaN(p.amount) || p.amount <= 0) document.getElementById("entryAmount").focus();
+  else if (!p.detail) document.getElementById("entryName").focus();
+}
+
+function retryVoiceFromConfirm() {
+  startVoiceEntry(voiceSourceMode);
+}
+
+function handleParsedVoiceTranscript(transcript, rankedCandidates) {
+  stopIdleVoiceEq();
+  const fallbackType = (voiceSourceMode === "entry") ? currentType : null;
+  const parsed = parseVoiceEntry(transcript, fallbackType);
+  const statusEl = voiceSourceMode === "entry" ? document.getElementById("entryStatus") : document.getElementById("syncStatus");
+
+  if (!parsed.raw) {
+    hideVoiceOverlay();
+    if (statusEl) statusEl.textContent = "Aawaz samajh nahi aayi. Dobara boliye.";
+    return;
+  }
+
+  // If complete entry detected, show quick 1-tap Confirm card (no blind wrong auto-save!)
+  if (parsed.type && parsed.detail && !isNaN(parsed.amount) && parsed.amount > 0) {
+    voicePendingParsed = parsed;
+    voiceCandidatesPool = rankedCandidates || [];
+    const ov = document.getElementById("voiceOverlay");
+    const card = ov ? ov.querySelector(".voice-card") : null;
+    const t = document.getElementById("voiceTitle");
+    const h = document.getElementById("voiceHeard");
+    const closeBtn = document.getElementById("voiceCloseBtn");
+    const prev = document.getElementById("voicePreview");
+    if (card) {
+      card.classList.remove("error");
+      card.classList.add("confirm");
+    }
+    if (t) t.textContent = "Entry check karein";
+    if (h) h.textContent = parsed.raw;
+    if (closeBtn) closeBtn.textContent = "Cancel";
+    renderVoicePreviewPill(parsed);
+    if (prev) prev.classList.add("confirm-mode");
+    renderVoiceAltChips(voiceCandidatesPool, parsed.raw);
+    if (ov) ov.classList.add("show");
+    return;
+  }
+
+  // Partial parse: open Entry screen prefilled with what was detected
+  hideVoiceOverlay();
+  prefillEntryFromParsed(parsed);
+  document.getElementById("entryStatus").textContent = 'Suna: "' + parsed.raw + '". Baki detail check karke Done dabayein.';
+  if (isNaN(parsed.amount) || parsed.amount <= 0) document.getElementById("entryAmount").focus();
+  else if (!parsed.detail) document.getElementById("entryName").focus();
+}
+
+window.onNativeVoiceState = function(state) {
+  const t = document.getElementById("voiceTitle");
+  if (!t) return;
+  if (state === "connecting") t.textContent = "Mic ready ho raha hai...";
+  else if (state === "listening") t.textContent = getVoiceLang() === "hi-IN" ? "Sun raha hu (हिंदी)..." : "Listening (EN)...";
+  else if (state === "speaking") t.textContent = "Likh raha hu...";
+  else if (state === "processing") {
+    stopIdleVoiceEq();
+    t.textContent = "Samajh raha hu...";
+  }
+};
+
+window.onNativeVoiceLevel = function(level) {
+  stopIdleVoiceEq();
+  setVoiceEqLevel(level);
+};
+
+window.onNativeVoicePartial = function(text) {
+  voiceLiveTranscript = String(text || "").trim();
+  const heardEl = document.getElementById("voiceHeard");
+  if (heardEl) heardEl.textContent = voiceLiveTranscript || "Boliye...";
+  updateVoiceLivePreview(voiceLiveTranscript);
+};
+
+window.onNativeVoiceCandidates = function(candidates, scores) {
+  const fallbackType = (voiceSourceMode === "entry") ? currentType : null;
+  const result = pickBestVoiceCandidate(candidates, scores, fallbackType);
+  handleParsedVoiceTranscript(result.best, result.ranked);
+};
+
+window.onNativeVoiceResult = function(text) {
+  handleParsedVoiceTranscript(text, []);
+};
+
+window.onNativeVoiceError = function(msg) {
+  const cleanMsg = msg || "Voice input cancel / error.";
+  const statusEl = voiceSourceMode === "entry" ? document.getElementById("entryStatus") : document.getElementById("syncStatus");
+  if (statusEl) statusEl.textContent = cleanMsg;
+  if (/cancel/i.test(cleanMsg)) {
+    hideVoiceOverlay();
+    return;
+  }
+  showVoiceOverlay("Mic nahi chala", cleanMsg, true, false);
+};
+
+function startVoiceEntry(source) {
+  voiceSourceMode = source || "home";
+  voiceLiveTranscript = "";
+  voicePendingParsed = null;
+  voiceCandidatesPool = [];
+  const lang = getVoiceLang();
+  const statusEl = voiceSourceMode === "entry" ? document.getElementById("entryStatus") : document.getElementById("syncStatus");
+  if (typeof triggerHaptic === "function") triggerHaptic(22);
+
+  // 1. Native Android APK bridge (inline WhatsApp-style SpeechRecognizer)
+  if (window.RojmelNative) {
+    if (typeof window.RojmelNative.startVoiceWithLang === "function") {
+      try {
+        showVoiceOverlay(lang === "hi-IN" ? "Sun raha hu (हिंदी)..." : "Listening (EN)...", "Boliye...", false, false);
+        startIdleVoiceEq();
+        window.RojmelNative.startVoiceWithLang(lang);
+        return;
+      } catch (e) {
+        const em = (e && e.message) ? e.message : "unknown";
+        showVoiceOverlay("Mic nahi chala", "Android mic error: " + em, true, true);
+        return;
+      }
+    } else if (typeof window.RojmelNative.startVoice === "function") {
+      try {
+        showVoiceOverlay("Sun raha hu...", "Boliye...", false, false);
+        startIdleVoiceEq();
+        window.RojmelNative.startVoice();
+        return;
+      } catch (e) {
+        const em = (e && e.message) ? e.message : "unknown";
+        showVoiceOverlay("Mic nahi chala", "Android mic error: " + em, true, true);
+        return;
+      }
+    } else {
+      const oldMsg = "Purana APK hai. Hindi/Hinglish voice mic ke liye naya ExpensesBook.apk download karke install karein.";
+      if (statusEl) statusEl.textContent = oldMsg;
+      showVoiceOverlay("APK Update Chahiye", oldMsg, true, true);
+      return;
+    }
+  }
+
+  // 2. Web Speech API (Chrome / Edge / Brave mobile & desktop)
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    const noSrMsg = "Is browser/app me voice mic supported nahi hai. Chrome ya naya ExpensesBook.apk use karein.";
+    if (statusEl) statusEl.textContent = noSrMsg;
+    showVoiceOverlay("Mic Supported Nahi Hai", noSrMsg, true, true);
+    return;
+  }
+
+  if (activeVoiceRecognition) {
+    try { activeVoiceRecognition.abort(); } catch (e) {}
+    activeVoiceRecognition = null;
+  }
+
+  const rec = new SR();
+  rec.lang = lang;
+  rec.interimResults = true;
+  rec.maxAlternatives = 5;
+  activeVoiceRecognition = rec;
+  let finalTranscript = "";
+  let finalAlts = [];
+
+  showVoiceOverlay(lang === "hi-IN" ? "Sun raha hu (हिंदी)..." : "Listening (EN)...", "Boliye...", false, false);
+  startIdleVoiceEq();
+
+  rec.onresult = (event) => {
+    let interim = "";
+    finalAlts = [];
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const res = event.results[i];
+      const t = res[0].transcript;
+      if (res.isFinal) {
+        finalTranscript += t + " ";
+        for (let k = 0; k < res.length; k++) {
+          if (res[k] && res[k].transcript) finalAlts.push(res[k].transcript);
+        }
+      } else {
+        interim += t;
+      }
+    }
+    const combined = (finalTranscript + interim).trim();
+    voiceLiveTranscript = combined;
+    const heardEl = document.getElementById("voiceHeard");
+    if (heardEl) heardEl.textContent = combined || "Boliye...";
+    updateVoiceLivePreview(combined);
+  };
+
+  rec.onerror = (event) => {
+    activeVoiceRecognition = null;
+    if (event.error === "aborted") {
+      hideVoiceOverlay();
+      return;
+    }
+    const errMsg = event.error === "not-allowed"
+      ? "Mic permission allow karein aur dobara try karein."
+      : "Voice error: " + event.error;
+    if (statusEl) statusEl.textContent = errMsg;
+    showVoiceOverlay("Mic nahi chala", errMsg, true, false);
+  };
+
+  rec.onend = () => {
+    activeVoiceRecognition = null;
+    const text = (finalTranscript || voiceLiveTranscript).trim();
+    if (text) {
+      const pool = finalAlts.length ? finalAlts : [text];
+      const fallbackType = (voiceSourceMode === "entry") ? currentType : null;
+      const result = pickBestVoiceCandidate(pool, null, fallbackType);
+      handleParsedVoiceTranscript(result.best || text, result.ranked);
+    } else {
+      hideVoiceOverlay();
+    }
+  };
+
+  try {
+    rec.start();
+  } catch (e) {
+    activeVoiceRecognition = null;
+    hideVoiceOverlay();
+    if (statusEl) statusEl.textContent = "Mic start nahi hua: " + e.message;
+  }
+}
+</script>
+</body></html>

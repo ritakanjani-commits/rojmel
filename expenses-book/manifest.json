@@ -1,0 +1,22 @@
+{
+  "name": "Expenses Book",
+  "short_name": "Expenses Book",
+  "description": "Daily Expenses & Cash Book with Google Sheets sync",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#042f2e",
+  "theme_color": "#064e3b",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
