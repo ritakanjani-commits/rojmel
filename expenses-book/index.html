@@ -889,7 +889,7 @@ setEntries(list);
 if (url) {
 syncSheetInBackground(
 url,
-{ action: "update", sheet: sheetName, oldEntry, entry: updated },
+{ action: "update", sheet: sheetName, oldEntry, entry: { ...updated, type: updated.type === "+" ? "'+" : updated.type } },
 "Google Sheet update ho gayi!",
 "Phone me update hai, sheet sync failed."
 );
@@ -916,7 +916,7 @@ setEntries(list);
 if (url) {
 syncSheetInBackground(
 url,
-{ ...entry, action: "add", sheet: sheetName },
+{ ...entry, type: entry.type === "+" ? "'+" : entry.type, action: "add", sheet: sheetName },
 "Google Sheet me save ho gaya!",
 "Phone me save hai, sheet sync failed."
 );
@@ -1033,9 +1033,10 @@ try {
 const res = await fetch(url + "?action=list&sheet=" + encodeURIComponent(sheetName));
 const data = await res.json();
 if (Array.isArray(data.entries)) {
-setEntries(data.entries);
-rebuildAccountsFromEntries(data.entries);
-status.textContent = "Sync complete (" + sheetName + ")! " + data.entries.length + " entries mili.";
+const cleanEntries = data.entries.map((e) => ({ ...e, type: String(e.type || "").trim() === "-" ? "-" : "+" }));
+setEntries(cleanEntries);
+rebuildAccountsFromEntries(cleanEntries);
+status.textContent = "Sync complete (" + sheetName + ")! " + cleanEntries.length + " entries mili.";
 updateHomeSummary();
 } else {
 status.textContent = "Sheet response valid nahi hai.";
