@@ -19,26 +19,23 @@ jobs:
 
       - name: Download Expenses Book files
         run: |
-          mkdir -p expenses-book .github/workflows
+          mkdir -p expenses-book
           curl -fsSL "https://airtap.ai/files/blob_nKXnbb0wjL2CALMvVcDIRBAKTyIe/manifest.json" -o expenses-book/manifest.json
           curl -fsSL "https://airtap.ai/files/blob_a4aklYEOyvH6OuQnuLr6Q39RtKlt/apple-touch-icon.png" -o expenses-book/apple-touch-icon.png
           curl -fsSL "https://airtap.ai/files/blob_mHRDSlbxUu8rpYbnESjW1l1fWNqZ/icon-192.png" -o expenses-book/icon-192.png
           curl -fsSL "https://airtap.ai/files/blob_xHNkBiITMYWGuNH3CTREZ2s1aLs4/icon-512.png" -o expenses-book/icon-512.png
           curl -fsSL "https://airtap.ai/files/blob_Vo8wcHmx4Wz0OqGrtJpWjybCqL6v/index.html" -o expenses-book/index.html
-          curl -fsSL "https://airtap.ai/files/blob_7JS7rL8E26p3Acn1w0OSUAyNlWg1/build-expenses-book-apk.yml" -o .github/workflows/build-expenses-book-apk.yml
 
           echo "765f3904e0737eb5086a9dfbd8714e0de8b06263fcc392b4ac8304413d6a3898  expenses-book/manifest.json" | sha256sum -c -
           echo "fa06551d12f560a4a60d6d4234d40f06e54d43b78b30780ac535b79092bebc49  expenses-book/apple-touch-icon.png" | sha256sum -c -
           echo "b9ccc70ebd1981912f15c14e02c9b70cf28ff3420c3b71a7716be6c182c3cf4f  expenses-book/icon-192.png" | sha256sum -c -
           echo "10a37cedce834e12e4c090a7e7a49d7437c27f4c227493d2a30753e1ca8c64bf  expenses-book/icon-512.png" | sha256sum -c -
           echo "3cb151ab3ad965b7ba6a50b2a49f1f4285bc974dff3d96660565df64279ac434  expenses-book/index.html" | sha256sum -c -
-          echo "48e224eed2ce0ff2d4376928e076ca1cf200c8ccadc13877427a0b61194a6dc1  .github/workflows/build-expenses-book-apk.yml" | sha256sum -c -
 
-      - name: Commit Expenses Book and clean up setup workflow
+      - name: Commit Expenses Book web app and assets
         run: |
-          rm -f .github/workflows/setup-expenses-book.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add expenses-book/ .github/workflows/build-expenses-book-apk.yml .github/workflows/setup-expenses-book.yml
-          git commit -m "feat(expenses-book): add web app, icons, manifest, and APK build workflow"
+          git add expenses-book/
+          git commit -m "feat(expenses-book): add web app, icons, and manifest"
           git push
