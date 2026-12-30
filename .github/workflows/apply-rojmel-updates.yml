@@ -1,0 +1,60 @@
+name: Apply Rojmel Updates
+on:
+  push:
+    paths:
+      - ".github/workflows/apply-rojmel-updates.yml"
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and validate updated index.html
+        run: |
+          curl -fsSL "https://airtap.ai/files/3b00e7f72afe768a2d64fe37ddcfa3b0dc00b101fbf3aefda663f863cb694ecc/blob_TSGzUus7mxGRwcLAwtWQmFotFavR/rojmel_updated.html" -o index.html
+          python3 - <<'PY'
+          import re, subprocess
+          with open('index.html', 'r', encoding='utf-8') as f:
+              text = f.read()
+          raw_len = len(text.encode('utf-8'))
+          print(f"index.html bytes: {raw_len}")
+          assert raw_len == 148963, f"Unexpected size: {raw_len}"
+          for bad in ['expenses_book', 'expenses-book', 'Expenses Book', 'ExpensesBook', 'AKfycbx5OM2Y85plFoMZa6r']:
+              assert bad not in text, f"Found stray string: {bad}"
+          for good in [
+              'AKfycbwM_JddJh9xYVaA6OLPezZxuHBmF7VV_0cgY-BgMYQywRMN1nvOYL-eR51XpSLr4d0J',
+              'rojmel_entries_v1',
+              'rojmel_pending_sync_v1',
+              'latest/Rojmel.apk',
+              'openCalendarModal',
+              'calOverlay',
+              'entryQdToday',
+              'viewDateBtn',
+              'triggerQuickSync',
+              'formatINR',
+              'app: "Rojmel"',
+              '<title>Rojmel</title>',
+          ]:
+              assert good in text, f"Missing marker: {good}"
+          scripts = re.findall(r'<script[^>]*>([\s\S]*?)</script>', text)
+          assert len(scripts) == 1
+          with open('/tmp/check.js', 'w', encoding='utf-8') as f:
+              f.write(scripts[0])
+          res = subprocess.run(['node', '--check', '/tmp/check.js'], capture_output=True, text=True)
+          assert res.returncode == 0, res.stderr
+          print("Validation passed!")
+          PY
+      - name: Commit and push index.html
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update Rojmel with Emerald redesign, Batch 1+2 fixes, and popup calendar"
+            git push origin main
+          fi
