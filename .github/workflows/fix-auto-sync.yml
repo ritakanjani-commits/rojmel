@@ -1,4 +1,5 @@
-name: Fix Expenses Book Auto Sync
+name: Fix Auto Sync
+
 on:
   push:
     paths:
@@ -11,112 +12,21 @@ jobs:
   patch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
         with:
           ref: main
-      - name: Patch expenses-book/index.html for live auto-sync
+
+      - name: Patch expenses-book/index.html
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path("expenses-book/index.html")
-          text = p.read_text(encoding="utf-8")
+          echo "aW1wb3J0IHBhdGhsaWIKCnAgPSBwYXRobGliLlBhdGgoImV4cGVuc2VzLWJvb2svaW5kZXguaHRtbCIpCnRleHQgPSBwLnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKQoKb2xkX3N5bmMgPSAiIiJhc3luYyBmdW5jdGlvbiBzeW5jRnJvbVNoZWV0KCkgewpjb25zdCBzdGF0dXMgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgic2V0dGluZ3NTdGF0dXMiKTsKY29uc3QgdXJsID0gZ2V0U2NyaXB0VXJsKCk7CmlmICghdXJsKSB7CnN0YXR1cy50ZXh0Q29udGVudCA9ICJQZWhsZSBBcHBzIFNjcmlwdCBVUkwgZGFhbGVpbi4iOwpyZXR1cm47Cn0KY29uc3Qgc2hlZXROYW1lID0gZ2V0QWN0aXZlU2hlZXROYW1lKCk7CnN0YXR1cy50ZXh0Q29udGVudCA9ICJTaGVldCAoIiArIHNoZWV0TmFtZSArICIpIHNlIGRhdGEgbGEgcmFoZSBoYWluLi4uIjsKdHJ5IHsKY29uc3QgcmVzID0gYXdhaXQgZmV0Y2godXJsICsgIj9hY3Rpb249bGlzdCZzaGVldD0iICsgZW5jb2RlVVJJQ29tcG9uZW50KHNoZWV0TmFtZSkpOwpjb25zdCBkYXRhID0gYXdhaXQgcmVzLmpzb24oKTsKaWYgKEFycmF5LmlzQXJyYXkoZGF0YS5lbnRyaWVzKSkgewpjb25zdCBjbGVhbkVudHJpZXMgPSBkYXRhLmVudHJpZXMubWFwKChlKSA9PiAoeyAuLi5lLCB0eXBlOiBTdHJpbmcoZS50eXBlIHx8ICIiKS50cmltKCkgPT09ICItIiA/ICItIiA6ICIrIiB9KSk7CnNldEVudHJpZXMoY2xlYW5FbnRyaWVzKTsKcmVidWlsZEFjY291bnRzRnJvbUVudHJpZXMoY2xlYW5FbnRyaWVzKTsKc3RhdHVzLnRleHRDb250ZW50ID0gIlN5bmMgY29tcGxldGUgKCIgKyBzaGVldE5hbWUgKyAiKSEgIiArIGNsZWFuRW50cmllcy5sZW5ndGggKyAiIGVudHJpZXMgbWlsaS4iOwp1cGRhdGVIb21lU3VtbWFyeSgpOwp9IGVsc2UgewpzdGF0dXMudGV4dENvbnRlbnQgPSAiU2hlZXQgcmVzcG9uc2UgdmFsaWQgbmFoaSBoYWkuIjsKfQp9IGNhdGNoIChlKSB7CnN0YXR1cy50ZXh0Q29udGVudCA9ICJTeW5jIGVycm9yOiAiICsgZS5tZXNzYWdlOwp9Cn0iIiIKCm5ld19zeW5jID0gIiIibGV0IGlzU3luY2luZ1NoZWV0ID0gZmFsc2U7CmxldCBsYXN0QXV0b1N5bmNBdCA9IDA7CmZ1bmN0aW9uIHJlZnJlc2hWaXNpYmxlU2NyZWVuQWZ0ZXJTeW5jKCkgewp1cGRhdGVIb21lU3VtbWFyeSgpOwpjb25zdCBhY3RpdmVJZCA9IHR5cGVvZiBnZXRBY3RpdmVTY3JlZW5JZCA9PT0gImZ1bmN0aW9uIiA/IGdldEFjdGl2ZVNjcmVlbklkKCkgOiAiaG9tZVNjcmVlbiI7CmlmIChhY3RpdmVJZCA9PT0gInZpZXdTY3JlZW4iICYmIHR5cGVvZiByZW5kZXJSb2ptZWwgPT09ICJmdW5jdGlvbiIpIHsKcmVuZGVyUm9qbWVsKCk7Cn0gZWxzZSBpZiAoYWN0aXZlSWQgPT09ICJhY2NvdW50c1NjcmVlbiIgJiYgdHlwZW9mIHJlbmRlckFjY291bnRzTGlzdCA9PT0gImZ1bmN0aW9uIikgewpyZW5kZXJBY2NvdW50c0xpc3QoKTsKfSBlbHNlIGlmIChhY3RpdmVJZCA9PT0gImxlZGdlclNjcmVlbiIgJiYgY3VycmVudExlZGdlckFjY291bnQgJiYgdHlwZW9mIG9wZW5MZWRnZXIgPT09ICJmdW5jdGlvbiIpIHsKb3BlbkxlZGdlcihjdXJyZW50TGVkZ2VyQWNjb3VudCk7Cn0KfQphc3luYyBmdW5jdGlvbiBzeW5jRnJvbVNoZWV0KHNpbGVudCA9IGZhbHNlKSB7CmNvbnN0IHN0YXR1cyA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJzZXR0aW5nc1N0YXR1cyIpOwpjb25zdCB1cmwgPSBnZXRTY3JpcHRVcmwoKTsKaWYgKCF1cmwpIHsKaWYgKCFzaWxlbnQgJiYgc3RhdHVzKSBzdGF0dXMudGV4dENvbnRlbnQgPSAiUGVobGUgQXBwcyBTY3JpcHQgVVJMIGRhYWxlaW4uIjsKcmV0dXJuOwp9CmlmIChpc1N5bmNpbmdTaGVldCkgcmV0dXJuOwppc1N5bmNpbmdTaGVldCA9IHRydWU7CmNvbnN0IHNoZWV0TmFtZSA9IGdldEFjdGl2ZVNoZWV0TmFtZSgpOwppZiAoIXNpbGVudCAmJiBzdGF0dXMpIHN0YXR1cy50ZXh0Q29udGVudCA9ICJTaGVldCAoIiArIHNoZWV0TmFtZSArICIpIHNlIGRhdGEgbGEgcmFoZSBoYWluLi4uIjsKdHJ5IHsKY29uc3QgcmVzID0gYXdhaXQgZmV0Y2godXJsICsgIj9hY3Rpb249bGlzdCZzaGVldD0iICsgZW5jb2RlVVJJQ29tcG9uZW50KHNoZWV0TmFtZSkgKyAiJl90PSIgKyBEYXRlLm5vdygpLCB7IGNhY2hlOiAibm8tc3RvcmUiIH0pOwpjb25zdCBkYXRhID0gYXdhaXQgcmVzLmpzb24oKTsKaWYgKEFycmF5LmlzQXJyYXkoZGF0YS5lbnRyaWVzKSkgewpjb25zdCBjbGVhbkVudHJpZXMgPSBkYXRhLmVudHJpZXMubWFwKChlKSA9PiAoeyAuLi5lLCB0eXBlOiBTdHJpbmcoZS50eXBlIHx8ICIiKS50cmltKCkgPT09ICItIiA/ICItIiA6ICIrIiB9KSk7CnNldEVudHJpZXMoY2xlYW5FbnRyaWVzKTsKcmVidWlsZEFjY291bnRzRnJvbUVudHJpZXMoY2xlYW5FbnRyaWVzKTsKbGFzdEF1dG9TeW5jQXQgPSBEYXRlLm5vdygpOwppZiAoc3RhdHVzKSBzdGF0dXMudGV4dENvbnRlbnQgPSAiU3luYyBjb21wbGV0ZSAoIiArIHNoZWV0TmFtZSArICIpISAiICsgY2xlYW5FbnRyaWVzLmxlbmd0aCArICIgZW50cmllcyBtaWxpLiI7CnJlZnJlc2hWaXNpYmxlU2NyZWVuQWZ0ZXJTeW5jKCk7Cn0gZWxzZSB7CmlmICghc2lsZW50ICYmIHN0YXR1cykgc3RhdHVzLnRleHRDb250ZW50ID0gIlNoZWV0IHJlc3BvbnNlIHZhbGlkIG5haGkgaGFpLiI7Cn0KfSBjYXRjaCAoZSkgewppZiAoIXNpbGVudCAmJiBzdGF0dXMpIHN0YXR1cy50ZXh0Q29udGVudCA9ICJTeW5jIGVycm9yOiAiICsgZS5tZXNzYWdlOwp9IGZpbmFsbHkgewppc1N5bmNpbmdTaGVldCA9IGZhbHNlOwp9Cn0iIiIKCm9sZF9ib290ID0gIiIiaWYgKGdldFNjcmlwdFVybCgpICYmIGdldEVudHJpZXMoKS5sZW5ndGggPT09IDApIHsKICBzeW5jRnJvbVNoZWV0KCkuY2F0Y2goKCkgPT4ge30pOwp9IiIiCgpuZXdfYm9vdCA9ICIiImlmIChnZXRTY3JpcHRVcmwoKSkgewogIHN5bmNGcm9tU2hlZXQoZ2V0RW50cmllcygpLmxlbmd0aCA+IDApLmNhdGNoKCgpID0+IHt9KTsKfQpkb2N1bWVudC5hZGRFdmVudExpc3RlbmVyKCJ2aXNpYmlsaXR5Y2hhbmdlIiwgKCkgPT4gewogIGlmIChkb2N1bWVudC52aXNpYmlsaXR5U3RhdGUgPT09ICJ2aXNpYmxlIiAmJiBnZXRTY3JpcHRVcmwoKSAmJiAoRGF0ZS5ub3coKSAtIGxhc3RBdXRvU3luY0F0ID4gMTAwMDApKSB7CiAgICBzeW5jRnJvbVNoZWV0KHRydWUpLmNhdGNoKCgpID0+IHt9KTsKICB9Cn0pOwp3aW5kb3cuYWRkRXZlbnRMaXN0ZW5lcigicGFnZXNob3ciLCAoKSA9PiB7CiAgaWYgKGdldFNjcmlwdFVybCgpICYmIChEYXRlLm5vdygpIC0gbGFzdEF1dG9TeW5jQXQgPiAxMDAwMCkpIHsKICAgIHN5bmNGcm9tU2hlZXQodHJ1ZSkuY2F0Y2goKCkgPT4ge30pOwogIH0KfSk7IiIiCgphc3NlcnQgdGV4dC5jb3VudChvbGRfc3luYykgPT0gMSwgZiJvbGRfc3luYyBjb3VudD17dGV4dC5jb3VudChvbGRfc3luYyl9Igphc3NlcnQgdGV4dC5jb3VudChvbGRfYm9vdCkgPT0gMSwgZiJvbGRfYm9vdCBjb3VudD17dGV4dC5jb3VudChvbGRfYm9vdCl9IgoKdXBkYXRlZCA9IHRleHQucmVwbGFjZShvbGRfc3luYywgbmV3X3N5bmMsIDEpLnJlcGxhY2Uob2xkX2Jvb3QsIG5ld19ib290LCAxKQpwLndyaXRlX3RleHQodXBkYXRlZCwgZW5jb2Rpbmc9InV0Zi04IikKcHJpbnQoIlBhdGNoZWQgc3VjY2Vzc2Z1bGx5LiBOZXcgc2l6ZToiLCBsZW4odXBkYXRlZCkpCg==" | base64 -d > /tmp/patch.py
+          python3 /tmp/patch.py
 
-          old_block = '''async function syncFromSheet() {
-const status = document.getElementById("settingsStatus");
-const url = getScriptUrl();
-if (!url) {
-status.textContent = "Pehle Apps Script URL daalein.";
-return;
-}
-const sheetName = getActiveSheetName();
-status.textContent = "Sheet (" + sheetName + ") se data la rahe hain...";
-try {
-const res = await fetch(url + "?action=list&sheet=" + encodeURIComponent(sheetName));
-const data = await res.json();
-if (Array.isArray(data.entries)) {
-const cleanEntries = data.entries.map((e) => ({ ...e, type: String(e.type || "").trim() === "-" ? "-" : "+" }));
-setEntries(cleanEntries);
-rebuildAccountsFromEntries(cleanEntries);
-status.textContent = "Sync complete (" + sheetName + ")! " + cleanEntries.length + " entries mili.";
-updateHomeSummary();
-} else {
-status.textContent = "Sheet response valid nahi hai.";
-}
-} catch (e) {
-status.textContent = "Sync error: " + e.message;
-}
-}'''
-
-          new_block = '''let isSyncingSheet = false;
-let lastAutoSyncAt = 0;
-function refreshVisibleScreenAfterSync() {
-  updateHomeSummary();
-  const active = document.querySelector(".screen.active");
-  if (!active) return;
-  if (active.id === "viewScreen" && typeof renderRojmel === "function") renderRojmel();
-  else if (active.id === "accountsScreen" && typeof renderAccountsList === "function") renderAccountsList();
-  else if (active.id === "ledgerScreen" && typeof currentLedgerAccount === "string" && currentLedgerAccount && typeof openLedger === "function") openLedger(currentLedgerAccount);
-}
-async function syncFromSheet(silent = false) {
-if (isSyncingSheet) return;
-const status = document.getElementById("settingsStatus");
-const url = getScriptUrl();
-if (!url) {
-if (!silent && status) status.textContent = "Pehle Apps Script URL daalein.";
-return;
-}
-const sheetName = getActiveSheetName();
-isSyncingSheet = true;
-if (!silent && status) status.textContent = "Sheet (" + sheetName + ") se data la rahe hain...";
-try {
-const res = await fetch(url + "?action=list&sheet=" + encodeURIComponent(sheetName) + "&_t=" + Date.now(), { cache: "no-store" });
-const data = await res.json();
-if (Array.isArray(data.entries)) {
-const cleanEntries = data.entries.map((e) => ({ ...e, type: String(e.type || "").trim() === "-" ? "-" : "+" }));
-setEntries(cleanEntries);
-rebuildAccountsFromEntries(cleanEntries);
-lastAutoSyncAt = Date.now();
-if (status) status.textContent = "Sync complete (" + sheetName + ")! " + cleanEntries.length + " entries mili.";
-refreshVisibleScreenAfterSync();
-} else if (!silent && status) {
-status.textContent = "Sheet response valid nahi hai.";
-}
-} catch (e) {
-if (!silent && status) status.textContent = "Sync error: " + e.message;
-} finally {
-isSyncingSheet = false;
-}
-}'''
-
-          assert old_block in text, "old_block not found!"
-          text = text.replace(old_block, new_block, 1)
-
-          old_boot = '''if (getScriptUrl() && getEntries().length === 0) {
-  syncFromSheet().catch(() => {});
-}'''
-          new_boot = '''if (getScriptUrl()) {
-  syncFromSheet(getEntries().length > 0).catch(() => {});
-}
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && getScriptUrl() && Date.now() - lastAutoSyncAt > 10000) {
-    syncFromSheet(true).catch(() => {});
-  }
-});
-window.addEventListener("pageshow", () => {
-  if (getScriptUrl() && Date.now() - lastAutoSyncAt > 10000) {
-    syncFromSheet(true).catch(() => {});
-  }
-});'''
-
-          assert old_boot in text, "old_boot not found!"
-          text = text.replace(old_boot, new_boot, 1)
-
-          p.write_text(text, encoding="utf-8")
-          print("Patched expenses-book/index.html successfully")
-          PY
-          rm -f .github/workflows/fix-auto-sync.yml
+      - name: Remove temporary workflow and commit
+        run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add expenses-book/index.html .github/workflows/fix-auto-sync.yml
-          git commit -m "Enable live auto-sync on app open and resume for Expenses Book"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f .github/workflows/fix-auto-sync.yml
+          git add -A
+          git commit -m "Enable auto-sync on open and resume for Expenses Book"
           git push origin main
