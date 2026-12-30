@@ -1,0 +1,122 @@
+name: Fix Expenses Book Auto Sync
+on:
+  push:
+    paths:
+      - ".github/workflows/fix-auto-sync.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Patch expenses-book/index.html for live auto-sync
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("expenses-book/index.html")
+          text = p.read_text(encoding="utf-8")
+
+          old_block = '''async function syncFromSheet() {
+const status = document.getElementById("settingsStatus");
+const url = getScriptUrl();
+if (!url) {
+status.textContent = "Pehle Apps Script URL daalein.";
+return;
+}
+const sheetName = getActiveSheetName();
+status.textContent = "Sheet (" + sheetName + ") se data la rahe hain...";
+try {
+const res = await fetch(url + "?action=list&sheet=" + encodeURIComponent(sheetName));
+const data = await res.json();
+if (Array.isArray(data.entries)) {
+const cleanEntries = data.entries.map((e) => ({ ...e, type: String(e.type || "").trim() === "-" ? "-" : "+" }));
+setEntries(cleanEntries);
+rebuildAccountsFromEntries(cleanEntries);
+status.textContent = "Sync complete (" + sheetName + ")! " + cleanEntries.length + " entries mili.";
+updateHomeSummary();
+} else {
+status.textContent = "Sheet response valid nahi hai.";
+}
+} catch (e) {
+status.textContent = "Sync error: " + e.message;
+}
+}'''
+
+          new_block = '''let isSyncingSheet = false;
+let lastAutoSyncAt = 0;
+function refreshVisibleScreenAfterSync() {
+  updateHomeSummary();
+  const active = document.querySelector(".screen.active");
+  if (!active) return;
+  if (active.id === "viewScreen" && typeof renderRojmel === "function") renderRojmel();
+  else if (active.id === "accountsScreen" && typeof renderAccountsList === "function") renderAccountsList();
+  else if (active.id === "ledgerScreen" && typeof currentLedgerAccount === "string" && currentLedgerAccount && typeof openLedger === "function") openLedger(currentLedgerAccount);
+}
+async function syncFromSheet(silent = false) {
+if (isSyncingSheet) return;
+const status = document.getElementById("settingsStatus");
+const url = getScriptUrl();
+if (!url) {
+if (!silent && status) status.textContent = "Pehle Apps Script URL daalein.";
+return;
+}
+const sheetName = getActiveSheetName();
+isSyncingSheet = true;
+if (!silent && status) status.textContent = "Sheet (" + sheetName + ") se data la rahe hain...";
+try {
+const res = await fetch(url + "?action=list&sheet=" + encodeURIComponent(sheetName) + "&_t=" + Date.now(), { cache: "no-store" });
+const data = await res.json();
+if (Array.isArray(data.entries)) {
+const cleanEntries = data.entries.map((e) => ({ ...e, type: String(e.type || "").trim() === "-" ? "-" : "+" }));
+setEntries(cleanEntries);
+rebuildAccountsFromEntries(cleanEntries);
+lastAutoSyncAt = Date.now();
+if (status) status.textContent = "Sync complete (" + sheetName + ")! " + cleanEntries.length + " entries mili.";
+refreshVisibleScreenAfterSync();
+} else if (!silent && status) {
+status.textContent = "Sheet response valid nahi hai.";
+}
+} catch (e) {
+if (!silent && status) status.textContent = "Sync error: " + e.message;
+} finally {
+isSyncingSheet = false;
+}
+}'''
+
+          assert old_block in text, "old_block not found!"
+          text = text.replace(old_block, new_block, 1)
+
+          old_boot = '''if (getScriptUrl() && getEntries().length === 0) {
+  syncFromSheet().catch(() => {});
+}'''
+          new_boot = '''if (getScriptUrl()) {
+  syncFromSheet(getEntries().length > 0).catch(() => {});
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && getScriptUrl() && Date.now() - lastAutoSyncAt > 10000) {
+    syncFromSheet(true).catch(() => {});
+  }
+});
+window.addEventListener("pageshow", () => {
+  if (getScriptUrl() && Date.now() - lastAutoSyncAt > 10000) {
+    syncFromSheet(true).catch(() => {});
+  }
+});'''
+
+          assert old_boot in text, "old_boot not found!"
+          text = text.replace(old_boot, new_boot, 1)
+
+          p.write_text(text, encoding="utf-8")
+          print("Patched expenses-book/index.html successfully")
+          PY
+          rm -f .github/workflows/fix-auto-sync.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add expenses-book/index.html .github/workflows/fix-auto-sync.yml
+          git commit -m "Enable live auto-sync on app open and resume for Expenses Book"
+          git push origin main
