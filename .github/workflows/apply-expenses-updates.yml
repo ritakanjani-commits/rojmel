@@ -1,0 +1,54 @@
+name: Apply Expenses Book Updates
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/apply-expenses-updates.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download updated Expenses Book HTML
+        run: |
+          curl -fsSL "https://airtap.ai/files/3b00e7f72afe768a2d64fe37ddcfa3b0dc00b101fbf3aefda663f863cb694ecc/blob_qmOYAsk6qezyjNcRvqJlUmcFK5K5/expenses_book_new.html" -o expenses-book/index.html
+          SIZE=$(wc -c < expenses-book/index.html)
+          echo "Downloaded bytes: $SIZE"
+          test "$SIZE" -gt 100000
+          grep -q "PENDING_SYNC_KEY" expenses-book/index.html
+          grep -q "HI_EN_DICT" expenses-book/index.html
+          grep -q "hero-card" expenses-book/index.html
+
+      - name: Validate inline script syntax
+        run: |
+          python3 -c '
+          import re
+          html = open("expenses-book/index.html", "r", encoding="utf-8").read()
+          m = re.search(r"<script>([\s\S]*)</script>", html)
+          assert m, "No inline script found"
+          open("/tmp/check_script.js", "w", encoding="utf-8").write(m.group(1))
+          '
+          node --check /tmp/check_script.js
+          echo "JS syntax check passed"
+
+      - name: Commit and push updated file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add expenses-book/index.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Update Expenses Book with Batch 1 and Batch 2 improvements"
+            git push origin main
+          fi
