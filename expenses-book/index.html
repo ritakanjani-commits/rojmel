@@ -1020,29 +1020,47 @@ localStorage.setItem(silakStorageKey(), silak || "0");
 document.getElementById("settingsStatus").textContent = "Setup save ho gaya!";
 updateHomeSummary();
 }
-async function syncFromSheet() {
+let isSyncingSheet = false;
+let lastAutoSyncAt = 0;
+function refreshVisibleScreenAfterSync() {
+updateHomeSummary();
+const activeId = typeof getActiveScreenId === "function" ? getActiveScreenId() : "homeScreen";
+if (activeId === "viewScreen" && typeof renderRojmel === "function") {
+renderRojmel();
+} else if (activeId === "accountsScreen" && typeof renderAccountsList === "function") {
+renderAccountsList();
+} else if (activeId === "ledgerScreen" && currentLedgerAccount && typeof openLedger === "function") {
+openLedger(currentLedgerAccount);
+}
+}
+async function syncFromSheet(silent = false) {
 const status = document.getElementById("settingsStatus");
 const url = getScriptUrl();
 if (!url) {
-status.textContent = "Pehle Apps Script URL daalein.";
+if (!silent && status) status.textContent = "Pehle Apps Script URL daalein.";
 return;
 }
+if (isSyncingSheet) return;
+isSyncingSheet = true;
 const sheetName = getActiveSheetName();
-status.textContent = "Sheet (" + sheetName + ") se data la rahe hain...";
+if (!silent && status) status.textContent = "Sheet (" + sheetName + ") se data la rahe hain...";
 try {
-const res = await fetch(url + "?action=list&sheet=" + encodeURIComponent(sheetName));
+const res = await fetch(url + "?action=list&sheet=" + encodeURIComponent(sheetName) + "&_t=" + Date.now(), { cache: "no-store" });
 const data = await res.json();
 if (Array.isArray(data.entries)) {
 const cleanEntries = data.entries.map((e) => ({ ...e, type: String(e.type || "").trim() === "-" ? "-" : "+" }));
 setEntries(cleanEntries);
 rebuildAccountsFromEntries(cleanEntries);
-status.textContent = "Sync complete (" + sheetName + ")! " + cleanEntries.length + " entries mili.";
-updateHomeSummary();
+lastAutoSyncAt = Date.now();
+if (status) status.textContent = "Sync complete (" + sheetName + ")! " + cleanEntries.length + " entries mili.";
+refreshVisibleScreenAfterSync();
 } else {
-status.textContent = "Sheet response valid nahi hai.";
+if (!silent && status) status.textContent = "Sheet response valid nahi hai.";
 }
 } catch (e) {
-status.textContent = "Sync error: " + e.message;
+if (!silent && status) status.textContent = "Sync error: " + e.message;
+} finally {
+isSyncingSheet = false;
 }
 }
 document.getElementById("booksInlineInput").addEventListener("keydown", (e) => {
@@ -1054,9 +1072,19 @@ submitBookInlineForm();
 updateHeaderBookName();
 rebuildAccountsFromEntries(getEntries());
 updateHomeSummary();
-if (getScriptUrl() && getEntries().length === 0) {
-  syncFromSheet().catch(() => {});
+if (getScriptUrl()) {
+  syncFromSheet(getEntries().length > 0).catch(() => {});
 }
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && getScriptUrl() && (Date.now() - lastAutoSyncAt > 10000)) {
+    syncFromSheet(true).catch(() => {});
+  }
+});
+window.addEventListener("pageshow", () => {
+  if (getScriptUrl() && (Date.now() - lastAutoSyncAt > 10000)) {
+    syncFromSheet(true).catch(() => {});
+  }
+});
 try { history.replaceState({ screen: "homeScreen", modal: false }, "", "#homeScreen"); } catch (e) {}
 
 (function setupKeyboardViewport() {
