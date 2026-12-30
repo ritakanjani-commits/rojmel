@@ -1397,7 +1397,49 @@ updatePendingSyncUI();
 flushPendingSyncQueue(false).catch(() => {});
 return;
 }
-const cleanEntries = data.entries.map((e) => ({ ...e, type: String(e.type || "").trim() === "-" ? "-" : "+" }));
+function normalizeSheetDate(dateVal, timestampVal) {
+  const raw = String(dateVal || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+  let m = raw.match(/^(\d{4})[\/\.](\d{1,2})[\/\.](\d{1,2})$/);
+  if (m) return m[1] + "-" + String(m[2]).padStart(2, "0") + "-" + String(m[3]).padStart(2, "0");
+  m = raw.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
+  if (m) return m[3] + "-" + String(m[2]).padStart(2, "0") + "-" + String(m[1]).padStart(2, "0");
+  const refDate = timestampVal ? new Date(timestampVal) : null;
+  const fallbackYear = (refDate && !isNaN(refDate.getTime())) ? refDate.getFullYear() : new Date().getFullYear();
+  const months = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
+  m = raw.match(/^(?:[A-Za-z]{3,9}[,\s]+)?([A-Za-z]{3,9})\s+(\d{1,2})(?:[,\s]+(\d{4}))?$/);
+  if (m) {
+    const mo = months[m[1].toLowerCase().slice(0, 4)] || months[m[1].toLowerCase().slice(0, 3)];
+    if (mo) {
+      const yr = m[3] ? Number(m[3]) : fallbackYear;
+      return yr + "-" + String(mo).padStart(2, "0") + "-" + String(m[2]).padStart(2, "0");
+    }
+  }
+  m = raw.match(/^(\d{1,2})[\s\-]+([A-Za-z]{3,9})(?:[\s,\-]+(\d{4}))?$/);
+  if (m) {
+    const mo = months[m[2].toLowerCase().slice(0, 4)] || months[m[2].toLowerCase().slice(0, 3)];
+    if (mo) {
+      const yr = m[3] ? Number(m[3]) : fallbackYear;
+      return yr + "-" + String(mo).padStart(2, "0") + "-" + String(m[1]).padStart(2, "0");
+    }
+  }
+  m = raw.match(/^(\d{1,2})[\/\-](\d{1,2})$/);
+  if (m) {
+    return fallbackYear + "-" + String(m[2]).padStart(2, "0") + "-" + String(m[1]).padStart(2, "0");
+  }
+  if (/^\d{4}-\d{2}-\d{2}T/.test(raw)) {
+    const d = new Date(raw);
+    if (!isNaN(d.getTime())) {
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+    return raw.slice(0, 10);
+  }
+  if (refDate && !isNaN(refDate.getTime())) {
+    return refDate.getFullYear() + "-" + String(refDate.getMonth() + 1).padStart(2, "0") + "-" + String(refDate.getDate()).padStart(2, "0");
+  }
+  return raw;
+}
+const cleanEntries = data.entries.map((e) => ({ ...e, date: normalizeSheetDate(e.date, e.timestamp), type: String(e.type || "").trim() === "-" ? "-" : "+" }));
 const changed = JSON.stringify(cleanEntries) !== JSON.stringify(getEntries());
 if (changed || !silent) {
 setEntries(cleanEntries);
@@ -1566,6 +1608,12 @@ function convertDevanagariDigits(s) {
 function convertSpokenIndianNumbers(input) {
   let s = " " + convertDevanagariDigits(input).toLowerCase() + " ";
   s = s.replace(/[।,]+/g, " ");
+  // Join SpeechRecognizer spaced digits like "1 500" -> "1500", "10 000" -> "10000"
+  let prevS;
+  do {
+    prevS = s;
+    s = s.replace(/(\d)\s+(?=\d{3}(?:\s|$))/g, "$1");
+  } while (s !== prevS);
   // Common Hindi/Hinglish fractional thousands/hundreds
   const phraseReplacements = [
     [/(?:सवा\s+दो|sava\s+do|sawa\s+do)\s*(?:हज़ार|हजार|haza+r|thousand)/g, " 2250 "],
@@ -1657,6 +1705,24 @@ function convertSpokenIndianNumbers(input) {
     const val = wordMap[w];
     const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     s = s.replace(new RegExp("(^|\\s)" + escaped + "(?=\\s*(?:रुपये|रुपया|रूपये|rupees|rupee|rupaye|rs)(?:\\s|$))", "g"), "$1 " + val + " ");
+  });
+
+  // Bare multipliers without a preceding number (e.g. "सौ रुपये" -> 100)
+  s = s.replace(/(^|\s)crore(?=\s|$)/g, (m, p1, off, str) => {
+    const before = str.slice(0, off).trim().split(/\s+/).pop() || "";
+    return /^\d/.test(before) ? m : p1 + "10000000";
+  });
+  s = s.replace(/(^|\s)lakh(?=\s|$)/g, (m, p1, off, str) => {
+    const before = str.slice(0, off).trim().split(/\s+/).pop() || "";
+    return /^\d/.test(before) ? m : p1 + "100000";
+  });
+  s = s.replace(/(^|\s)hazar(?=\s|$)/g, (m, p1, off, str) => {
+    const before = str.slice(0, off).trim().split(/\s+/).pop() || "";
+    return /^\d/.test(before) ? m : p1 + "1000";
+  });
+  s = s.replace(/(^|\s)sau(?=\s|$)/g, (m, p1, off, str) => {
+    const before = str.slice(0, off).trim().split(/\s+/).pop() || "";
+    return /^\d/.test(before) ? m : p1 + "100";
   });
 
   return s.replace(/\s+/g, " ").trim();
@@ -1922,13 +1988,28 @@ function parseVoiceEntry(rawText, fallbackType) {
     .replace(/\s+/g, " ")
     .trim();
 
-  // Detect CASH IN / CASH OUT using Hindi (Devanagari) + Hinglish + English keywords
+  // Detect CASH IN / CASH OUT: multi-word phrases FIRST, then single keywords, then से/को clue
   let type = null;
-  const outRe = /(?:^|\s)(cash\s*out|cashout|cash-out|कैश\s*आउट|कैशआउट|केस\s*आउट|खर्च|खर्चा|खर्चे|खर्ची|पेमेंट|भुगतान|दिया|दिए|दी|निकाला|निकाले|भेजा|भेजे|गया|गए|माइनस|डेबिट|उधार\s*दिया|kharch|kharcha|kharche|expense|expenses|debit|paid|payment|pay|diya|diye|nikala|nikale|spent|bheja|bheje|minus|gaya|gaye)(?=\s|$)/i;
-  const inRe = /(?:^|\s)(cash\s*in|cashin|cash-in|कैश\s*इन|कैशइन|केस\s*इन|जमा|आया|आए|आई|मिला|मिले|मिली|प्लस|क्रेडिट|इनकम|वसूली|वसूल|रसीद|नकद\s*आया|पैसा\s*आया|jama|income|credit|receive|received|aaya|aaye|mila|mile|plus|deposit|vasuli|vasul)(?=\s|$)/i;
-  const billExpenseRe = /(?:बिजली\s*बिल|bijli\s*bill|electricity\s*bill|पानी\s*बिल|paani\s*bill|water\s*bill|किराया|kiraya|पेट्रोल|petrol|डीजल|diesel|नाश्ता|nashta|चाय|chai|राशन|rashan|सब्जी|sabji|दवा|दवाई|medicine|medical|रिचार्ज|recharge|भाड़ा|bhada)/i;
+  const inPhraseRe = /(?:^|\s)(cash\s*in|cashin|cash-in|कैश\s*इन|कैशइन|केस\s*इन|payment\s+(?:received|receive|mila|mile|mili|aaya|aaye|aayi|jama)|पेमेंट\s+(?:मिला|मिले|मिली|आया|आए|आई|जमा)|पैस[ाे]\s+(?:मिला|मिले|मिली|आया|आए|आई)|pais[ae]\s+(?:mila|mile|mili|aaya|aaye|aayi)|cash\s+(?:received|receive)|amount\s+(?:received|receive)|rupees\s+(?:received|receive)|नकद\s+(?:आया|मिला)|उधार\s*वापस|udhar\s*wapas|वापस\s+(?:मिला|मिले|मिली|आया|आए|आई)|wapas\s+(?:mila|mile|mili|aaya|aaye|aayi))(?=\s|$)/i;
+  const billPaidPhraseRe = /(?:^|\s)((?:बिल|bill)\s+)(भरा|भरे|भरी|भर\s*दिया|भर\s*दिए|भर\s*दी|bhara|bhar\s*diya|paid|pay|kard?iya)(?=\s|$)/i;
+  const outPhraseRe = /(?:^|\s)(cash\s*out|cashout|cash-out|कैश\s*आउट|कैशआउट|केस\s*आउट|payment\s+(?:diya|diye|di|paid|sent|bheja|bheje|gaya|gaye|out|made|done)|पेमेंट\s+(?:दिया|दिए|दी|भेजा|भेजे|गया|गए|किया|आउट)|भुगतान\s+(?:किया|दिया|दिए|दी)|पैस[ाे]\s+(?:दिया|दिए|दी|भेजा|भेजे|गया|गए)|pais[ae]\s+(?:diya|diye|di|bheja|bheje|gaya|gaye)|उधार\s*दिया|udhar\s*diya|खर्च\s+(?:किया|हुआ|हुए)|kharch\s+(?:kiya|hua|huye))(?=\s|$)/i;
+  const outRe = /(?:^|\s)(cash\s*out|cashout|cash-out|कैश\s*आउट|कैशआउट|केस\s*आउट|खर्च|खर्चा|खर्चे|खर्ची|पेमेंट|भुगतान|दिया|दिए|दी|निकाला|निकाले|भेजा|भेजे|गया|गए|माइनस|डेबिट|भरा|भरे|भरी|kharch|kharcha|kharche|expense|expenses|debit|paid|payment|pay|diya|diye|nikala|nikale|spent|bheja|bheje|minus|gaya|gaye|bhara)(?=\s|$)/i;
+  const inRe = /(?:^|\s)(cash\s*in|cashin|cash-in|कैश\s*इन|कैशइन|केस\s*इन|जमा|आया|आए|आई|मिला|मिले|मिली|प्लस|क्रेडिट|इनकम|वसूली|वसूल|रसीद|jama|income|credit|receive|received|aaya|aaye|aayi|mila|mile|mili|plus|deposit|vasuli|vasul)(?=\s|$)/i;
+  const billExpenseRe = /(?:बिजली\s*बिल|bijli\s*bill|electricity\s*bill|पानी\s*बिल|paani\s*bill|water\s*bill|किराया|kiraya|पेट्रोल|petrol|डीजल|diesel|नाश्ता|nashta|चाय|chai|राशन|rashan|सब्जी|sabji|दवा|दवाई|medicine|medical|रिचार्ज|recharge|भाड़ा|bhada|\bbill\b|बिल)/i;
+  const fromClueRe = /(?:^|\s)(?:से|se|from)(?=\s|$)/i;
+  const toClueRe = /(?:^|\s)(?:को|ko|to)(?=\s|$)/i;
 
-  if (outRe.test(s)) {
+  if (inPhraseRe.test(s)) {
+    type = "+";
+    s = s.replace(new RegExp(inPhraseRe.source, "gi"), " ");
+  } else if (billPaidPhraseRe.test(s)) {
+    type = "-";
+    // Keep "बिल"/"bill" word safe in detail, remove only the paid verb
+    s = s.replace(new RegExp(billPaidPhraseRe.source, "gi"), " $1 ");
+  } else if (outPhraseRe.test(s)) {
+    type = "-";
+    s = s.replace(new RegExp(outPhraseRe.source, "gi"), " ");
+  } else if (outRe.test(s)) {
     type = "-";
     s = s.replace(new RegExp(outRe.source, "gi"), " ");
   } else if (inRe.test(s)) {
@@ -1941,6 +2022,10 @@ function parseVoiceEntry(rawText, fallbackType) {
     type = "+";
     s = s.replace(/^\s*(in|इन)\s+/i, " ");
   } else if (billExpenseRe.test(s)) {
+    type = "-";
+  } else if (fromClueRe.test(s) && !toClueRe.test(s)) {
+    type = "+";
+  } else if (toClueRe.test(s) && !fromClueRe.test(s)) {
     type = "-";
   } else if (fallbackType === "+" || fallbackType === "-") {
     type = fallbackType;
