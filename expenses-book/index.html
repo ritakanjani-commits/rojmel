@@ -168,8 +168,41 @@ main{padding:12px 14px}
   .rojmel-balance .bal-box{grid-template-columns:72px 1fr}
   .tot-cell .amt,.bal-box .amt{font-size:12px}
 }
-</style></head><body><header><div class="header-left header-brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 8h6"/><path d="M9 12h4"/><path d="M15 12l2 2 3-3"/></svg></div><button class="book-switcher-btn" id="bookSwitcherBtn" type="button" onclick="openBooksModal()"><span id="activeBookName">Cash Book</span><span class="caret">&#9662;</span></button></div><div class="header-actions"><button class="icon-btn" id="backBtn" style="display:none" onclick="goBackInApp()">Back</button><button class="icon-btn" onclick="openScreen('settingsScreen')">Setup</button></div></header><main><!-- HOME SCREEN --><section id="homeScreen" class="screen active"><button type="button" class="pending-sync-pill" id="pendingSyncPill" onclick="retryPendingSync()"><span class="pending-dot"></span><span id="pendingSyncText">Sync pending &bull; Tap to retry</span></button><div class="hero-card"><div class="hero-top"><span class="hero-label">Aaj Ka Balance</span><span class="hero-pill balanced" id="homeStatusPill">BALANCED</span></div><div class="hero-balance is-balanced" id="homeBalance">&#8377;0</div><div class="hero-stats"><div class="hero-stat"><span>Opening Silak</span><strong id="homeSilak">&#8377;0</strong></div><div class="hero-stat"><span>Today In</span><strong class="in-val" id="homeTodayIn">&#8377;0</strong></div><div class="hero-stat"><span>Today Out</span><strong class="out-val" id="homeTodayOut">&#8377;0</strong></div></div></div><div class="home-buttons"><div class="home-row-2"><button class="tile-btn btn-plus" onclick="openEntry('+')"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></div><div><div class="label">CASH IN (+)</div><div class="sub">Cash aaya entry</div></div></button><button class="tile-btn btn-minus" onclick="openEntry('-')"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></div><div><div class="label">CASH OUT (&minus;)</div><div class="sub">Payment / kharch</div></div></button></div><button class="big-btn btn-view" onclick="openView()"><div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h2M14 14h2M8 18h2M14 18h2"/></svg></div><div><div class="label">EXPENSES VIEW</div><div class="sub">Daily Rojmel &amp; Cash Book</div></div></button><button class="big-btn btn-acct" onclick="openAccounts()"><div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="label">ACCOUNT</div><div class="sub">Party Search &amp; Ledger Balance</div></div></button><button class="voice-home-btn" type="button" onclick="startVoiceEntry('home')"><div class="mic-icon"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></div><div><div class="label">VOICE ENTRY (HI &rarr; EN)</div><div class="sub">Hindi me bolo, English CAPS me save hoga</div></div></button></div><div class="status-msg" id="syncStatus"></div></section><!-- ENTRY SCREEN --><section id="entryScreen" class="screen"><div class="card"><div class="entry-top-row"><span class="badge" id="entryBadge">CASH IN (+)</span><button type="button" class="entry-mic-btn" onclick="startVoiceEntry('entry')"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg>Speak</button></div><div class="type-toggle" id="editTypeToggle" style="display:none"><button type="button" id="togglePlusBtn" onclick="setEditType('+')">CASH IN (+)</button><button type="button" id="toggleMinusBtn" onclick="setEditType('-')">CASH OUT (-)</button></div><div class="entry-date-row"><label for="entryDate">Date</label><input type="date" id="entryDate"></div><label for="entryAmount">1. Amount</label><input type="number" id="entryAmount" inputmode="decimal" placeholder="0.00" step="any"><label for="entryName">2. Party / Account Name</label><div class="autocomplete-wrap" id="acWrap"><input type="text" id="entryName" placeholder="Type name e.g. SANJAY" autocomplete="off" style="text-transform:uppercase"><div class="autocomplete-list" id="acList"></div></div><div class="ac-hint">Purane accounts A to Z list me aayenge. Naya naam likhne par alag account ban jayega.</div><button class="primary-btn" id="saveBtn" onclick="saveEntry()">Done / Save Entry</button><button class="danger-btn" id="deleteBtn" style="display:none" onclick="deleteEditingEntry()">Delete Entry</button><div class="status-msg" id="entryStatus"></div></div></section><!-- ACCOUNTS SEARCH SCREEN --><section id="accountsScreen" class="screen"><div class="card"><h3 style="margin-top:0;margin-bottom:8px">Account Search</h3><input type="text" id="accountSearch" placeholder="Account naam likhein..." oninput="renderAccountsList()" style="text-transform:uppercase"><div class="accounts-list-box" id="accountsListBox"></div><div class="status-msg" id="accountsCountMsg"></div></div></section><!-- ACCOUNT LEDGER SCREEN --><section id="ledgerScreen" class="screen"><div class="card"><div class="ledger-header"><div class="ledger-title" id="ledgerAccountTitle">ACCOUNT</div><button class="small-btn" onclick="openAccounts()">All Accounts</button></div><div class="ledger-sheet"><div class="ledger-top-head"><div class="inc-h">INCOME (+)</div><div class="exp-h">EXPENSE (&minus;)</div></div><div class="ledger-sub-head"><div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div><div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div></div><div class="ledger-cols"><div class="ledger-col" id="ledgerIncCol"></div><div class="ledger-col" id="ledgerExpCol"></div></div><div class="ledger-totals-row"><div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalInc" style="color:var(--plus)">0.0</div></div><div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalExp" style="color:var(--minus)">0.0</div></div></div></div><div class="edit-hint">Kisi bhi entry par tap karke Edit ya Delete karein</div><div class="ledger-diff-box"><div class="ledger-diff-line"><span>Total Income (+)</span><span id="ledgerSumInc" style="color:var(--plus)">0.0</span></div><div class="ledger-diff-line"><span>Total Expense (&minus;)</span><span id="ledgerSumExp" style="color:var(--minus)">0.0</span></div><div class="ledger-diff-line net"><span>Balance / Difference</span><span id="ledgerNetBal">0.0</span></div></div><div class="share-fab-wrap"><button class="share-wa-btn" onclick="shareLedgerWhatsApp()">&#128228; WhatsApp Share</button></div></div></section><!-- EXPENSES VIEW SCREEN --><section id="viewScreen" class="screen"><div class="date-bar"><button onclick="shiftDate(-1)">&lt;</button><input type="date" id="viewDate" onchange="renderRojmel()"><button type="button" class="today-jump-btn" onclick="jumpRojmelToday()">Today</button><button onclick="shiftDate(1)">&gt;</button></div><div class="rojmel-sheet"><div class="rojmel-top"><div class="title">ROJMEL</div><div class="datelbl">DATE</div><div class="dateval" id="rojmelDateLabel">--/--/--</div></div><div class="rojmel-grid"><div class="rojmel-col" id="plusCol"></div><div class="rojmel-col" id="minusCol"></div></div><div class="rojmel-totals"><div class="tot-cell"><div class="amt" id="totalPlus">0.0</div><div class="lbl">TOTAL +</div></div><div class="tot-cell"><div class="amt" id="totalMinus">0.0</div><div class="lbl">TOTAL &minus;</div></div></div><div class="rojmel-balance"><div></div><div class="bal-box"><div class="amt" id="closingBalance">0.0</div><div class="lbl">BALANCE</div></div></div></div><div class="edit-hint">Kisi bhi entry par double tap karke Edit ya Delete karein</div><div class="rojmel-actions-bar"><button type="button" class="rojmel-share-btn" onclick="shareRojmelWhatsApp()">&#128228; Share Daily Report (WhatsApp)</button></div><div class="status-msg" id="viewStatus"></div></section><!-- SETUP SCREEN --><section id="settingsScreen" class="screen"><div class="card"><h3 style="margin-top:0">Setup (<span id="settingsBookLabel">Cash Book</span>)</h3><label for="scriptUrlInput">Apps Script Web App URL</label><input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec"><label for="openingSilakInput">Starting Opening Silak (Optional)</label><input type="number" id="openingSilakInput" inputmode="decimal" placeholder="0" step="any"><button class="primary-btn" onclick="saveSettings()">Save Setup</button><button class="primary-btn" style="background:#475569;margin-top:10px" onclick="syncFromSheet()">Refresh from Google Sheet</button><div class="backup-row"><button type="button" class="backup-btn" onclick="exportBookCSV()">Export CSV</button><button type="button" class="backup-btn" onclick="backupBookJSON()">Backup JSON</button></div><div class="status-msg" id="settingsStatus"></div></div></section></main><!-- ACCOUNTS (BOOKS) SWITCHER MODAL --><div class="modal-overlay" id="booksModalOverlay" onclick="if (event.target === this) closeBooksModal()"><div class="books-modal" role="dialog" aria-modal="true" aria-labelledby="booksModalTitle"><div class="books-modal-head"><div class="books-modal-title" id="booksModalTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v1a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9"/><path d="M5 12v8h14v-8"/><path d="M9 20v-4h6v4"/></svg><span>Accounts</span></div><button type="button" class="books-edit-btn" id="booksEditToggleBtn" onclick="toggleBooksEditMode()">&#9998; Edit</button></div><div class="books-search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" class="books-search-input" id="booksSearchInput" placeholder="Search account..." oninput="renderBooksList()"></div><div class="books-list" id="booksList"></div><div class="books-add-form" id="booksInlineForm"><input type="text" id="booksInlineInput" placeholder="Account name..." maxlength="40"><button type="button" class="save-acc-btn" onclick="submitBookInlineForm()">Save</button><button type="button" class="cancel-acc-btn" onclick="cancelBookInlineForm()">Cancel</button></div><button type="button" class="books-add-btn" id="booksAddBtn" onclick="showAddBookForm()">Add Account</button></div></div>
-<div class="done-overlay" id="doneOverlay" aria-live="polite"><div class="done-card"><div class="done-circle"><svg viewBox="0 0 36 36"><path d="M8 19l6.5 6.5L28 11"/></svg></div><div class="done-text" id="doneOverlayText">Done!</div></div></div><div class="voice-overlay" id="voiceOverlay" aria-live="polite"><div class="voice-card"><div class="voice-handle"></div><div class="voice-lang-row"><button type="button" class="voice-lang-btn active" id="vLangHi" onclick="setVoiceLang('hi-IN', true)">हिंदी / Hinglish</button><button type="button" class="voice-lang-btn" id="vLangEn" onclick="setVoiceLang('en-IN', true)">English (IN)</button></div><div class="voice-orb-wrap"><div class="voice-eq" id="voiceEqL"><span></span><span></span><span></span></div><div class="voice-pulse" onclick="retryVoiceFromConfirm()" title="Dubara Bolo"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></div><div class="voice-eq" id="voiceEqR"><span></span><span></span><span></span></div></div><div class="voice-title" id="voiceTitle">Sun raha hu...</div><div class="voice-sub" id="voiceSub">Bolo: "5000 cash in Ramesh" ya "500 petrol kharch"</div><div class="voice-heard" id="voiceHeard">Boliye...</div><div class="voice-en-preview" id="vpEnglishPreview"></div><div class="voice-preview" id="voicePreview" onclick="toggleVoicePendingType()"><span class="vp-pill" id="vpType">CASH IN</span><span id="vpAmt">₹0</span><span id="vpName">Party</span><span class="vp-match" id="vpMatch"></span></div><div class="voice-confirm-hint" id="voiceConfirmHint">Sahi hai to Save dabayein (ya green/red badge tap karke IN/OUT badlein)</div><div class="voice-alts" id="voiceAlts"></div><a class="voice-apk-btn" id="voiceApkBtn" href="https://github.com/ritakanjani-commits/rojmel/releases/download/expenses-book-latest/ExpensesBook.apk">Naya APK Download Karein</a><div class="voice-actions"><button type="button" class="voice-cancel-btn" id="voiceCloseBtn" onclick="stopVoiceEntry()">Cancel</button><button type="button" class="voice-retry-btn" id="voiceRetryBtn" onclick="retryVoiceFromConfirm()">Dubara Bolo</button><button type="button" class="voice-edit-btn" id="voiceEditBtn" onclick="editVoicePending()">Edit</button><button type="button" class="voice-save-btn" id="voiceSaveBtn" onclick="confirmVoicePendingSave()">Save</button><button type="button" class="voice-done-btn" id="voiceDoneBtn" onclick="finishVoiceEntry()">Stop &amp; Done</button></div></div></div><script>
+
+/* Fast Quick-Date Chips & Custom Calendar Picker */
+.entry-date-quick{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:7px;margin-top:6px;align-items:center}
+.qd-chip,.qd-cal-btn{height:38px;border-radius:10px;border:1.5px solid var(--border);background:#f8fafc;color:var(--text);font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 8px;white-space:nowrap;transition:all 0.12s ease}
+.qd-chip:active,.qd-cal-btn:active,.date-display-btn:active{transform:scale(0.97)}
+.qd-chip.active,.qd-cal-btn.active{background:linear-gradient(135deg,#042f2e 0%,#065f46 55%,#0f766e 100%);color:#fff;border-color:#065f46;box-shadow:0 2px 8px rgba(4,47,46,0.22)}
+.qd-cal-btn{background:#f0fdfa;border-color:#5eead4;color:#0f766e}
+.date-display-btn{flex:1;height:42px;border-radius:10px;border:1.5px solid #5eead4;background:#f0fdfa;color:#042f2e;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today-jump-btn.active{background:linear-gradient(135deg,#042f2e 0%,#065f46 55%,#0f766e 100%);color:#fff;border-color:#065f46}
+body.kb-open .entry-date-quick{margin-top:4px;gap:5px}
+body.kb-open .qd-chip,body.kb-open .qd-cal-btn{height:32px;font-size:12px}
+.cal-overlay{display:none;position:fixed;inset:0;background:rgba(4,47,46,0.52);backdrop-filter:blur(2px);z-index:1600;align-items:center;justify-content:center;padding:16px}
+.cal-overlay.open{display:flex}
+.cal-modal{background:#fff;border-radius:20px;width:100%;max-width:348px;padding:16px;box-shadow:0 20px 50px rgba(4,47,46,0.34);border:1px solid var(--border)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.cal-nav-btn{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--border);background:#f0fdfa;color:#065f46;font-size:20px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+.cal-nav-btn:active{background:#ccfbf1;transform:scale(0.95)}
+.cal-month-title{font-size:16px;font-weight:800;color:#042f2e;text-align:center;flex:1;letter-spacing:0.2px}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:6px;text-align:center;font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-day{position:relative;height:40px;border-radius:10px;border:1.5px solid transparent;background:transparent;color:#042f2e;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;padding:0}
+.cal-day:active{background:#ccfbf1}
+.cal-day.empty{pointer-events:none;background:transparent}
+.cal-day.today{border-color:#d97706;color:#92400e;font-weight:800;background:#fffbeb}
+.cal-day.selected{background:linear-gradient(135deg,#042f2e 0%,#065f46 55%,#0f766e 100%);color:#fff;border-color:#042f2e;font-weight:800;box-shadow:0 3px 10px rgba(4,47,46,0.28)}
+.cal-day.has-data::after{content:"";position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:#0d9488}
+.cal-day.selected.has-data::after{background:#fcd34d}
+.cal-foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0}
+.cal-foot button{height:38px;border-radius:10px;border:1.5px solid var(--border);background:#f8fafc;color:#042f2e;font-size:13px;font-weight:700;cursor:pointer}
+.cal-foot button.cal-today-btn{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}
+.cal-foot button.cal-close-btn{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
+.cal-legend{text-align:center;font-size:11px;color:#64748b;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px}
+.cal-legend-dot{width:6px;height:6px;border-radius:50%;background:#0d9488;display:inline-block}
+</style></head><body><header><div class="header-left header-brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 8h6"/><path d="M9 12h4"/><path d="M15 12l2 2 3-3"/></svg></div><button class="book-switcher-btn" id="bookSwitcherBtn" type="button" onclick="openBooksModal()"><span id="activeBookName">Cash Book</span><span class="caret">&#9662;</span></button></div><div class="header-actions"><button class="icon-btn" id="backBtn" style="display:none" onclick="goBackInApp()">Back</button><button class="icon-btn" onclick="openScreen('settingsScreen')">Setup</button></div></header><main><!-- HOME SCREEN --><section id="homeScreen" class="screen active"><button type="button" class="pending-sync-pill" id="pendingSyncPill" onclick="retryPendingSync()"><span class="pending-dot"></span><span id="pendingSyncText">Sync pending &bull; Tap to retry</span></button><div class="hero-card"><div class="hero-top"><span class="hero-label">Aaj Ka Balance</span><span class="hero-pill balanced" id="homeStatusPill">BALANCED</span></div><div class="hero-balance is-balanced" id="homeBalance">&#8377;0</div><div class="hero-stats"><div class="hero-stat"><span>Opening Silak</span><strong id="homeSilak">&#8377;0</strong></div><div class="hero-stat"><span>Today In</span><strong class="in-val" id="homeTodayIn">&#8377;0</strong></div><div class="hero-stat"><span>Today Out</span><strong class="out-val" id="homeTodayOut">&#8377;0</strong></div></div></div><div class="home-buttons"><div class="home-row-2"><button class="tile-btn btn-plus" onclick="openEntry('+')"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></div><div><div class="label">CASH IN (+)</div><div class="sub">Cash aaya entry</div></div></button><button class="tile-btn btn-minus" onclick="openEntry('-')"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></div><div><div class="label">CASH OUT (&minus;)</div><div class="sub">Payment / kharch</div></div></button></div><button class="big-btn btn-view" onclick="openView()"><div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h2M14 14h2M8 18h2M14 18h2"/></svg></div><div><div class="label">EXPENSES VIEW</div><div class="sub">Daily Rojmel &amp; Cash Book</div></div></button><button class="big-btn btn-acct" onclick="openAccounts()"><div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="label">ACCOUNT</div><div class="sub">Party Search &amp; Ledger Balance</div></div></button><button class="voice-home-btn" type="button" onclick="startVoiceEntry('home')"><div class="mic-icon"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></div><div><div class="label">VOICE ENTRY (HI &rarr; EN)</div><div class="sub">Hindi me bolo, English CAPS me save hoga</div></div></button></div><div class="status-msg" id="syncStatus"></div></section><!-- ENTRY SCREEN --><section id="entryScreen" class="screen"><div class="card"><div class="entry-top-row"><span class="badge" id="entryBadge">CASH IN (+)</span><button type="button" class="entry-mic-btn" onclick="startVoiceEntry('entry')"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg>Speak</button></div><div class="type-toggle" id="editTypeToggle" style="display:none"><button type="button" id="togglePlusBtn" onclick="setEditType('+')">CASH IN (+)</button><button type="button" id="toggleMinusBtn" onclick="setEditType('-')">CASH OUT (-)</button></div><div class="entry-date-quick"><input type="hidden" id="entryDate"><button type="button" class="qd-chip" id="entryQdToday" onclick="setEntryQuickDate(0)">Today</button><button type="button" class="qd-chip" id="entryQdYest" onclick="setEntryQuickDate(-1)">Yesterday</button><button type="button" class="qd-cal-btn" id="entryDateBtn" onclick="openCalendarModal('entryDate')"><span>&#128197;</span><span id="entryDateBtnLabel">--/--</span></button></div><label for="entryAmount">1. Amount</label><input type="number" id="entryAmount" inputmode="decimal" placeholder="0.00" step="any"><label for="entryName">2. Party / Account Name</label><div class="autocomplete-wrap" id="acWrap"><input type="text" id="entryName" placeholder="Type name e.g. SANJAY" autocomplete="off" style="text-transform:uppercase"><div class="autocomplete-list" id="acList"></div></div><div class="ac-hint">Purane accounts A to Z list me aayenge. Naya naam likhne par alag account ban jayega.</div><button class="primary-btn" id="saveBtn" onclick="saveEntry()">Done / Save Entry</button><button class="danger-btn" id="deleteBtn" style="display:none" onclick="deleteEditingEntry()">Delete Entry</button><div class="status-msg" id="entryStatus"></div></div></section><!-- ACCOUNTS SEARCH SCREEN --><section id="accountsScreen" class="screen"><div class="card"><h3 style="margin-top:0;margin-bottom:8px">Account Search</h3><input type="text" id="accountSearch" placeholder="Account naam likhein..." oninput="renderAccountsList()" style="text-transform:uppercase"><div class="accounts-list-box" id="accountsListBox"></div><div class="status-msg" id="accountsCountMsg"></div></div></section><!-- ACCOUNT LEDGER SCREEN --><section id="ledgerScreen" class="screen"><div class="card"><div class="ledger-header"><div class="ledger-title" id="ledgerAccountTitle">ACCOUNT</div><button class="small-btn" onclick="openAccounts()">All Accounts</button></div><div class="ledger-sheet"><div class="ledger-top-head"><div class="inc-h">INCOME (+)</div><div class="exp-h">EXPENSE (&minus;)</div></div><div class="ledger-sub-head"><div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div><div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div></div><div class="ledger-cols"><div class="ledger-col" id="ledgerIncCol"></div><div class="ledger-col" id="ledgerExpCol"></div></div><div class="ledger-totals-row"><div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalInc" style="color:var(--plus)">0.0</div></div><div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalExp" style="color:var(--minus)">0.0</div></div></div></div><div class="edit-hint">Kisi bhi entry par tap karke Edit ya Delete karein</div><div class="ledger-diff-box"><div class="ledger-diff-line"><span>Total Income (+)</span><span id="ledgerSumInc" style="color:var(--plus)">0.0</span></div><div class="ledger-diff-line"><span>Total Expense (&minus;)</span><span id="ledgerSumExp" style="color:var(--minus)">0.0</span></div><div class="ledger-diff-line net"><span>Balance / Difference</span><span id="ledgerNetBal">0.0</span></div></div><div class="share-fab-wrap"><button class="share-wa-btn" onclick="shareLedgerWhatsApp()">&#128228; WhatsApp Share</button></div></div></section><!-- EXPENSES VIEW SCREEN --><section id="viewScreen" class="screen"><div class="date-bar"><button onclick="shiftDate(-1)">&lt;</button><input type="hidden" id="viewDate"><button type="button" class="date-display-btn" id="viewDateBtn" onclick="openCalendarModal('viewDate')"><span>&#128197;</span><span id="viewDateBtnLabel">--/--/--</span></button><button type="button" class="today-jump-btn" onclick="jumpRojmelToday()">Today</button><button onclick="shiftDate(1)">&gt;</button></div><div class="rojmel-sheet"><div class="rojmel-top"><div class="title">ROJMEL</div><div class="datelbl">DATE</div><div class="dateval" id="rojmelDateLabel">--/--/--</div></div><div class="rojmel-grid"><div class="rojmel-col" id="plusCol"></div><div class="rojmel-col" id="minusCol"></div></div><div class="rojmel-totals"><div class="tot-cell"><div class="amt" id="totalPlus">0.0</div><div class="lbl">TOTAL +</div></div><div class="tot-cell"><div class="amt" id="totalMinus">0.0</div><div class="lbl">TOTAL &minus;</div></div></div><div class="rojmel-balance"><div></div><div class="bal-box"><div class="amt" id="closingBalance">0.0</div><div class="lbl">BALANCE</div></div></div></div><div class="edit-hint">Kisi bhi entry par double tap karke Edit ya Delete karein</div><div class="rojmel-actions-bar"><button type="button" class="rojmel-share-btn" onclick="shareRojmelWhatsApp()">&#128228; Share Daily Report (WhatsApp)</button></div><div class="status-msg" id="viewStatus"></div></section><!-- SETUP SCREEN --><section id="settingsScreen" class="screen"><div class="card"><h3 style="margin-top:0">Setup (<span id="settingsBookLabel">Cash Book</span>)</h3><label for="scriptUrlInput">Apps Script Web App URL</label><input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec"><label for="openingSilakInput">Starting Opening Silak (Optional)</label><input type="number" id="openingSilakInput" inputmode="decimal" placeholder="0" step="any"><button class="primary-btn" onclick="saveSettings()">Save Setup</button><button class="primary-btn" style="background:#475569;margin-top:10px" onclick="syncFromSheet()">Refresh from Google Sheet</button><div class="backup-row"><button type="button" class="backup-btn" onclick="exportBookCSV()">Export CSV</button><button type="button" class="backup-btn" onclick="backupBookJSON()">Backup JSON</button></div><div class="status-msg" id="settingsStatus"></div></div></section></main><!-- ACCOUNTS (BOOKS) SWITCHER MODAL --><div class="modal-overlay" id="booksModalOverlay" onclick="if (event.target === this) closeBooksModal()"><div class="books-modal" role="dialog" aria-modal="true" aria-labelledby="booksModalTitle"><div class="books-modal-head"><div class="books-modal-title" id="booksModalTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v1a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9"/><path d="M5 12v8h14v-8"/><path d="M9 20v-4h6v4"/></svg><span>Accounts</span></div><button type="button" class="books-edit-btn" id="booksEditToggleBtn" onclick="toggleBooksEditMode()">&#9998; Edit</button></div><div class="books-search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" class="books-search-input" id="booksSearchInput" placeholder="Search account..." oninput="renderBooksList()"></div><div class="books-list" id="booksList"></div><div class="books-add-form" id="booksInlineForm"><input type="text" id="booksInlineInput" placeholder="Account name..." maxlength="40"><button type="button" class="save-acc-btn" onclick="submitBookInlineForm()">Save</button><button type="button" class="cancel-acc-btn" onclick="cancelBookInlineForm()">Cancel</button></div><button type="button" class="books-add-btn" id="booksAddBtn" onclick="showAddBookForm()">Add Account</button></div></div>
+<div class="done-overlay" id="doneOverlay" aria-live="polite"><div class="done-card"><div class="done-circle"><svg viewBox="0 0 36 36"><path d="M8 19l6.5 6.5L28 11"/></svg></div><div class="done-text" id="doneOverlayText">Done!</div></div></div><div class="voice-overlay" id="voiceOverlay" aria-live="polite"><div class="voice-card"><div class="voice-handle"></div><div class="voice-lang-row"><button type="button" class="voice-lang-btn active" id="vLangHi" onclick="setVoiceLang('hi-IN', true)">हिंदी / Hinglish</button><button type="button" class="voice-lang-btn" id="vLangEn" onclick="setVoiceLang('en-IN', true)">English (IN)</button></div><div class="voice-orb-wrap"><div class="voice-eq" id="voiceEqL"><span></span><span></span><span></span></div><div class="voice-pulse" onclick="retryVoiceFromConfirm()" title="Dubara Bolo"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></div><div class="voice-eq" id="voiceEqR"><span></span><span></span><span></span></div></div><div class="voice-title" id="voiceTitle">Sun raha hu...</div><div class="voice-sub" id="voiceSub">Bolo: "5000 cash in Ramesh" ya "500 petrol kharch"</div><div class="voice-heard" id="voiceHeard">Boliye...</div><div class="voice-en-preview" id="vpEnglishPreview"></div><div class="voice-preview" id="voicePreview" onclick="toggleVoicePendingType()"><span class="vp-pill" id="vpType">CASH IN</span><span id="vpAmt">₹0</span><span id="vpName">Party</span><span class="vp-match" id="vpMatch"></span></div><div class="voice-confirm-hint" id="voiceConfirmHint">Sahi hai to Save dabayein (ya green/red badge tap karke IN/OUT badlein)</div><div class="voice-alts" id="voiceAlts"></div><a class="voice-apk-btn" id="voiceApkBtn" href="https://github.com/ritakanjani-commits/rojmel/releases/download/expenses-book-latest/ExpensesBook.apk">Naya APK Download Karein</a><div class="voice-actions"><button type="button" class="voice-cancel-btn" id="voiceCloseBtn" onclick="stopVoiceEntry()">Cancel</button><button type="button" class="voice-retry-btn" id="voiceRetryBtn" onclick="retryVoiceFromConfirm()">Dubara Bolo</button><button type="button" class="voice-edit-btn" id="voiceEditBtn" onclick="editVoicePending()">Edit</button><button type="button" class="voice-save-btn" id="voiceSaveBtn" onclick="confirmVoicePendingSave()">Save</button><button type="button" class="voice-done-btn" id="voiceDoneBtn" onclick="finishVoiceEntry()">Stop &amp; Done</button></div></div></div><div class="cal-overlay" id="calOverlay" onclick="if(event.target===this)closeCalendarModal()"><div class="cal-modal" role="dialog" aria-modal="true" aria-label="Select Date"><div class="cal-head"><button type="button" class="cal-nav-btn" onclick="shiftCalendarMonth(-1)" aria-label="Previous month">&lsaquo;</button><div class="cal-month-title" id="calMonthTitle">Month Year</div><button type="button" class="cal-nav-btn" onclick="shiftCalendarMonth(1)" aria-label="Next month">&rsaquo;</button></div><div class="cal-weekdays"><div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div></div><div class="cal-grid" id="calGrid"></div><div class="cal-legend"><span class="cal-legend-dot"></span><span>Dot = entries saved on that day</span></div><div class="cal-foot"><button type="button" onclick="selectCalendarQuick(-1)">Yesterday</button><button type="button" class="cal-today-btn" onclick="selectCalendarQuick(0)">Today</button><button type="button" class="cal-close-btn" onclick="closeCalendarModal()">Close</button></div></div></div><script>
 const STORAGE_KEY = "expenses_book_entries_v1";
 const ACCOUNTS_KEY = "expenses_book_accounts_v1";
 const URL_KEY = "expenses_book_script_url";
@@ -860,6 +893,7 @@ document.getElementById("editTypeToggle").style.display = "none";
 document.getElementById("deleteBtn").style.display = "none";
 document.getElementById("saveBtn").textContent = "Done / Save Entry";
 document.getElementById("entryDate").value = todayISO();
+syncEntryDateUI();
 document.getElementById("entryName").value = "";
 document.getElementById("entryAmount").value = "";
 document.getElementById("entryStatus").textContent = "";
@@ -882,6 +916,7 @@ document.getElementById("editTypeToggle").style.display = "grid";
 document.getElementById("deleteBtn").style.display = "block";
 document.getElementById("saveBtn").textContent = "Update Entry";
 document.getElementById("entryDate").value = entry.date || todayISO();
+syncEntryDateUI();
 document.getElementById("entryName").value = entry.detail || "";
 document.getElementById("entryAmount").value = entry.amount || "";
 document.getElementById("entryStatus").textContent = "";
@@ -1229,6 +1264,7 @@ renderRojmel();
 function renderRojmel() {
 const iso = document.getElementById("viewDate").value || todayISO();
 document.getElementById("rojmelDateLabel").textContent = formatShortDate(iso);
+syncViewDateUI();
 const s = computeDaySummary(iso);
 const plusCol = document.getElementById("plusCol");
 const minusCol = document.getElementById("minusCol");
@@ -2126,6 +2162,7 @@ function prefillEntryFromParsed(parsed) {
   const prevDateEl = document.getElementById("entryDate");
   const keepDate = (voiceSourceMode === "entry" && prevDateEl && prevDateEl.value) ? prevDateEl.value : todayISO();
   document.getElementById("entryDate").value = keepDate;
+syncEntryDateUI();
   applyEntryTypeUI(parsed.type || currentType || "+", false);
   document.getElementById("entryAmount").value = (!isNaN(parsed.amount) && parsed.amount > 0) ? String(parsed.amount) : "";
   document.getElementById("entryName").value = parsed.detail || "";
@@ -2370,6 +2407,149 @@ function startVoiceEntry(source) {
     hideVoiceOverlay();
     if (statusEl) statusEl.textContent = "Mic start nahi hua: " + e.message;
   }
+}
+
+const CAL_MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const CAL_MONTH_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let calTargetId = "entryDate";
+let calViewYear = 2026;
+let calViewMonth = 0;
+
+function offsetISO(days) {
+  const now = new Date();
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + days);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function formatPrettyDate(iso, withYear) {
+  if (!iso || !iso.includes("-")) return iso || "";
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  const mon = CAL_MONTH_SHORT[m - 1] || "";
+  return withYear ? `${String(d).padStart(2, "0")} ${mon} ${y}` : `${String(d).padStart(2, "0")} ${mon}`;
+}
+
+function syncEntryDateUI() {
+  const el = document.getElementById("entryDate");
+  if (!el) return;
+  const val = el.value || todayISO();
+  el.value = val;
+  const t = todayISO();
+  const yest = offsetISO(-1);
+  const bToday = document.getElementById("entryQdToday");
+  const bYest = document.getElementById("entryQdYest");
+  const bCal = document.getElementById("entryDateBtn");
+  const lbl = document.getElementById("entryDateBtnLabel");
+  if (bToday) bToday.classList.toggle("active", val === t);
+  if (bYest) bYest.classList.toggle("active", val === yest);
+  if (bCal) bCal.classList.toggle("active", val !== t && val !== yest);
+  if (lbl) lbl.textContent = formatPrettyDate(val, false);
+}
+
+function setEntryQuickDate(offsetDays) {
+  const el = document.getElementById("entryDate");
+  if (!el) return;
+  el.value = offsetISO(offsetDays);
+  syncEntryDateUI();
+}
+
+function syncViewDateUI() {
+  const el = document.getElementById("viewDate");
+  if (!el) return;
+  const val = el.value || todayISO();
+  const lbl = document.getElementById("viewDateBtnLabel");
+  if (lbl) lbl.textContent = formatPrettyDate(val, true);
+  const todayBtn = document.querySelector(".today-jump-btn");
+  if (todayBtn) todayBtn.classList.toggle("active", val === todayISO());
+}
+
+function openCalendarModal(targetId) {
+  calTargetId = targetId || "entryDate";
+  const el = document.getElementById(calTargetId);
+  const cur = (el && el.value) || todayISO();
+  const parts = cur.split("-").map(Number);
+  if (parts.length === 3 && parts[0] && parts[1]) {
+    calViewYear = parts[0];
+    calViewMonth = parts[1] - 1;
+  } else {
+    const now = new Date();
+    calViewYear = now.getFullYear();
+    calViewMonth = now.getMonth();
+  }
+  renderCalendarGrid();
+  const overlay = document.getElementById("calOverlay");
+  if (overlay) overlay.classList.add("open");
+}
+
+function closeCalendarModal() {
+  const overlay = document.getElementById("calOverlay");
+  if (overlay) overlay.classList.remove("open");
+}
+
+function shiftCalendarMonth(delta) {
+  calViewMonth += delta;
+  if (calViewMonth < 0) {
+    calViewMonth = 11;
+    calViewYear -= 1;
+  } else if (calViewMonth > 11) {
+    calViewMonth = 0;
+    calViewYear += 1;
+  }
+  renderCalendarGrid();
+}
+
+function renderCalendarGrid() {
+  const titleEl = document.getElementById("calMonthTitle");
+  const grid = document.getElementById("calGrid");
+  if (!titleEl || !grid) return;
+  titleEl.textContent = `${CAL_MONTH_NAMES[calViewMonth]} ${calViewYear}`;
+  const targetEl = document.getElementById(calTargetId);
+  const selectedISO = (targetEl && targetEl.value) || todayISO();
+  const tISO = todayISO();
+  const activeDates = new Set();
+  try {
+    getEntries().forEach(e => { if (e && e.date) activeDates.add(e.date); });
+  } catch (e) {}
+  const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+  const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+  grid.innerHTML = "";
+  for (let i = 0; i < firstDay; i++) {
+    const empty = document.createElement("button");
+    empty.type = "button";
+    empty.className = "cal-day empty";
+    empty.disabled = true;
+    grid.appendChild(empty);
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = `${calViewYear}-${String(calViewMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cal-day";
+    btn.textContent = String(d);
+    if (iso === tISO) btn.classList.add("today");
+    if (iso === selectedISO) btn.classList.add("selected");
+    if (activeDates.has(iso)) btn.classList.add("has-data");
+    btn.onclick = () => selectCalendarDate(iso);
+    grid.appendChild(btn);
+  }
+}
+
+function selectCalendarDate(iso) {
+  const el = document.getElementById(calTargetId);
+  if (el) el.value = iso;
+  if (calTargetId === "viewDate") {
+    renderRojmel();
+  } else {
+    syncEntryDateUI();
+  }
+  closeCalendarModal();
+}
+
+function selectCalendarQuick(offsetDays) {
+  selectCalendarDate(offsetISO(offsetDays));
 }
 </script>
 </body></html>
