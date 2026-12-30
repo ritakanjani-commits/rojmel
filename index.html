@@ -1,11 +1,11 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><meta name="theme-color" content="#0f172a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Rojmel</title><style>:root{--bg:#f1f5f9;--card:#ffffff;--text:#0f172a;--muted:#64748b;--brand:#1e293b;--brand-dark:#0f172a;--brand-accent:#2563eb;--plus:#059669;--plus-bg:#ecfdf5;--minus:#dc2626;--minus-bg:#fef2f2;--view:#2563eb;--view-bg:#eff6ff;--acct:#4f46e5;--acct-bg:#eef2ff;--border:#cbd5e1;--rojmel-header:#e2e8f0;--rojmel-date:#1e293b;--rojmel-bal:#dbeafe}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;display:flex;flex-direction:column}header{background:linear-gradient(135deg,#0f172a 0%,#1e293b 60%,#1e3a5f 100%);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(15,23,42,0.22)}header h1{margin:0;font-size:20px;font-weight:700;letter-spacing:0.4px;cursor:pointer}.header-actions{display:flex;gap:8px;align-items:center}.icon-btn{background:rgba(255,255,255,0.14);border:none;color:#fff;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;cursor:pointer}main{flex:1;padding:16px;max-width:520px;width:100%;margin:0 auto;display:flex;flex-direction:column}.screen{display:none;flex-direction:column;flex:1}.screen.active{display:flex}.summary-strip{background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;box-shadow:0 2px 10px rgba(15,23,42,0.05)}.summary-item span{display:block;font-size:12px;color:var(--muted);font-weight:600}.summary-item strong{display:block;font-size:20px;margin-top:2px}.summary-item.bal strong{color:var(--minus)}.home-buttons{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center}.big-btn{border:none;border-radius:20px;padding:20px 18px;display:flex;align-items:center;gap:16px;cursor:pointer;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,0.06);transition:transform 0.08s ease}.big-btn:active{transform:scale(0.98)}.big-btn .symbol{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;flex-shrink:0}.big-btn .label{font-size:20px;font-weight:700}.big-btn .sub{font-size:13px;opacity:0.8;margin-top:3px}.btn-plus{background:var(--plus-bg);color:var(--plus);border:1.5px solid #a7f3d0}.btn-plus .symbol{background:var(--plus);color:#fff}.btn-minus{background:var(--minus-bg);color:var(--minus);border:1.5px solid #fecaca}.btn-minus .symbol{background:var(--minus);color:#fff}.btn-view{background:var(--view-bg);color:var(--view);border:1.5px solid #bfdbfe}.btn-view .symbol{background:var(--view);color:#fff;font-size:24px}.btn-acct{background:var(--acct-bg);color:var(--acct);border:1.5px solid #c7d2fe}.btn-acct .symbol{background:var(--acct);color:#fff;font-size:24px}.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px}.badge{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:14px}.badge.plus{background:var(--plus-bg);color:var(--plus)}.badge.minus{background:var(--minus-bg);color:var(--minus)}label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px;margin-top:12px}input{width:100%;padding:13px 14px;font-size:17px;border:1.5px solid var(--border);border-radius:12px;background:#fff;color:var(--text)}input:focus{outline:none;border-color:var(--brand-accent);box-shadow:0 0 0 3px rgba(37,99,235,0.12)}.autocomplete-wrap{position:relative}.autocomplete-wrap.open input{border-bottom-left-radius:0;border-bottom-right-radius:0;border-color:var(--brand-accent)}.autocomplete-list{position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid var(--brand-accent);border-top:none;border-radius:0 0 12px 12px;max-height:230px;overflow-y:auto;z-index:30;box-shadow:0 10px 24px rgba(0,0,0,0.12);display:none}.autocomplete-wrap.open .autocomplete-list{display:block}.ac-item{padding:12px 14px;font-size:15px;font-weight:600;border-top:1px solid #e2e8f0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;text-transform:uppercase}.ac-item:first-child{border-top:none}.ac-item:active,.ac-item.active{background:#eff6ff}.ac-item.ac-new{background:#eff6ff;color:#1d4ed8}.ac-tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:#dbeafe;color:#1d4ed8;flex-shrink:0}.ac-hint{font-size:12px;color:var(--muted);margin-top:5px}.primary-btn{width:100%;margin-top:12px;padding:13px;border:none;border-radius:12px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(135deg,#0f172a 0%,#1e293b 60%,#1e3a5f 100%);cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,0.22)}.primary-btn.plus,.primary-btn.minus{background:linear-gradient(135deg,#0f172a 0%,#1e293b 60%,#1e3a5f 100%)}.primary-btn:active{opacity:0.92;transform:scale(0.99)}.account-row{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-bottom:1px solid #e2e8f0;font-size:15px;font-weight:600;text-transform:uppercase;cursor:pointer;gap:8px}.account-row:last-child{border-bottom:none}.account-row:active{background:#f5f3ff}.account-row .arrow{color:var(--muted);font-size:14px;font-weight:700}.accounts-list-box{margin-top:12px;border:1px solid var(--border);border-radius:12px;max-height:400px;overflow-y:auto;background:#fff}.ledger-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.ledger-title{font-size:18px;font-weight:800;text-transform:uppercase;word-break:break-word}.small-btn{background:#ede9fe;color:var(--acct);border:none;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0}.ledger-summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}.ledger-stat{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:10px 8px;text-align:center}.ledger-stat span{display:block;font-size:11px;color:var(--muted);font-weight:700}.ledger-stat strong{display:block;font-size:15px;margin-top:3px;font-variant-numeric:tabular-nums}.ledger-stat.inc strong{color:var(--plus)}.ledger-stat.exp strong{color:var(--minus)}.ledger-sheet{border:1.5px solid #374151;border-radius:8px;overflow:hidden;background:#fff;font-size:13px}.ledger-top-head{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid #374151;font-weight:800;text-align:center;font-size:12px}.ledger-top-head .inc-h{background:var(--plus-bg);color:var(--plus);padding:7px 6px;border-right:1.5px solid #374151}.ledger-top-head .exp-h{background:var(--minus-bg);color:var(--minus);padding:7px 6px}.ledger-sub-head{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid #374151;background:#f1f5f9;font-weight:700;font-size:11px;color:#334155}.ledger-sub-cell{display:grid;grid-template-columns:1fr 1fr;border-right:1.5px solid #374151}.ledger-sub-cell:last-child{border-right:none}.ledger-sub-cell div{padding:6px 8px}.ledger-sub-cell div:first-child{border-right:1px solid #cbd5e1}.ledger-sub-cell div:last-child{text-align:right}.ledger-cols{display:grid;grid-template-columns:1fr 1fr}.ledger-col{border-right:1.5px solid #374151}.ledger-col:last-child{border-right:none}.ledger-cell-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e2e8f0;min-height:30px;align-items:center}.ledger-cell-row:last-child{border-bottom:none}.ledger-cell-row .dt{padding:6px 7px;font-size:12px;color:#334155;border-right:1px solid #e2e8f0;white-space:nowrap}.ledger-cell-row .amt{padding:6px 8px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.ledger-cell-row .amt.inc{color:var(--plus)}.ledger-cell-row .amt.exp{color:var(--minus)}.ledger-totals-row{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid #374151;background:#f8fafc;font-weight:800}.ledger-tot-cell{display:grid;grid-template-columns:1fr 1fr;border-right:1.5px solid #374151}.ledger-tot-cell:last-child{border-right:none}.ledger-tot-cell div{padding:7px 8px}.ledger-tot-cell div:first-child{font-size:11px;color:#475569;border-right:1px solid #cbd5e1}.ledger-tot-cell div:last-child{text-align:right;font-variant-numeric:tabular-nums}.ledger-diff-box{margin-top:12px;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:13px}.ledger-diff-line{display:flex;justify-content:space-between;padding:3px 0;font-weight:600}.ledger-diff-line.net{border-top:1px solid var(--border);margin-top:4px;padding-top:6px;font-weight:800;font-size:14px}.share-fab-wrap{display:flex;justify-content:flex-end;margin-top:14px}.share-wa-btn{background:#16a34a;color:#fff;border:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(22,163,74,0.28);display:inline-flex;align-items:center;gap:8px}.share-wa-btn:active{transform:scale(0.97)}.date-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.date-bar button{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:16px;font-weight:700;cursor:pointer}.date-bar input[type="date"]{flex:1;padding:9px 12px;font-size:15px;text-align:center}.rojmel-sheet{background:#fff;border:1.5px solid #374151;border-radius:8px;overflow:hidden;font-size:13px}.rojmel-top{display:grid;grid-template-columns:2fr 1fr 1fr;border-bottom:1.5px solid #374151;font-weight:700;text-align:center}.rojmel-top div{padding:8px 6px;border-right:1px solid #9ca3af}.rojmel-top div:last-child{border-right:none}.rojmel-top .title{background:var(--rojmel-header)}.rojmel-top .datelbl{background:var(--rojmel-header)}.rojmel-top .dateval{background:var(--rojmel-date);color:#fff}.rojmel-grid{display:grid;grid-template-columns:1fr 1fr}.rojmel-col{border-right:1.5px solid #374151}.rojmel-col:last-child{border-right:none}.rojmel-row{display:grid;grid-template-columns:82px 1fr;border-bottom:1px solid #d1d5db;min-height:30px;align-items:center}.rojmel-row .amt{padding:5px 6px;text-align:right;border-right:1px solid #d1d5db;font-variant-numeric:tabular-nums;font-weight:600}.rojmel-row .name{padding:5px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:uppercase}.silak-row{color:#dc2626;font-weight:700}.rojmel-totals{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid #374151;background:#d1d5db;font-weight:700}.rojmel-totals .tot-cell{display:grid;grid-template-columns:82px 1fr;border-right:1.5px solid #374151}.rojmel-totals .tot-cell:last-child{border-right:none}.rojmel-totals .amt{padding:7px 6px;text-align:right;border-right:1px solid #9ca3af}.rojmel-totals .lbl{padding:7px 6px;color:#374151}.rojmel-balance{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid #374151;font-weight:800}.rojmel-balance .bal-box{display:grid;grid-template-columns:82px 1fr;background:var(--rojmel-bal);color:#1e3a8a}.rojmel-balance .amt{padding:7px 6px;text-align:right;border-right:1px solid #d1d5db}.rojmel-balance .lbl{padding:7px 6px;text-align:center}.status-msg{margin-top:12px;font-size:13px;text-align:center;color:var(--muted)}.sync-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px;background:#f59e0b}.sync-dot.ok{background:#22c55e}.rojmel-row.editable,.ledger-cell-row.editable{cursor:pointer}.rojmel-row.editable:active,.ledger-cell-row.editable:active{background:#f1f5f9}.edit-hint{text-align:center;font-size:12px;color:var(--muted);margin-top:8px}.type-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.type-toggle button{padding:10px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-size:14px;font-weight:700;cursor:pointer;color:var(--muted)}.type-toggle button.active-plus{background:var(--plus-bg);color:var(--plus);border-color:#6ee7b7}.type-toggle button.active-minus{background:var(--minus-bg);color:var(--minus);border-color:#fca5a5}.danger-btn{width:100%;margin-top:10px;padding:13px;border:1.5px solid #fca5a5;border-radius:14px;font-size:15px;font-weight:700;color:var(--minus);background:var(--minus-bg);cursor:pointer}.header-left{display:flex;align-items:center;min-width:0;flex:1;margin-right:8px}.book-switcher-btn{background:transparent;border:none;color:#fff;padding:4px 6px 4px 0;display:inline-flex;align-items:center;gap:6px;font-size:19px;font-weight:700;letter-spacing:0.2px;cursor:pointer;max-width:100%;text-align:left}.book-switcher-btn span#activeBookName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.book-switcher-btn .caret{font-size:13px;opacity:0.85;flex-shrink:0}.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;padding:16px}.modal-overlay.open{display:flex}.books-modal{background:#ffffff;border-radius:14px;width:100%;max-width:400px;max-height:82dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,0.28);padding:16px}.books-modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.books-modal-title{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;color:#111827}.books-modal-title svg{width:22px;height:22px;color:#2196f3;flex-shrink:0}.books-edit-btn{background:#e3f2fd;color:#1976d2;border:none;border-radius:8px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}.books-edit-btn.done{background:#dbeafe;color:#1d4ed8}.books-search-wrap{position:relative;margin-bottom:8px}.books-search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#2196f3;pointer-events:none}.books-search-input{width:100%;border:1.5px solid #cbd5e1;border-radius:8px;padding:9px 12px 9px 36px;font-size:15px;outline:none;color:#111827;margin:0}.books-search-input:focus{border-color:#2196f3}.books-list{overflow-y:auto;flex:1;min-height:120px;max-height:44dvh;margin:4px 0 12px 0}.book-row{display:flex;align-items:center;justify-content:space-between;padding:13px 10px;border-bottom:1px solid #e5e7eb;font-size:16px;color:#111827;cursor:pointer;gap:8px}.book-row:last-child{border-bottom:none}.book-row.active{background:#eff6ff;font-weight:700;color:#1e40af;border-radius:8px;border-bottom-color:transparent;margin:2px 0}.book-row-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.book-row-meta{font-size:12px;color:#64748b;font-weight:500;flex-shrink:0}.book-row-check{color:#2563eb;font-weight:800;font-size:16px;flex-shrink:0}.book-row-actions{display:flex;gap:6px;flex-shrink:0}.book-mini-btn{border:none;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer}.book-mini-btn.rename{background:#e0f2fe;color:#0369a1}.book-mini-btn.del{background:#fee2e2;color:#b91c1c}.books-add-form{display:none;gap:8px;margin-bottom:10px;align-items:center}.books-add-form.open{display:flex}.books-add-form input{flex:1;margin:0;padding:10px 12px;border:1.5px solid #2196f3;border-radius:8px;font-size:15px}.books-add-form button{border:none;border-radius:8px;padding:10px 12px;font-size:14px;font-weight:700;cursor:pointer;flex-shrink:0}.books-add-form .save-acc-btn{background:#2563eb;color:#fff}.books-add-form .cancel-acc-btn{background:#e2e8f0;color:#334155}.books-add-btn{width:100%;background:#1e293b;color:#ffffff;border:none;border-radius:6px;padding:13px;font-size:16px;font-weight:600;cursor:pointer}.books-add-btn:active{background:#0f172a}.books-empty{text-align:center;color:#64748b;padding:24px 8px;font-size:14px}.done-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,0.28);backdrop-filter:blur(2px);z-index:2000;opacity:0;pointer-events:none;transition:opacity 0.18s ease}
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><meta name="theme-color" content="#042f2e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Rojmel"><title>Rojmel</title><style>:root{--bg:#f0fdfa;--card:#ffffff;--text:#042f2e;--muted:#475569;--brand:#065f46;--brand-dark:#042f2e;--brand-accent:#0d9488;--plus:#059669;--plus-bg:#ecfdf5;--minus:#dc2626;--minus-bg:#fef2f2;--view:#0f766e;--view-bg:#f0fdfa;--acct:#0f766e;--acct-bg:#f0fdfa;--border:#b6d7d2;--rojmel-header:#ccfbf1;--rojmel-date:#065f46;--rojmel-bal:#ccfbf1}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;display:flex;flex-direction:column}header{background:linear-gradient(135deg,#042f2e 0%,#065f46 55%,#0f766e 100%);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(4,47,46,0.26)}header h1{margin:0;font-size:20px;font-weight:700;letter-spacing:0.4px;cursor:pointer}.header-actions{display:flex;gap:8px;align-items:center}.icon-btn{background:rgba(255,255,255,0.14);border:none;color:#fff;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;cursor:pointer}main{flex:1;padding:16px;max-width:520px;width:100%;margin:0 auto;display:flex;flex-direction:column}.screen{display:none;flex-direction:column;flex:1}.screen.active{display:flex}.summary-strip{background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;box-shadow:0 2px 10px rgba(15,23,42,0.05)}.summary-item span{display:block;font-size:12px;color:var(--muted);font-weight:600}.summary-item strong{display:block;font-size:20px;margin-top:2px}.summary-item.bal strong{color:var(--minus)}.home-buttons{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center}.big-btn{border:none;border-radius:20px;padding:20px 18px;display:flex;align-items:center;gap:16px;cursor:pointer;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,0.06);transition:transform 0.08s ease}.big-btn:active{transform:scale(0.98)}.big-btn .symbol{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;flex-shrink:0}.big-btn .label{font-size:20px;font-weight:700}.big-btn .sub{font-size:13px;opacity:0.8;margin-top:3px}.btn-plus{background:var(--plus-bg);color:var(--plus);border:1.5px solid #a7f3d0}.btn-plus .symbol{background:var(--plus);color:#fff}.btn-minus{background:var(--minus-bg);color:var(--minus);border:1.5px solid #fecaca}.btn-minus .symbol{background:var(--minus);color:#fff}.btn-view{background:var(--view-bg);color:var(--view);border:1.5px solid #99f6e4}.btn-view .symbol{background:var(--view);color:#fff;font-size:24px}.btn-acct{background:var(--acct-bg);color:var(--acct);border:1.5px solid #99f6e4}.btn-acct .symbol{background:var(--acct);color:#fff;font-size:24px}.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px}.badge{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:14px}.badge.plus{background:var(--plus-bg);color:var(--plus)}.badge.minus{background:var(--minus-bg);color:var(--minus)}label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px;margin-top:12px}input{width:100%;padding:13px 14px;font-size:17px;border:1.5px solid var(--border);border-radius:12px;background:#fff;color:var(--text)}input:focus{outline:none;border-color:var(--brand-accent);box-shadow:0 0 0 3px rgba(13,148,136,0.16)}.autocomplete-wrap{position:relative}.autocomplete-wrap.open input{border-bottom-left-radius:0;border-bottom-right-radius:0;border-color:var(--brand-accent)}.autocomplete-list{position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid var(--brand-accent);border-top:none;border-radius:0 0 12px 12px;max-height:230px;overflow-y:auto;z-index:30;box-shadow:0 10px 24px rgba(0,0,0,0.12);display:none}.autocomplete-wrap.open .autocomplete-list{display:block}.ac-item{padding:12px 14px;font-size:15px;font-weight:600;border-top:1px solid #e2e8f0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;text-transform:uppercase}.ac-item:first-child{border-top:none}.ac-item:active,.ac-item.active{background:#f0fdfa}.ac-item.ac-new{background:#f0fdfa;color:#0f766e}.ac-tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:#ccfbf1;color:#0f766e;flex-shrink:0}.ac-hint{font-size:12px;color:var(--muted);margin-top:5px}.primary-btn{width:100%;margin-top:12px;padding:13px;border:none;border-radius:12px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(135deg,#042f2e 0%,#065f46 55%,#0f766e 100%);cursor:pointer;box-shadow:0 4px 12px rgba(4,47,46,0.26)}.primary-btn.plus,.primary-btn.minus{background:linear-gradient(135deg,#042f2e 0%,#065f46 55%,#0f766e 100%)}.primary-btn:active{opacity:0.92;transform:scale(0.99)}.account-row{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-bottom:1px solid #e2e8f0;font-size:15px;font-weight:600;text-transform:uppercase;cursor:pointer;gap:8px}.account-row:last-child{border-bottom:none}.account-row:active{background:#ecfdf5}.account-row .arrow{color:var(--muted);font-size:14px;font-weight:700}.accounts-list-box{margin-top:12px;border:1px solid var(--border);border-radius:12px;max-height:400px;overflow-y:auto;background:#fff}.ledger-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.ledger-title{font-size:18px;font-weight:800;text-transform:uppercase;word-break:break-word}.small-btn{background:#ccfbf1;color:var(--acct);border:none;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0}.ledger-summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}.ledger-stat{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:10px 8px;text-align:center}.ledger-stat span{display:block;font-size:11px;color:var(--muted);font-weight:700}.ledger-stat strong{display:block;font-size:15px;margin-top:3px;font-variant-numeric:tabular-nums}.ledger-stat.inc strong{color:var(--plus)}.ledger-stat.exp strong{color:var(--minus)}.ledger-sheet{border:1.5px solid #374151;border-radius:8px;overflow:hidden;background:#fff;font-size:13px}.ledger-top-head{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid #374151;font-weight:800;text-align:center;font-size:12px}.ledger-top-head .inc-h{background:var(--plus-bg);color:var(--plus);padding:7px 6px;border-right:1.5px solid #374151}.ledger-top-head .exp-h{background:var(--minus-bg);color:var(--minus);padding:7px 6px}.ledger-sub-head{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid #374151;background:#f1f5f9;font-weight:700;font-size:11px;color:#334155}.ledger-sub-cell{display:grid;grid-template-columns:1fr 1fr;border-right:1.5px solid #374151}.ledger-sub-cell:last-child{border-right:none}.ledger-sub-cell div{padding:6px 8px}.ledger-sub-cell div:first-child{border-right:1px solid #cbd5e1}.ledger-sub-cell div:last-child{text-align:right}.ledger-cols{display:grid;grid-template-columns:1fr 1fr}.ledger-col{border-right:1.5px solid #374151}.ledger-col:last-child{border-right:none}.ledger-cell-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e2e8f0;min-height:30px;align-items:center}.ledger-cell-row:last-child{border-bottom:none}.ledger-cell-row .dt{padding:6px 7px;font-size:12px;color:#334155;border-right:1px solid #e2e8f0;white-space:nowrap}.ledger-cell-row .amt{padding:6px 8px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.ledger-cell-row .amt.inc{color:var(--plus)}.ledger-cell-row .amt.exp{color:var(--minus)}.ledger-totals-row{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid #374151;background:#f8fafc;font-weight:800}.ledger-tot-cell{display:grid;grid-template-columns:1fr 1fr;border-right:1.5px solid #374151}.ledger-tot-cell:last-child{border-right:none}.ledger-tot-cell div{padding:7px 8px}.ledger-tot-cell div:first-child{font-size:11px;color:#475569;border-right:1px solid #cbd5e1}.ledger-tot-cell div:last-child{text-align:right;font-variant-numeric:tabular-nums}.ledger-diff-box{margin-top:12px;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:13px}.ledger-diff-line{display:flex;justify-content:space-between;padding:3px 0;font-weight:600}.ledger-diff-line.net{border-top:1px solid var(--border);margin-top:4px;padding-top:6px;font-weight:800;font-size:14px}.share-fab-wrap{display:flex;justify-content:flex-end;margin-top:14px}.share-wa-btn{background:#16a34a;color:#fff;border:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(22,163,74,0.28);display:inline-flex;align-items:center;gap:8px}.share-wa-btn:active{transform:scale(0.97)}.date-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.date-bar button{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:16px;font-weight:700;cursor:pointer}.date-bar input[type="date"]{flex:1;padding:9px 12px;font-size:15px;text-align:center}.rojmel-sheet{background:#fff;border:1.5px solid #374151;border-radius:8px;overflow:hidden;font-size:13px}.rojmel-top{display:grid;grid-template-columns:2fr 1fr 1fr;border-bottom:1.5px solid #374151;font-weight:700;text-align:center}.rojmel-top div{padding:8px 6px;border-right:1px solid #9ca3af}.rojmel-top div:last-child{border-right:none}.rojmel-top .title{background:var(--rojmel-header)}.rojmel-top .datelbl{background:var(--rojmel-header)}.rojmel-top .dateval{background:var(--rojmel-date);color:#fff}.rojmel-grid{display:grid;grid-template-columns:1fr 1fr}.rojmel-col{border-right:1.5px solid #374151}.rojmel-col:last-child{border-right:none}.rojmel-row{display:grid;grid-template-columns:82px 1fr;border-bottom:1px solid #d1d5db;min-height:30px;align-items:center}.rojmel-row .amt{padding:5px 6px;text-align:right;border-right:1px solid #d1d5db;font-variant-numeric:tabular-nums;font-weight:600}.rojmel-row .name{padding:5px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:uppercase}.silak-row{color:#dc2626;font-weight:700}.rojmel-totals{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid #374151;background:#d1d5db;font-weight:700}.rojmel-totals .tot-cell{display:grid;grid-template-columns:82px 1fr;border-right:1.5px solid #374151}.rojmel-totals .tot-cell:last-child{border-right:none}.rojmel-totals .amt{padding:7px 6px;text-align:right;border-right:1px solid #9ca3af}.rojmel-totals .lbl{padding:7px 6px;color:#374151}.rojmel-balance{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid #374151;font-weight:800}.rojmel-balance .bal-box{display:grid;grid-template-columns:82px 1fr;background:var(--rojmel-bal);color:#115e59}.rojmel-balance .amt{padding:7px 6px;text-align:right;border-right:1px solid #d1d5db}.rojmel-balance .lbl{padding:7px 6px;text-align:center}.status-msg{margin-top:12px;font-size:13px;text-align:center;color:var(--muted)}.sync-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px;background:#f59e0b}.sync-dot.ok{background:#22c55e}.rojmel-row.editable,.ledger-cell-row.editable{cursor:pointer}.rojmel-row.editable:active,.ledger-cell-row.editable:active{background:#f1f5f9}.edit-hint{text-align:center;font-size:12px;color:var(--muted);margin-top:8px}.type-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.type-toggle button{padding:10px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-size:14px;font-weight:700;cursor:pointer;color:var(--muted)}.type-toggle button.active-plus{background:var(--plus-bg);color:var(--plus);border-color:#6ee7b7}.type-toggle button.active-minus{background:var(--minus-bg);color:var(--minus);border-color:#fca5a5}.danger-btn{width:100%;margin-top:10px;padding:13px;border:1.5px solid #fca5a5;border-radius:14px;font-size:15px;font-weight:700;color:var(--minus);background:var(--minus-bg);cursor:pointer}.header-left{display:flex;align-items:center;min-width:0;flex:1;margin-right:8px}.book-switcher-btn{background:transparent;border:none;color:#fff;padding:4px 6px 4px 0;display:inline-flex;align-items:center;gap:6px;font-size:19px;font-weight:700;letter-spacing:0.2px;cursor:pointer;max-width:100%;text-align:left}.book-switcher-btn span#activeBookName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.book-switcher-btn .caret{font-size:13px;opacity:0.85;flex-shrink:0}.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;padding:16px}.modal-overlay.open{display:flex}.books-modal{background:#ffffff;border-radius:14px;width:100%;max-width:400px;max-height:82dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,0.28);padding:16px}.books-modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.books-modal-title{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;color:#111827}.books-modal-title svg{width:22px;height:22px;color:#0d9488;flex-shrink:0}.books-edit-btn{background:#ccfbf1;color:#0f766e;border:none;border-radius:8px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}.books-edit-btn.done{background:#ccfbf1;color:#0f766e}.books-search-wrap{position:relative;margin-bottom:8px}.books-search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#0d9488;pointer-events:none}.books-search-input{width:100%;border:1.5px solid #cbd5e1;border-radius:8px;padding:9px 12px 9px 36px;font-size:15px;outline:none;color:#111827;margin:0}.books-search-input:focus{border-color:#0d9488}.books-list{overflow-y:auto;flex:1;min-height:120px;max-height:44dvh;margin:4px 0 12px 0}.book-row{display:flex;align-items:center;justify-content:space-between;padding:13px 10px;border-bottom:1px solid #e5e7eb;font-size:16px;color:#111827;cursor:pointer;gap:8px}.book-row:last-child{border-bottom:none}.book-row.active{background:#f0fdfa;font-weight:700;color:#065f46;border-radius:8px;border-bottom-color:transparent;margin:2px 0}.book-row-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.book-row-meta{font-size:12px;color:#64748b;font-weight:500;flex-shrink:0}.book-row-check{color:#0d9488;font-weight:800;font-size:16px;flex-shrink:0}.book-row-actions{display:flex;gap:6px;flex-shrink:0}.book-mini-btn{border:none;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer}.book-mini-btn.rename{background:#ccfbf1;color:#0f766e}.book-mini-btn.del{background:#fee2e2;color:#b91c1c}.books-add-form{display:none;gap:8px;margin-bottom:10px;align-items:center}.books-add-form.open{display:flex}.books-add-form input{flex:1;margin:0;padding:10px 12px;border:1.5px solid #0d9488;border-radius:8px;font-size:15px}.books-add-form button{border:none;border-radius:8px;padding:10px 12px;font-size:14px;font-weight:700;cursor:pointer;flex-shrink:0}.books-add-form .save-acc-btn{background:#0d9488;color:#fff}.books-add-form .cancel-acc-btn{background:#e2e8f0;color:#334155}.books-add-btn{width:100%;background:#065f46;color:#ffffff;border:none;border-radius:6px;padding:13px;font-size:16px;font-weight:600;cursor:pointer}.books-add-btn:active{background:#042f2e}.books-empty{text-align:center;color:#64748b;padding:24px 8px;font-size:14px}.done-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,0.28);backdrop-filter:blur(2px);z-index:2000;opacity:0;pointer-events:none;transition:opacity 0.18s ease}
 .done-overlay.show{opacity:1}
 .done-card{background:#fff;border-radius:20px;padding:24px 30px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 16px 40px rgba(0,0,0,0.22);transform:scale(0.8);transition:transform 0.22s cubic-bezier(0.2,1.2,0.4,1)}
 .done-overlay.show .done-card{transform:scale(1)}
 .done-circle{width:64px;height:64px;border-radius:50%;background:#059669;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(22,163,74,0.35)}
 .done-circle svg{width:36px;height:36px;stroke:#fff;stroke-width:3.6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:48;stroke-dashoffset:48}
 .done-overlay.show .done-circle svg{animation:doneTick 0.32s 0.06s ease forwards}
-.done-text{font-size:17px;font-weight:700;color:#0f172a;letter-spacing:0.2px}
+.done-text{font-size:17px;font-weight:700;color:#042f2e;letter-spacing:0.2px}
 @keyframes doneTick{to{stroke-dashoffset:0}}
 #entryScreen .card{padding:12px 14px;border-radius:16px}
 .entry-top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
@@ -27,26 +27,26 @@ body.kb-open #entryScreen label{margin-top:6px;margin-bottom:2px}
 body.kb-open #entryScreen input{padding:8px 10px;font-size:15px}
 body.kb-open #entryScreen .primary-btn{margin-top:8px;padding:11px;font-size:15px}
 body.kb-open #entryScreen .autocomplete-list{max-height:130px}
-.voice-home-btn{width:100%;margin-top:12px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 55%,#2563eb 100%);color:#fff;border:none;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;text-align:left;box-shadow:0 6px 16px rgba(15,23,42,0.22);transition:transform 0.08s ease}
+.voice-home-btn{width:100%;margin-top:12px;background:linear-gradient(135deg,#042f2e 0%,#065f46 55%,#0d9488 100%);color:#fff;border:none;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;text-align:left;box-shadow:0 6px 16px rgba(4,47,46,0.26);transition:transform 0.08s ease}
 .voice-home-btn:active{transform:scale(0.98)}
 .voice-home-btn .mic-icon{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,0.16);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .voice-home-btn .mic-icon svg{width:24px;height:24px;fill:#fff}
 .voice-home-btn .label{font-size:17px;font-weight:700}
 .voice-home-btn .sub{font-size:12px;opacity:0.86;margin-top:2px}
-.entry-mic-btn{background:#eff6ff;color:#1d4ed8;border:1.5px solid #bfdbfe;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
-.entry-mic-btn:active{background:#dbeafe}
+.entry-mic-btn{background:#f0fdfa;color:#0f766e;border:1.5px solid #99f6e4;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.entry-mic-btn:active{background:#ccfbf1}
 .entry-mic-btn svg{width:14px;height:14px;fill:currentColor}
 .voice-overlay{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;background:rgba(15,23,42,0.58);backdrop-filter:blur(4px);z-index:2100;padding:12px}
 .voice-overlay.show{display:flex;animation:voiceFade .16s ease-out}
 @keyframes voiceFade{from{opacity:0}to{opacity:1}}
 @keyframes voiceSlideUp{from{transform:translateY(28px);opacity:.85}to{transform:translateY(0);opacity:1}}
-.voice-card{background:#0f172a;color:#f8fafc;border:1px solid rgba(148,163,184,0.2);border-radius:26px;padding:20px 18px 18px 18px;width:100%;max-width:410px;text-align:center;box-shadow:0 22px 54px rgba(0,0,0,0.45);animation:voiceSlideUp .2s ease-out}
+.voice-card{background:#042f2e;color:#f8fafc;border:1px solid rgba(148,163,184,0.2);border-radius:26px;padding:20px 18px 18px 18px;width:100%;max-width:410px;text-align:center;box-shadow:0 22px 54px rgba(0,0,0,0.45);animation:voiceSlideUp .2s ease-out}
 .voice-handle{width:38px;height:4px;border-radius:99px;background:rgba(148,163,184,0.35);margin:0 auto 14px auto}
 .voice-orb-wrap{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 12px auto}
 .voice-eq{display:flex;align-items:center;gap:4px;height:34px;min-width:34px;justify-content:center}
-.voice-eq span{width:4px;height:10px;border-radius:99px;background:#38bdf8;transition:height .09s ease,opacity .15s ease;opacity:.85}
+.voice-eq span{width:4px;height:10px;border-radius:99px;background:#2dd4bf;transition:height .09s ease,opacity .15s ease;opacity:.85}
 .voice-card.error .voice-eq{display:none}
-.voice-pulse{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#0ea5e9);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(56,189,248,0.5);animation:voicePulse 1.3s infinite;flex-shrink:0}
+.voice-pulse{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#0d9488,#14b8a6);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(56,189,248,0.5);animation:voicePulse 1.3s infinite;flex-shrink:0}
 .voice-pulse svg{width:28px;height:28px;fill:#fff}
 @keyframes voicePulse{0%{box-shadow:0 0 0 0 rgba(56,189,248,0.5)}70%{box-shadow:0 0 0 18px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
 .voice-title{font-size:18px;font-weight:800;color:#f8fafc;margin-bottom:3px}
@@ -59,19 +59,19 @@ body.kb-open #entryScreen .autocomplete-list{max-height:130px}
 .voice-preview.out .vp-pill{background:#dc2626}
 .voice-actions{display:flex;gap:10px;margin-top:4px}
 .voice-cancel-btn{flex:1;background:rgba(148,163,184,0.18);color:#e2e8f0;border:1px solid rgba(148,163,184,0.22);border-radius:13px;padding:12px 14px;font-size:14px;font-weight:700;cursor:pointer}
-.voice-done-btn{flex:1.25;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;border:none;border-radius:13px;padding:12px 14px;font-size:14px;font-weight:800;cursor:pointer}
+.voice-done-btn{flex:1.25;background:linear-gradient(135deg,#0d9488,#14b8a6);color:#fff;border:none;border-radius:13px;padding:12px 14px;font-size:14px;font-weight:800;cursor:pointer}
 .voice-card.error .voice-done-btn{display:none}
 .voice-card.error .voice-pulse{background:#dc2626;animation:none;box-shadow:none}
 .voice-card.error .voice-heard{background:rgba(127,29,29,0.22);border-color:rgba(248,113,113,0.35);color:#fecaca;font-size:14px}
-.voice-apk-btn{display:none;margin-bottom:10px;width:100%;padding:11px 14px;border:none;border-radius:12px;background:#2563eb;color:#fff;font-size:14px;font-weight:700;text-decoration:none;text-align:center}
+.voice-apk-btn{display:none;margin-bottom:10px;width:100%;padding:11px 14px;border:none;border-radius:12px;background:#0d9488;color:#fff;font-size:14px;font-weight:700;text-decoration:none;text-align:center}
 .voice-apk-btn.show{display:block}
 .voice-lang-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px}
 .voice-lang-btn{background:rgba(148,163,184,0.16);color:#cbd5e1;border:1px solid rgba(148,163,184,0.28);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer}
-.voice-lang-btn.active{background:#2563eb;border-color:#60a5fa;color:#fff}
+.voice-lang-btn.active{background:#0d9488;border-color:#5eead4;color:#fff}
 .voice-alts{display:none;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}
 .voice-alts.show{display:flex}
 .voice-alt-chip{background:rgba(51,65,85,0.9);color:#e2e8f0;border:1px solid rgba(148,163,184,0.3);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.voice-alt-chip:active{background:#2563eb;border-color:#60a5fa}
+.voice-alt-chip:active{background:#0d9488;border-color:#5eead4}
 .voice-card.confirm .voice-pulse{background:#059669;animation:none;box-shadow:none}
 .voice-card.confirm .voice-eq{display:none}
 .voice-preview.confirm-mode{cursor:pointer;border-width:1.5px}
@@ -80,13 +80,129 @@ body.kb-open #entryScreen .autocomplete-list{max-height:130px}
 .voice-confirm-hint{display:none;font-size:11.5px;color:#94a3b8;margin-top:-6px;margin-bottom:10px}
 .voice-card.confirm .voice-confirm-hint{display:block}
 .voice-save-btn{display:none;flex:1.35;background:linear-gradient(135deg,#059669,#10b981);color:#fff;border:none;border-radius:13px;padding:12px 14px;font-size:14px;font-weight:800;cursor:pointer}
-.voice-edit-btn{display:none;flex:0.85;background:rgba(59,130,246,0.22);color:#bfdbfe;border:1px solid rgba(96,165,250,0.4);border-radius:13px;padding:12px 10px;font-size:14px;font-weight:700;cursor:pointer}
-.voice-retry-btn{display:none;flex:1;background:rgba(37,99,235,0.28);color:#e0f2fe;border:1px solid rgba(96,165,250,0.45);border-radius:13px;padding:12px 10px;font-size:14px;font-weight:700;cursor:pointer}
+.voice-edit-btn{display:none;flex:0.85;background:rgba(59,130,246,0.22);color:#99f6e4;border:1px solid rgba(96,165,250,0.4);border-radius:13px;padding:12px 10px;font-size:14px;font-weight:700;cursor:pointer}
+.voice-retry-btn{display:none;flex:1;background:rgba(37,99,235,0.28);color:#ccfbf1;border:1px solid rgba(96,165,250,0.45);border-radius:13px;padding:12px 10px;font-size:14px;font-weight:700;cursor:pointer}
 .voice-card.confirm .voice-done-btn{display:none}
 .voice-card.confirm .voice-save-btn,.voice-card.confirm .voice-edit-btn{display:block}
 .voice-card.error .voice-retry-btn{display:block}
-</style></head><body><header><div class="header-left"><button class="book-switcher-btn" id="bookSwitcherBtn" type="button" onclick="openBooksModal()"><span id="activeBookName">Cash Book</span><span class="caret">&#9662;</span></button></div><div class="header-actions"><button class="icon-btn" id="backBtn" style="display:none" onclick="goBackInApp()">Back</button><button class="icon-btn" onclick="openScreen('settingsScreen')">Setup</button></div></header><main><!-- HOME SCREEN --><section id="homeScreen" class="screen active"><div class="summary-strip"><div class="summary-item"><span>AAJ KI SILAK</span><strong id="homeSilak">0.0</strong></div><div class="summary-item bal"><span>AAJ KA BALANCE</span><strong id="homeBalance">0.0</strong></div></div><div class="home-buttons"><button class="big-btn btn-plus" onclick="openEntry('+')"><div class="symbol">+</div><div><div class="label">CASH IN (+)</div><div class="sub">Cash aaya / Cash In entry</div></div></button><button class="big-btn btn-minus" onclick="openEntry('-')"><div class="symbol">&minus;</div><div><div class="label">CASH OUT (&minus;)</div><div class="sub">Payment / Cash Out entry</div></div></button><button class="big-btn btn-view" onclick="openView()"><div class="symbol">&#128202;</div><div><div class="label">EXPENSES VIEW</div><div class="sub">Day by Day Rojmel &amp; Silak</div></div></button><button class="big-btn btn-acct" onclick="openAccounts()"><div class="symbol">&#128210;</div><div><div class="label">ACCOUNT</div><div class="sub">Search Account &amp; Ledger (Income / Expense)</div></div></button><button class="voice-home-btn" type="button" onclick="startVoiceEntry('home')"><div class="mic-icon"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></div><div><div class="label">VOICE ENTRY (MIC)</div><div class="sub">Bolo: "cash in Nilesh 1000" ya "cash out 1000 Nilesh"</div></div></button></div><div class="status-msg" id="syncStatus"></div></section><!-- ENTRY SCREEN --><section id="entryScreen" class="screen"><div class="card"><div class="entry-top-row"><span class="badge" id="entryBadge">CASH IN (+)</span><button type="button" class="entry-mic-btn" onclick="startVoiceEntry('entry')"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg>Speak</button></div><div class="type-toggle" id="editTypeToggle" style="display:none"><button type="button" id="togglePlusBtn" onclick="setEditType('+')">CASH IN (+)</button><button type="button" id="toggleMinusBtn" onclick="setEditType('-')">CASH OUT (-)</button></div><div class="entry-date-row"><label for="entryDate">Date</label><input type="date" id="entryDate"></div><label for="entryAmount">1. Amount</label><input type="number" id="entryAmount" inputmode="decimal" placeholder="0.00" step="any"><label for="entryName">2. Party / Account Name</label><div class="autocomplete-wrap" id="acWrap"><input type="text" id="entryName" placeholder="Type name e.g. SANJAY" autocomplete="off" style="text-transform:uppercase"><div class="autocomplete-list" id="acList"></div></div><div class="ac-hint">Purane accounts A to Z list me aayenge. Naya naam likhne par alag account ban jayega.</div><button class="primary-btn" id="saveBtn" onclick="saveEntry()">Done / Save Entry</button><button class="danger-btn" id="deleteBtn" style="display:none" onclick="deleteEditingEntry()">Delete Entry</button><div class="status-msg" id="entryStatus"></div></div></section><!-- ACCOUNTS SEARCH SCREEN --><section id="accountsScreen" class="screen"><div class="card"><h3 style="margin-top:0;margin-bottom:8px">Account Search</h3><input type="text" id="accountSearch" placeholder="Account naam likhein..." oninput="renderAccountsList()" style="text-transform:uppercase"><div class="accounts-list-box" id="accountsListBox"></div><div class="status-msg" id="accountsCountMsg"></div></div></section><!-- ACCOUNT LEDGER SCREEN --><section id="ledgerScreen" class="screen"><div class="card"><div class="ledger-header"><div class="ledger-title" id="ledgerAccountTitle">ACCOUNT</div><button class="small-btn" onclick="openAccounts()">All Accounts</button></div><div class="ledger-sheet"><div class="ledger-top-head"><div class="inc-h">INCOME (+)</div><div class="exp-h">EXPENSE (&minus;)</div></div><div class="ledger-sub-head"><div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div><div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div></div><div class="ledger-cols"><div class="ledger-col" id="ledgerIncCol"></div><div class="ledger-col" id="ledgerExpCol"></div></div><div class="ledger-totals-row"><div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalInc" style="color:var(--plus)">0.0</div></div><div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalExp" style="color:var(--minus)">0.0</div></div></div></div><div class="edit-hint">Kisi bhi entry par tap karke Edit ya Delete karein</div><div class="ledger-diff-box"><div class="ledger-diff-line"><span>Total Income (+)</span><span id="ledgerSumInc" style="color:var(--plus)">0.0</span></div><div class="ledger-diff-line"><span>Total Expense (&minus;)</span><span id="ledgerSumExp" style="color:var(--minus)">0.0</span></div><div class="ledger-diff-line net"><span>Balance / Difference</span><span id="ledgerNetBal">0.0</span></div></div><div class="share-fab-wrap"><button class="share-wa-btn" onclick="shareLedgerWhatsApp()">&#128228; WhatsApp Share</button></div></div></section><!-- EXPENSES VIEW SCREEN --><section id="viewScreen" class="screen"><div class="date-bar"><button onclick="shiftDate(-1)">&lt;</button><input type="date" id="viewDate" onchange="renderRojmel()"><button onclick="shiftDate(1)">&gt;</button></div><div class="rojmel-sheet"><div class="rojmel-top"><div class="title">ROJMEL</div><div class="datelbl">DATE</div><div class="dateval" id="rojmelDateLabel">--/--/--</div></div><div class="rojmel-grid"><div class="rojmel-col" id="plusCol"></div><div class="rojmel-col" id="minusCol"></div></div><div class="rojmel-totals"><div class="tot-cell"><div class="amt" id="totalPlus">0.0</div><div class="lbl">TOTAL +</div></div><div class="tot-cell"><div class="amt" id="totalMinus">0.0</div><div class="lbl">TOTAL &minus;</div></div></div><div class="rojmel-balance"><div></div><div class="bal-box"><div class="amt" id="closingBalance">0.0</div><div class="lbl">BALANCE</div></div></div></div><div class="edit-hint">Kisi bhi entry par double tap karke Edit ya Delete karein</div><div class="status-msg" id="viewStatus"></div></section><!-- SETUP SCREEN --><section id="settingsScreen" class="screen"><div class="card"><h3 style="margin-top:0">Setup (<span id="settingsBookLabel">Cash Book</span>)</h3><label for="scriptUrlInput">Apps Script Web App URL</label><input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec"><label for="openingSilakInput">Starting Opening Silak (Optional)</label><input type="number" id="openingSilakInput" inputmode="decimal" placeholder="0" step="any"><button class="primary-btn" onclick="saveSettings()">Save Setup</button><button class="primary-btn" style="background:#475569;margin-top:10px" onclick="syncFromSheet()">Refresh from Google Sheet</button><div class="status-msg" id="settingsStatus"></div></div></section></main><!-- ACCOUNTS (BOOKS) SWITCHER MODAL --><div class="modal-overlay" id="booksModalOverlay" onclick="if (event.target === this) closeBooksModal()"><div class="books-modal" role="dialog" aria-modal="true" aria-labelledby="booksModalTitle"><div class="books-modal-head"><div class="books-modal-title" id="booksModalTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v1a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9"/><path d="M5 12v8h14v-8"/><path d="M9 20v-4h6v4"/></svg><span>Accounts</span></div><button type="button" class="books-edit-btn" id="booksEditToggleBtn" onclick="toggleBooksEditMode()">&#9998; Edit</button></div><div class="books-search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" class="books-search-input" id="booksSearchInput" placeholder="Search account..." oninput="renderBooksList()"></div><div class="books-list" id="booksList"></div><div class="books-add-form" id="booksInlineForm"><input type="text" id="booksInlineInput" placeholder="Account name..." maxlength="40"><button type="button" class="save-acc-btn" onclick="submitBookInlineForm()">Save</button><button type="button" class="cancel-acc-btn" onclick="cancelBookInlineForm()">Cancel</button></div><button type="button" class="books-add-btn" id="booksAddBtn" onclick="showAddBookForm()">Add Account</button></div></div>
-<div class="done-overlay" id="doneOverlay" aria-live="polite"><div class="done-card"><div class="done-circle"><svg viewBox="0 0 36 36"><path d="M8 19l6.5 6.5L28 11"/></svg></div><div class="done-text" id="doneOverlayText">Done!</div></div></div><div class="voice-overlay" id="voiceOverlay" aria-live="polite"><div class="voice-card"><div class="voice-handle"></div><div class="voice-lang-row"><button type="button" class="voice-lang-btn active" id="vLangHi" onclick="setVoiceLang('hi-IN', true)">हिंदी / Hinglish</button><button type="button" class="voice-lang-btn" id="vLangEn" onclick="setVoiceLang('en-IN', true)">English (IN)</button></div><div class="voice-orb-wrap"><div class="voice-eq" id="voiceEqL"><span></span><span></span><span></span></div><div class="voice-pulse" onclick="retryVoiceFromConfirm()" title="Dubara Bolo"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></div><div class="voice-eq" id="voiceEqR"><span></span><span></span><span></span></div></div><div class="voice-title" id="voiceTitle">Sun raha hu...</div><div class="voice-sub" id="voiceSub">Bolo: "5000 cash in Ramesh" ya "500 petrol kharch"</div><div class="voice-heard" id="voiceHeard">Boliye...</div><div class="voice-preview" id="voicePreview" onclick="toggleVoicePendingType()"><span class="vp-pill" id="vpType">CASH IN</span><span id="vpAmt">₹0</span><span id="vpName">Party</span><span class="vp-match" id="vpMatch"></span></div><div class="voice-confirm-hint" id="voiceConfirmHint">Sahi hai to Save dabayein (ya green/red badge tap karke IN/OUT badlein)</div><div class="voice-alts" id="voiceAlts"></div><a class="voice-apk-btn" id="voiceApkBtn" href="https://ritakanjani-commits.github.io/rojmel/Rojmel.apk">Naya APK Download Karein</a><div class="voice-actions"><button type="button" class="voice-cancel-btn" id="voiceCloseBtn" onclick="stopVoiceEntry()">Cancel</button><button type="button" class="voice-retry-btn" id="voiceRetryBtn" onclick="retryVoiceFromConfirm()">Dubara Bolo</button><button type="button" class="voice-edit-btn" id="voiceEditBtn" onclick="editVoicePending()">Edit</button><button type="button" class="voice-save-btn" id="voiceSaveBtn" onclick="confirmVoicePendingSave()">Save</button><button type="button" class="voice-done-btn" id="voiceDoneBtn" onclick="finishVoiceEntry()">Stop &amp; Done</button></div></div></div><script>
+
+/* === Batch 1 & 2 Redesign: Deep Forest Emerald / Teal / Gold === */
+:root{--gold:#f59e0b;--gold-light:#fbbf24;--gold-bg:#fffbeb;--brand:#065f46;--brand-dark:#042f2e;--brand-accent:#0d9488;--acct:#0f766e;--acct-bg:#f0fdfa;--plus:#059669;--plus-bg:#ecfdf5;--minus:#dc2626;--minus-bg:#fef2f2}
+header{background:linear-gradient(135deg,#042f2e 0%,#065f46 58%,#0d9488 100%);padding:10px 14px}
+.header-brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#f59e0b 0%,#fbbf24 100%);color:#042f2e;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.22)}
+.brand-mark svg{width:19px;height:19px;display:block}
+.hero-card{background:linear-gradient(145deg,#042f2e 0%,#065f46 60%,#0f766e 100%);color:#fff;border-radius:20px;padding:16px 16px 14px;margin-bottom:12px;box-shadow:0 10px 26px rgba(4,47,46,0.26);border:1px solid rgba(251,191,36,0.24)}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.hero-label{font-size:11px;font-weight:700;letter-spacing:0.8px;color:#ccfbf1;text-transform:uppercase}
+.hero-pill{font-size:10px;font-weight:800;letter-spacing:0.6px;padding:3px 9px;border-radius:999px;text-transform:uppercase;background:rgba(251,191,36,0.2);color:#fde68a;border:1px solid rgba(251,191,36,0.45)}
+.hero-pill.plus{background:rgba(16,185,129,0.22);color:#a7f3d0;border-color:rgba(16,185,129,0.55)}
+.hero-pill.minus{background:rgba(248,113,113,0.22);color:#fecaca;border-color:rgba(248,113,113,0.55)}
+.hero-pill.balanced{background:rgba(251,191,36,0.22);color:#fde68a;border-color:rgba(251,191,36,0.5)}
+.hero-balance{font-size:32px;font-weight:800;letter-spacing:-0.4px;line-height:1.15;margin:2px 0 12px;color:#fbbf24;word-break:break-word}
+.hero-balance.is-plus{color:#6ee7b7}
+.hero-balance.is-minus{color:#fca5a5}
+.hero-balance.is-balanced{color:#fde68a}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.14)}
+.hero-stat{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hero-stat span{font-size:10px;font-weight:600;color:#99f6e4;letter-spacing:0.3px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-stat strong{font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-stat strong.in-val{color:#6ee7b7}
+.hero-stat strong.out-val{color:#fca5a5}
+.pending-sync-pill{display:none;align-items:center;justify-content:center;gap:6px;width:100%;margin:0 0 10px;padding:8px 12px;border-radius:999px;border:1px solid #f59e0b;background:#fffbeb;color:#92400e;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(245,158,11,0.18)}
+.pending-sync-pill.show{display:flex}
+.pending-dot{width:8px;height:8px;border-radius:50%;background:#f59e0b;flex-shrink:0}
+main{padding:12px 14px}
+.home-buttons{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:flex-start}
+.home-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile-btn{border-radius:16px;padding:14px 12px;border:1.5px solid transparent;display:flex;flex-direction:column;align-items:flex-start;gap:8px;cursor:pointer;text-align:left;transition:transform 0.08s ease;box-shadow:0 3px 10px rgba(4,47,46,0.08)}
+.tile-btn:active{transform:scale(0.98)}
+.tile-btn.btn-plus{background:linear-gradient(180deg,#ecfdf5 0%,#d1fae5 100%);color:#065f46;border-color:#6ee7b7}
+.tile-btn.btn-minus{background:linear-gradient(180deg,#fef2f2 0%,#fee2e2 100%);color:#991b1b;border-color:#fca5a5}
+.tile-icon{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff}
+.tile-btn.btn-plus .tile-icon{background:#059669}
+.tile-btn.btn-minus .tile-icon{background:#dc2626}
+.tile-icon svg{width:20px;height:20px;display:block}
+.tile-btn .label{font-size:15px;font-weight:800;letter-spacing:0.2px}
+.tile-btn .sub{font-size:11.5px;opacity:0.85;line-height:1.25}
+.big-btn{padding:13px 14px;border-radius:16px;gap:12px}
+.big-btn .symbol{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.big-btn .symbol svg{width:21px;height:21px;display:block}
+.btn-view{background:#fff;color:#065f46;border:1.5px solid #99f6e4}
+.btn-view .symbol{background:#ccfbf1;color:#0f766e}
+.btn-acct{background:#fff;color:#0f766e;border:1.5px solid #b6d7d2}
+.btn-acct .symbol{background:#ecfdf5;color:#065f46}
+.voice-home-btn{margin-top:2px;background:linear-gradient(135deg,#042f2e 0%,#065f46 58%,#b45309 100%);border:1px solid rgba(251,191,36,0.45);padding:13px 15px;box-shadow:0 8px 18px rgba(4,47,46,0.28)}
+.voice-home-btn .mic-icon{background:linear-gradient(135deg,#f59e0b 0%,#fbbf24 100%);color:#042f2e}
+.voice-home-btn .mic-icon svg{fill:#042f2e}
+/* Inline autocomplete so Done/Save stays visible */
+.autocomplete-wrap{position:relative}
+.autocomplete-list{position:static;top:auto;left:auto;right:auto;border-top:1.5px solid var(--brand-accent);border-radius:10px;max-height:165px;margin-top:6px;box-shadow:0 4px 12px rgba(4,47,46,0.08)}
+/* Accounts list balance badge */
+.account-row{gap:8px}
+.acct-main{display:flex;flex-direction:column;min-width:0;flex:1}
+.acct-name{font-weight:700;color:#042f2e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-meta{font-size:11px;color:var(--muted);font-weight:500}
+.acct-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.acct-bal-badge{font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:#fffbeb;color:#92400e;border:1px solid #fde68a;white-space:nowrap}
+.acct-bal-badge.plus{background:#ecfdf5;color:#065f46;border-color:#6ee7b7}
+.acct-bal-badge.minus{background:#fef2f2;color:#b91c1c;border-color:#fca5a5}
+/* Rojmel Today + Share bar */
+.date-bar{display:flex;gap:6px;align-items:center}
+.today-jump-btn{background:#065f46;color:#fff;border:none;border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.rojmel-actions-bar{display:flex;justify-content:center;margin-top:10px}
+.rojmel-share-btn{background:#059669;color:#fff;border:none;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;box-shadow:0 3px 10px rgba(5,150,105,0.25)}
+/* Settings backup buttons */
+.backup-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.backup-btn{background:#f0fdfa;color:#065f46;border:1.5px solid #5eead4;border-radius:12px;padding:11px 10px;font-size:13.5px;font-weight:700;cursor:pointer}
+.backup-btn:active{background:#ccfbf1}
+/* Voice English preview line */
+.voice-en-preview{display:none;margin-top:6px;font-size:12px;font-weight:700;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:4px 10px;text-align:center}
+.voice-en-preview.show{display:block}
+/* Narrow phones: +10px party column width in Rojmel */
+@media (max-width:440px){
+  .rojmel-row{grid-template-columns:72px 1fr}
+  .rojmel-row .amt{font-size:12px;padding:3px 4px}
+  .rojmel-row .name{font-size:11.5px;padding:3px 5px}
+  .rojmel-totals .tot-cell{grid-template-columns:72px 1fr}
+  .rojmel-balance .bal-box{grid-template-columns:72px 1fr}
+  .tot-cell .amt,.bal-box .amt{font-size:12px}
+}
+
+/* Fast Quick-Date Chips & Custom Calendar Picker */
+.entry-date-quick{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:7px;margin-top:6px;align-items:center}
+.qd-chip,.qd-cal-btn{height:38px;border-radius:10px;border:1.5px solid var(--border);background:#f8fafc;color:var(--text);font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 8px;white-space:nowrap;transition:all 0.12s ease}
+.qd-chip:active,.qd-cal-btn:active,.date-display-btn:active{transform:scale(0.97)}
+.qd-chip.active,.qd-cal-btn.active{background:linear-gradient(135deg,#042f2e 0%,#065f46 55%,#0f766e 100%);color:#fff;border-color:#065f46;box-shadow:0 2px 8px rgba(4,47,46,0.22)}
+.qd-cal-btn{background:#f0fdfa;border-color:#5eead4;color:#0f766e}
+.date-display-btn{flex:1;height:42px;border-radius:10px;border:1.5px solid #5eead4;background:#f0fdfa;color:#042f2e;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today-jump-btn.active{background:linear-gradient(135deg,#042f2e 0%,#065f46 55%,#0f766e 100%);color:#fff;border-color:#065f46}
+body.kb-open .entry-date-quick{margin-top:4px;gap:5px}
+body.kb-open .qd-chip,body.kb-open .qd-cal-btn{height:32px;font-size:12px}
+.cal-overlay{display:none;position:fixed;inset:0;background:rgba(4,47,46,0.52);backdrop-filter:blur(2px);z-index:1600;align-items:center;justify-content:center;padding:16px}
+.cal-overlay.open{display:flex}
+.cal-modal{background:#fff;border-radius:20px;width:100%;max-width:348px;padding:16px;box-shadow:0 20px 50px rgba(4,47,46,0.34);border:1px solid var(--border)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.cal-nav-btn{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--border);background:#f0fdfa;color:#065f46;font-size:20px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+.cal-nav-btn:active{background:#ccfbf1;transform:scale(0.95)}
+.cal-month-title{font-size:16px;font-weight:800;color:#042f2e;text-align:center;flex:1;letter-spacing:0.2px}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:6px;text-align:center;font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-day{position:relative;height:40px;border-radius:10px;border:1.5px solid transparent;background:transparent;color:#042f2e;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;padding:0}
+.cal-day:active{background:#ccfbf1}
+.cal-day.empty{pointer-events:none;background:transparent}
+.cal-day.today{border-color:#d97706;color:#92400e;font-weight:800;background:#fffbeb}
+.cal-day.selected{background:linear-gradient(135deg,#042f2e 0%,#065f46 55%,#0f766e 100%);color:#fff;border-color:#042f2e;font-weight:800;box-shadow:0 3px 10px rgba(4,47,46,0.28)}
+.cal-day.has-data::after{content:"";position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:#0d9488}
+.cal-day.selected.has-data::after{background:#fcd34d}
+.cal-foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0}
+.cal-foot button{height:38px;border-radius:10px;border:1.5px solid var(--border);background:#f8fafc;color:#042f2e;font-size:13px;font-weight:700;cursor:pointer}
+.cal-foot button.cal-today-btn{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}
+.cal-foot button.cal-close-btn{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
+.cal-legend{text-align:center;font-size:11px;color:#64748b;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px}
+.cal-legend-dot{width:6px;height:6px;border-radius:50%;background:#0d9488;display:inline-block}
+</style></head><body><header><div class="header-left header-brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 8h6"/><path d="M9 12h4"/><path d="M15 12l2 2 3-3"/></svg></div><button class="book-switcher-btn" id="bookSwitcherBtn" type="button" onclick="openBooksModal()"><span id="activeBookName">Cash Book</span><span class="caret">&#9662;</span></button></div><div class="header-actions"><button class="icon-btn" id="backBtn" style="display:none" onclick="goBackInApp()">Back</button><button class="icon-btn" onclick="openScreen('settingsScreen')">Setup</button></div></header><main><!-- HOME SCREEN --><section id="homeScreen" class="screen active"><button type="button" class="pending-sync-pill" id="pendingSyncPill" onclick="retryPendingSync()"><span class="pending-dot"></span><span id="pendingSyncText">Sync pending &bull; Tap to retry</span></button><div class="hero-card"><div class="hero-top"><span class="hero-label">Aaj Ka Balance</span><span class="hero-pill balanced" id="homeStatusPill">BALANCED</span></div><div class="hero-balance is-balanced" id="homeBalance">&#8377;0</div><div class="hero-stats"><div class="hero-stat"><span>Opening Silak</span><strong id="homeSilak">&#8377;0</strong></div><div class="hero-stat"><span>Today In</span><strong class="in-val" id="homeTodayIn">&#8377;0</strong></div><div class="hero-stat"><span>Today Out</span><strong class="out-val" id="homeTodayOut">&#8377;0</strong></div></div></div><div class="home-buttons"><div class="home-row-2"><button class="tile-btn btn-plus" onclick="openEntry('+')"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></div><div><div class="label">CASH IN (+)</div><div class="sub">Cash aaya entry</div></div></button><button class="tile-btn btn-minus" onclick="openEntry('-')"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></div><div><div class="label">CASH OUT (&minus;)</div><div class="sub">Payment / kharch</div></div></button></div><button class="big-btn btn-view" onclick="openView()"><div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h2M14 14h2M8 18h2M14 18h2"/></svg></div><div><div class="label">EXPENSES VIEW</div><div class="sub">Daily Rojmel &amp; Cash Book</div></div></button><button class="big-btn btn-acct" onclick="openAccounts()"><div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="label">ACCOUNT</div><div class="sub">Party Search &amp; Ledger Balance</div></div></button><button class="voice-home-btn" type="button" onclick="startVoiceEntry('home')"><div class="mic-icon"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></div><div><div class="label">VOICE ENTRY (HI &rarr; EN)</div><div class="sub">Hindi me bolo, English CAPS me save hoga</div></div></button></div><div class="status-msg" id="syncStatus"></div></section><!-- ENTRY SCREEN --><section id="entryScreen" class="screen"><div class="card"><div class="entry-top-row"><span class="badge" id="entryBadge">CASH IN (+)</span><button type="button" class="entry-mic-btn" onclick="startVoiceEntry('entry')"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg>Speak</button></div><div class="type-toggle" id="editTypeToggle" style="display:none"><button type="button" id="togglePlusBtn" onclick="setEditType('+')">CASH IN (+)</button><button type="button" id="toggleMinusBtn" onclick="setEditType('-')">CASH OUT (-)</button></div><div class="entry-date-quick"><input type="hidden" id="entryDate"><button type="button" class="qd-chip" id="entryQdToday" onclick="setEntryQuickDate(0)">Today</button><button type="button" class="qd-chip" id="entryQdYest" onclick="setEntryQuickDate(-1)">Yesterday</button><button type="button" class="qd-cal-btn" id="entryDateBtn" onclick="openCalendarModal('entryDate')"><span>&#128197;</span><span id="entryDateBtnLabel">--/--</span></button></div><label for="entryAmount">1. Amount</label><input type="number" id="entryAmount" inputmode="decimal" placeholder="0.00" step="any"><label for="entryName">2. Party / Account Name</label><div class="autocomplete-wrap" id="acWrap"><input type="text" id="entryName" placeholder="Type name e.g. SANJAY" autocomplete="off" style="text-transform:uppercase"><div class="autocomplete-list" id="acList"></div></div><div class="ac-hint">Purane accounts A to Z list me aayenge. Naya naam likhne par alag account ban jayega.</div><button class="primary-btn" id="saveBtn" onclick="saveEntry()">Done / Save Entry</button><button class="danger-btn" id="deleteBtn" style="display:none" onclick="deleteEditingEntry()">Delete Entry</button><div class="status-msg" id="entryStatus"></div></div></section><!-- ACCOUNTS SEARCH SCREEN --><section id="accountsScreen" class="screen"><div class="card"><h3 style="margin-top:0;margin-bottom:8px">Account Search</h3><input type="text" id="accountSearch" placeholder="Account naam likhein..." oninput="renderAccountsList()" style="text-transform:uppercase"><div class="accounts-list-box" id="accountsListBox"></div><div class="status-msg" id="accountsCountMsg"></div></div></section><!-- ACCOUNT LEDGER SCREEN --><section id="ledgerScreen" class="screen"><div class="card"><div class="ledger-header"><div class="ledger-title" id="ledgerAccountTitle">ACCOUNT</div><button class="small-btn" onclick="openAccounts()">All Accounts</button></div><div class="ledger-sheet"><div class="ledger-top-head"><div class="inc-h">INCOME (+)</div><div class="exp-h">EXPENSE (&minus;)</div></div><div class="ledger-sub-head"><div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div><div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div></div><div class="ledger-cols"><div class="ledger-col" id="ledgerIncCol"></div><div class="ledger-col" id="ledgerExpCol"></div></div><div class="ledger-totals-row"><div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalInc" style="color:var(--plus)">0.0</div></div><div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalExp" style="color:var(--minus)">0.0</div></div></div></div><div class="edit-hint">Kisi bhi entry par tap karke Edit ya Delete karein</div><div class="ledger-diff-box"><div class="ledger-diff-line"><span>Total Income (+)</span><span id="ledgerSumInc" style="color:var(--plus)">0.0</span></div><div class="ledger-diff-line"><span>Total Expense (&minus;)</span><span id="ledgerSumExp" style="color:var(--minus)">0.0</span></div><div class="ledger-diff-line net"><span>Balance / Difference</span><span id="ledgerNetBal">0.0</span></div></div><div class="share-fab-wrap"><button class="share-wa-btn" onclick="shareLedgerWhatsApp()">&#128228; WhatsApp Share</button></div></div></section><!-- EXPENSES VIEW SCREEN --><section id="viewScreen" class="screen"><div class="date-bar"><button onclick="shiftDate(-1)">&lt;</button><input type="hidden" id="viewDate"><button type="button" class="date-display-btn" id="viewDateBtn" onclick="openCalendarModal('viewDate')"><span>&#128197;</span><span id="viewDateBtnLabel">--/--/--</span></button><button type="button" class="today-jump-btn" onclick="jumpRojmelToday()">Today</button><button onclick="shiftDate(1)">&gt;</button></div><div class="rojmel-sheet"><div class="rojmel-top"><div class="title">ROJMEL</div><div class="datelbl">DATE</div><div class="dateval" id="rojmelDateLabel">--/--/--</div></div><div class="rojmel-grid"><div class="rojmel-col" id="plusCol"></div><div class="rojmel-col" id="minusCol"></div></div><div class="rojmel-totals"><div class="tot-cell"><div class="amt" id="totalPlus">0.0</div><div class="lbl">TOTAL +</div></div><div class="tot-cell"><div class="amt" id="totalMinus">0.0</div><div class="lbl">TOTAL &minus;</div></div></div><div class="rojmel-balance"><div></div><div class="bal-box"><div class="amt" id="closingBalance">0.0</div><div class="lbl">BALANCE</div></div></div></div><div class="edit-hint">Kisi bhi entry par double tap karke Edit ya Delete karein</div><div class="rojmel-actions-bar"><button type="button" class="rojmel-share-btn" onclick="shareRojmelWhatsApp()">&#128228; Share Daily Report (WhatsApp)</button></div><div class="status-msg" id="viewStatus"></div></section><!-- SETUP SCREEN --><section id="settingsScreen" class="screen"><div class="card"><h3 style="margin-top:0">Setup (<span id="settingsBookLabel">Cash Book</span>)</h3><label for="scriptUrlInput">Apps Script Web App URL</label><input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec"><label for="openingSilakInput">Starting Opening Silak (Optional)</label><input type="number" id="openingSilakInput" inputmode="decimal" placeholder="0" step="any"><button class="primary-btn" onclick="saveSettings()">Save Setup</button><button class="primary-btn" style="background:#475569;margin-top:10px" onclick="syncFromSheet()">Refresh from Google Sheet</button><div class="backup-row"><button type="button" class="backup-btn" onclick="exportBookCSV()">Export CSV</button><button type="button" class="backup-btn" onclick="backupBookJSON()">Backup JSON</button></div><div class="status-msg" id="settingsStatus"></div></div></section></main><!-- ACCOUNTS (BOOKS) SWITCHER MODAL --><div class="modal-overlay" id="booksModalOverlay" onclick="if (event.target === this) closeBooksModal()"><div class="books-modal" role="dialog" aria-modal="true" aria-labelledby="booksModalTitle"><div class="books-modal-head"><div class="books-modal-title" id="booksModalTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v1a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9"/><path d="M5 12v8h14v-8"/><path d="M9 20v-4h6v4"/></svg><span>Accounts</span></div><button type="button" class="books-edit-btn" id="booksEditToggleBtn" onclick="toggleBooksEditMode()">&#9998; Edit</button></div><div class="books-search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" class="books-search-input" id="booksSearchInput" placeholder="Search account..." oninput="renderBooksList()"></div><div class="books-list" id="booksList"></div><div class="books-add-form" id="booksInlineForm"><input type="text" id="booksInlineInput" placeholder="Account name..." maxlength="40"><button type="button" class="save-acc-btn" onclick="submitBookInlineForm()">Save</button><button type="button" class="cancel-acc-btn" onclick="cancelBookInlineForm()">Cancel</button></div><button type="button" class="books-add-btn" id="booksAddBtn" onclick="showAddBookForm()">Add Account</button></div></div>
+<div class="done-overlay" id="doneOverlay" aria-live="polite"><div class="done-card"><div class="done-circle"><svg viewBox="0 0 36 36"><path d="M8 19l6.5 6.5L28 11"/></svg></div><div class="done-text" id="doneOverlayText">Done!</div></div></div><div class="voice-overlay" id="voiceOverlay" aria-live="polite"><div class="voice-card"><div class="voice-handle"></div><div class="voice-lang-row"><button type="button" class="voice-lang-btn active" id="vLangHi" onclick="setVoiceLang('hi-IN', true)">हिंदी / Hinglish</button><button type="button" class="voice-lang-btn" id="vLangEn" onclick="setVoiceLang('en-IN', true)">English (IN)</button></div><div class="voice-orb-wrap"><div class="voice-eq" id="voiceEqL"><span></span><span></span><span></span></div><div class="voice-pulse" onclick="retryVoiceFromConfirm()" title="Dubara Bolo"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></div><div class="voice-eq" id="voiceEqR"><span></span><span></span><span></span></div></div><div class="voice-title" id="voiceTitle">Sun raha hu...</div><div class="voice-sub" id="voiceSub">Bolo: "5000 cash in Ramesh" ya "500 petrol kharch"</div><div class="voice-heard" id="voiceHeard">Boliye...</div><div class="voice-en-preview" id="vpEnglishPreview"></div><div class="voice-preview" id="voicePreview" onclick="toggleVoicePendingType()"><span class="vp-pill" id="vpType">CASH IN</span><span id="vpAmt">₹0</span><span id="vpName">Party</span><span class="vp-match" id="vpMatch"></span></div><div class="voice-confirm-hint" id="voiceConfirmHint">Sahi hai to Save dabayein (ya green/red badge tap karke IN/OUT badlein)</div><div class="voice-alts" id="voiceAlts"></div><a class="voice-apk-btn" id="voiceApkBtn" href="https://github.com/ritakanjani-commits/rojmel/releases/download/latest/Rojmel.apk">Naya APK Download Karein</a><div class="voice-actions"><button type="button" class="voice-cancel-btn" id="voiceCloseBtn" onclick="stopVoiceEntry()">Cancel</button><button type="button" class="voice-retry-btn" id="voiceRetryBtn" onclick="retryVoiceFromConfirm()">Dubara Bolo</button><button type="button" class="voice-edit-btn" id="voiceEditBtn" onclick="editVoicePending()">Edit</button><button type="button" class="voice-save-btn" id="voiceSaveBtn" onclick="confirmVoicePendingSave()">Save</button><button type="button" class="voice-done-btn" id="voiceDoneBtn" onclick="finishVoiceEntry()">Stop &amp; Done</button></div></div></div><div class="cal-overlay" id="calOverlay" onclick="if(event.target===this)closeCalendarModal()"><div class="cal-modal" role="dialog" aria-modal="true" aria-label="Select Date"><div class="cal-head"><button type="button" class="cal-nav-btn" onclick="shiftCalendarMonth(-1)" aria-label="Previous month">&lsaquo;</button><div class="cal-month-title" id="calMonthTitle">Month Year</div><button type="button" class="cal-nav-btn" onclick="shiftCalendarMonth(1)" aria-label="Next month">&rsaquo;</button></div><div class="cal-weekdays"><div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div></div><div class="cal-grid" id="calGrid"></div><div class="cal-legend"><span class="cal-legend-dot"></span><span>Dot = entries saved on that day</span></div><div class="cal-foot"><button type="button" onclick="selectCalendarQuick(-1)">Yesterday</button><button type="button" class="cal-today-btn" onclick="selectCalendarQuick(0)">Today</button><button type="button" class="cal-close-btn" onclick="closeCalendarModal()">Close</button></div></div></div><script>
 const STORAGE_KEY = "rojmel_entries_v1";
 const ACCOUNTS_KEY = "rojmel_accounts_v1";
 const URL_KEY = "rojmel_script_url";
@@ -115,7 +231,9 @@ function getActiveBookId() {
 const id = localStorage.getItem(ACTIVE_BOOK_KEY) || DEFAULT_BOOK_ID;
 const books = getBooks();
 if (books.some(b => b.id === id)) return id;
-return books[0].id;
+const fallbackId = (books[0] && books[0].id) ? books[0].id : DEFAULT_BOOK_ID;
+try { localStorage.setItem(ACTIVE_BOOK_KEY, fallbackId); } catch (e) {}
+return fallbackId;
 }
 function getActiveBook() {
 const id = getActiveBookId();
@@ -170,6 +288,120 @@ return id === DEFAULT_BOOK_ID ? ACCOUNTS_KEY : `${ACCOUNTS_KEY}_${id}`;
 function silakStorageKey() {
 const id = getActiveBookId();
 return id === DEFAULT_BOOK_ID ? SILAK_KEY : `${SILAK_KEY}_${id}`;
+}
+const PENDING_SYNC_KEY = "rojmel_pending_sync_v1";
+function pendingSyncKey(bookId) {
+const id = bookId || getActiveBookId();
+return `${PENDING_SYNC_KEY}_${id}`;
+}
+function getPendingSyncQueue(bookId) {
+try {
+const raw = JSON.parse(localStorage.getItem(pendingSyncKey(bookId)) || "[]");
+return Array.isArray(raw) ? raw : [];
+} catch (e) { return []; }
+}
+function savePendingSyncQueue(list, bookId) {
+try {
+const key = pendingSyncKey(bookId);
+if (!list || !list.length) localStorage.removeItem(key);
+else localStorage.setItem(key, JSON.stringify(list));
+} catch (e) {}
+updatePendingSyncUI();
+}
+function enqueuePendingSync(url, payload, bookId) {
+const id = bookId || getActiveBookId();
+const q = getPendingSyncQueue(id);
+q.push({ qid: Date.now() + "-" + Math.floor(Math.random() * 10000), url, payload, createdAt: new Date().toISOString() });
+savePendingSyncQueue(q, id);
+}
+function updatePendingSyncUI() {
+const pill = document.getElementById("pendingSyncPill");
+const txt = document.getElementById("pendingSyncText");
+if (!pill || !txt) return;
+const count = getPendingSyncQueue().length;
+if (count > 0) {
+txt.textContent = `Sync pending (${count}) • Tap to retry`;
+pill.classList.add("show");
+} else {
+pill.classList.remove("show");
+}
+}
+let isFlushingPending = false;
+async function flushPendingSyncQueue(showFeedback = false) {
+if (isFlushingPending) return;
+const bookId = getActiveBookId();
+const queue = getPendingSyncQueue(bookId);
+if (!queue.length) { updatePendingSyncUI(); return; }
+if (typeof navigator !== "undefined" && navigator.onLine === false) {
+updatePendingSyncUI();
+return;
+}
+isFlushingPending = true;
+const remaining = [];
+let sentCount = 0;
+try {
+for (let i = 0; i < queue.length; i++) {
+const item = queue[i];
+const targetUrl = item.url || getScriptUrl();
+if (!targetUrl) { remaining.push(item); continue; }
+try {
+await fetch(targetUrl, {
+method: "POST",
+mode: "no-cors",
+keepalive: true,
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify(item.payload)
+});
+sentCount++;
+} catch (err) {
+remaining.push(item);
+}
+}
+savePendingSyncQueue(remaining, bookId);
+if (showFeedback) {
+const syncEl = document.getElementById("syncStatus");
+if (syncEl) {
+syncEl.textContent = remaining.length
+? `${remaining.length} entry sync pending hai (internet check karein)`
+: `Pending ${sentCount} entry Google Sheet me sync ho gayi!`;
+}
+}
+if (remaining.length === 0 && sentCount > 0 && getScriptUrl()) {
+setTimeout(() => syncFromSheet(true).catch(() => {}), 800);
+}
+} finally {
+isFlushingPending = false;
+}
+}
+function retryPendingSync() {
+const syncEl = document.getElementById("syncStatus");
+if (syncEl) syncEl.textContent = "Pending sync retry ho raha hai...";
+flushPendingSyncQueue(true);
+}
+function formatINR(val, withSymbol = true) {
+const n = Number(val) || 0;
+const abs = Math.abs(n);
+const isInt = Math.abs(abs - Math.round(abs)) < 0.005;
+const formatted = abs.toLocaleString("en-IN", {
+minimumFractionDigits: 0,
+maximumFractionDigits: isInt ? 0 : 2
+});
+const prefix = withSymbol ? "₹" : "";
+return (n < 0 ? "-" : "") + prefix + formatted;
+}
+function compareEntryOrder(a, b) {
+const da = String((a && a.date) || "");
+const db = String((b && b.date) || "");
+if (da !== db) return da.localeCompare(db);
+const ta = String((a && a.timestamp) || "");
+const tb = String((b && b.timestamp) || "");
+if (ta && tb && ta !== tb) return ta.localeCompare(tb);
+const ia = String((a && a.id) ?? "");
+const ib = String((b && b.id) ?? "");
+const na = Number(ia);
+const nb = Number(ib);
+if (!isNaN(na) && !isNaN(nb) && ia !== "" && ib !== "") return na - nb;
+return ia.localeCompare(ib);
 }
 function updateHeaderBookName() {
 const book = getActiveBook();
@@ -442,8 +674,10 @@ saveBooks(books);
 localStorage.removeItem(`${STORAGE_KEY}_${id}`);
 localStorage.removeItem(`${ACCOUNTS_KEY}_${id}`);
 localStorage.removeItem(`${SILAK_KEY}_${id}`);
-if (getActiveBookId() === id) {
-localStorage.setItem(ACTIVE_BOOK_KEY, DEFAULT_BOOK_ID);
+localStorage.removeItem(pendingSyncKey(id));
+const storedActive = localStorage.getItem(ACTIVE_BOOK_KEY);
+if (storedActive === id || !books.some(b => b.id === storedActive)) {
+localStorage.setItem(ACTIVE_BOOK_KEY, (books[0] && books[0].id) ? books[0].id : DEFAULT_BOOK_ID);
 }
 updateHeaderBookName();
 updateHomeSummary();
@@ -538,11 +772,34 @@ return { silak, plusItems, minusItems, totalPlus, totalMinus, balance };
 function updateHomeSummary() {
 const today = todayISO();
 const s = computeDaySummary(today);
-document.getElementById("homeSilak").textContent = s.silak.toFixed(1);
-document.getElementById("homeBalance").textContent = s.balance.toFixed(1);
+const silakEl = document.getElementById("homeSilak");
+const balEl = document.getElementById("homeBalance");
+const inEl = document.getElementById("homeTodayIn");
+const outEl = document.getElementById("homeTodayOut");
+const pillEl = document.getElementById("homeStatusPill");
+if (silakEl) silakEl.textContent = formatINR(s.silak);
+if (balEl) {
+balEl.textContent = formatINR(s.balance);
+balEl.classList.remove("is-plus", "is-minus", "is-balanced");
+if (s.balance > 0.005) balEl.classList.add("is-plus");
+else if (s.balance < -0.005) balEl.classList.add("is-minus");
+else balEl.classList.add("is-balanced");
+}
+if (pillEl) {
+pillEl.classList.remove("plus", "minus", "balanced");
+if (s.balance > 0.005) { pillEl.textContent = "PLUS"; pillEl.classList.add("plus"); }
+else if (s.balance < -0.005) { pillEl.textContent = "MINUS"; pillEl.classList.add("minus"); }
+else { pillEl.textContent = "BALANCED"; pillEl.classList.add("balanced"); }
+}
+if (inEl) inEl.textContent = formatINR(s.totalPlus - s.silak);
+if (outEl) outEl.textContent = formatINR(s.totalMinus);
+updatePendingSyncUI();
 const url = getScriptUrl();
 const el = document.getElementById("syncStatus");
-if (url) {
+const pendingCount = getPendingSyncQueue().length;
+if (pendingCount > 0) {
+el.innerHTML = '<span class="sync-dot" style="background:#f59e0b"></span>Offline / Sync pending (' + pendingCount + ')';
+} else if (url) {
 const label = isDefaultBook() ? 'Google Sheet connected' : 'Google Sheet connected (' + escapeHTML(getActiveSheetName()) + ')';
 el.innerHTML = '<span class="sync-dot ok"></span>' + label;
 } else {
@@ -602,7 +859,13 @@ if (label) btn.textContent = label;
 }
 function syncSheetInBackground(url, payload, okMsg, failMsg) {
 if (!url) return;
+const bookId = getActiveBookId();
 const syncEl = document.getElementById("syncStatus");
+if (typeof navigator !== "undefined" && navigator.onLine === false) {
+enqueuePendingSync(url, payload, bookId);
+if (syncEl) syncEl.textContent = "Offline: phone me save hai, sync pending.";
+return;
+}
 if (syncEl) syncEl.textContent = "Google Sheet me sync ho raha hai...";
 try {
 fetch(url, {
@@ -614,10 +877,12 @@ body: JSON.stringify(payload)
 }).then(() => {
 if (syncEl) syncEl.textContent = okMsg || "Google Sheet me save ho gaya!";
 }).catch(() => {
-if (syncEl) syncEl.textContent = failMsg || "Phone me save hai, sheet sync failed.";
+enqueuePendingSync(url, payload, bookId);
+if (syncEl) syncEl.textContent = failMsg || "Phone me save hai, sync pending queue me rakha hai.";
 });
 } catch (err) {
-if (syncEl) syncEl.textContent = failMsg || "Phone me save hai, sheet sync failed.";
+enqueuePendingSync(url, payload, bookId);
+if (syncEl) syncEl.textContent = failMsg || "Phone me save hai, sync pending queue me rakha hai.";
 }
 }
 function openEntry(type) {
@@ -628,6 +893,7 @@ document.getElementById("editTypeToggle").style.display = "none";
 document.getElementById("deleteBtn").style.display = "none";
 document.getElementById("saveBtn").textContent = "Done / Save Entry";
 document.getElementById("entryDate").value = todayISO();
+syncEntryDateUI();
 document.getElementById("entryName").value = "";
 document.getElementById("entryAmount").value = "";
 document.getElementById("entryStatus").textContent = "";
@@ -650,6 +916,7 @@ document.getElementById("editTypeToggle").style.display = "grid";
 document.getElementById("deleteBtn").style.display = "block";
 document.getElementById("saveBtn").textContent = "Update Entry";
 document.getElementById("entryDate").value = entry.date || todayISO();
+syncEntryDateUI();
 document.getElementById("entryName").value = entry.detail || "";
 document.getElementById("entryAmount").value = entry.amount || "";
 document.getElementById("entryStatus").textContent = "";
@@ -751,10 +1018,23 @@ box.innerHTML = "";
 if (filtered.length === 0) {
 box.innerHTML = '<div class="account-row" style="color:var(--muted);justify-content:center;cursor:default">Koi account nahi mila</div>';
 } else {
+const allEntries = getEntries();
+const statsMap = {};
+allEntries.forEach(e => {
+const k = normalizeName(e.detail);
+if (!k) return;
+if (!statsMap[k]) statsMap[k] = { count: 0, net: 0 };
+statsMap[k].count += 1;
+const amt = Number(e.amount) || 0;
+statsMap[k].net += (e.type === "-" ? -amt : amt);
+});
 filtered.forEach(acc => {
+const st = statsMap[normalizeName(acc)] || { count: 0, net: 0 };
+const badgeCls = st.net > 0.005 ? " plus" : (st.net < -0.005 ? " minus" : "");
+const badgeTxt = (st.net > 0.005 ? "+" : "") + formatINR(st.net);
 const row = document.createElement("div");
 row.className = "account-row";
-row.innerHTML = `<span>${escapeHTML(acc)}</span><span class="arrow">Ledger &gt;</span>`;
+row.innerHTML = `<div class="acct-main"><span class="acct-name">${escapeHTML(acc)}</span><span class="acct-meta">${st.count} ${st.count === 1 ? "entry" : "entries"}</span></div><div class="acct-right"><span class="acct-bal-badge${badgeCls}">${badgeTxt}</span><span class="arrow">&gt;</span></div>`;
 row.addEventListener("click", () => openLedger(acc));
 box.appendChild(row);
 });
@@ -782,20 +1062,20 @@ currentLedgerAccount = clean;
 const entries = getEntries()
 .map((e, idx) => ({ ...e, _idx: idx }))
 .filter(e => normalizeName(e.detail) === clean)
-.sort((a, b) => a.date.localeCompare(b.date) || ((a.id || 0) - (b.id || 0)));
+.sort(compareEntryOrder);
 const incItems = entries.filter(e => e.type === "+");
 const expItems = entries.filter(e => e.type === "-");
 const totalInc = incItems.reduce((s, e) => s + (Number(e.amount) || 0), 0);
 const totalExp = expItems.reduce((s, e) => s + (Number(e.amount) || 0), 0);
 const net = totalInc - totalExp;
 document.getElementById("ledgerAccountTitle").textContent = clean;
-document.getElementById("ledgerTotalInc").textContent = totalInc.toFixed(1);
-document.getElementById("ledgerTotalExp").textContent = totalExp.toFixed(1);
-document.getElementById("ledgerSumInc").textContent = totalInc.toFixed(1);
-document.getElementById("ledgerSumExp").textContent = totalExp.toFixed(1);
+document.getElementById("ledgerTotalInc").textContent = formatINR(totalInc);
+document.getElementById("ledgerTotalExp").textContent = formatINR(totalExp);
+document.getElementById("ledgerSumInc").textContent = formatINR(totalInc);
+document.getElementById("ledgerSumExp").textContent = formatINR(totalExp);
 const netEl = document.getElementById("ledgerNetBal");
-netEl.textContent = net.toFixed(1);
-netEl.style.color = net >= 0 ? "var(--plus)" : "var(--minus)";
+netEl.textContent = formatINR(net);
+netEl.style.color = net > 0.005 ? "var(--plus)" : (net < -0.005 ? "var(--minus)" : "#b45309");
 const incCol = document.getElementById("ledgerIncCol");
 const expCol = document.getElementById("ledgerExpCol");
 incCol.innerHTML = "";
@@ -806,12 +1086,12 @@ const inc = incItems[i];
 const exp = expItems[i];
 const incRow = document.createElement("div");
 incRow.className = "ledger-cell-row" + (inc ? " editable" : "");
-incRow.innerHTML = `<div class="dt">${inc ? escapeHTML(formatShortDate(inc.date)) : ""}</div><div class="amt inc">${inc ? Number(inc.amount).toFixed(1) : ""}</div>`;
+incRow.innerHTML = `<div class="dt">${inc ? escapeHTML(formatShortDate(inc.date)) : ""}</div><div class="amt inc">${inc ? formatINR(inc.amount, false) : ""}</div>`;
 if (inc) incRow.addEventListener("click", () => openEditEntry(inc._idx, "ledgerScreen"));
 incCol.appendChild(incRow);
 const expRow = document.createElement("div");
 expRow.className = "ledger-cell-row" + (exp ? " editable" : "");
-expRow.innerHTML = `<div class="dt">${exp ? escapeHTML(formatShortDate(exp.date)) : ""}</div><div class="amt exp">${exp ? Number(exp.amount).toFixed(1) : ""}</div>`;
+expRow.innerHTML = `<div class="dt">${exp ? escapeHTML(formatShortDate(exp.date)) : ""}</div><div class="amt exp">${exp ? formatINR(exp.amount, false) : ""}</div>`;
 if (exp) expRow.addEventListener("click", () => openEditEntry(exp._idx, "ledgerScreen"));
 expCol.appendChild(expRow);
 }
@@ -822,7 +1102,7 @@ if (!currentLedgerAccount) return;
 const clean = currentLedgerAccount;
 const entries = getEntries()
 .filter(e => normalizeName(e.detail) === clean)
-.sort((a, b) => a.date.localeCompare(b.date) || (a.id - b.id));
+.sort(compareEntryOrder);
 const incItems = entries.filter(e => e.type === "+");
 const expItems = entries.filter(e => e.type === "-");
 const totalInc = incItems.reduce((s, e) => s + (Number(e.amount) || 0), 0);
@@ -834,17 +1114,17 @@ lines.push("*INCOME (+)*");
 if (incItems.length === 0) {
 lines.push("No income entries");
 } else {
-incItems.forEach(e => lines.push(`${formatShortDate(e.date)} : ${Number(e.amount).toFixed(1)}`));
+incItems.forEach(e => lines.push(`${formatShortDate(e.date)} : ${formatINR(e.amount)}`));
 }
-lines.push(`Total Income: ${totalInc.toFixed(1)}`, "");
+lines.push(`Total Income: ${formatINR(totalInc)}`, "");
 lines.push("*EXPENSE (-)*");
 if (expItems.length === 0) {
 lines.push("No expense entries");
 } else {
-expItems.forEach(e => lines.push(`${formatShortDate(e.date)} : ${Number(e.amount).toFixed(1)}`));
+expItems.forEach(e => lines.push(`${formatShortDate(e.date)} : ${formatINR(e.amount)}`));
 }
-lines.push(`Total Expense: ${totalExp.toFixed(1)}`, "");
-lines.push(`*Balance: ${net.toFixed(1)}*`);
+lines.push(`Total Expense: ${formatINR(totalExp)}`, "");
+lines.push(`*Balance: ${formatINR(net)}*`);
 const text = encodeURIComponent(lines.join("\n"));
 window.open("https://wa.me/?text=" + text, "_blank");
 }
@@ -889,7 +1169,7 @@ setEntries(list);
 if (url) {
 syncSheetInBackground(
 url,
-{ action: "update", sheet: sheetName, oldEntry, entry: updated },
+{ action: "update", sheet: sheetName, oldEntry, entry: { ...updated, type: updated.type === "+" ? "'+" : updated.type } },
 "Google Sheet update ho gayi!",
 "Phone me update hai, sheet sync failed."
 );
@@ -916,7 +1196,7 @@ setEntries(list);
 if (url) {
 syncSheetInBackground(
 url,
-{ ...entry, action: "add", sheet: sheetName },
+{ ...entry, type: entry.type === "+" ? "'+" : entry.type, action: "add", sheet: sheetName },
 "Google Sheet me save ho gaya!",
 "Phone me save hai, sheet sync failed."
 );
@@ -984,15 +1264,16 @@ renderRojmel();
 function renderRojmel() {
 const iso = document.getElementById("viewDate").value || todayISO();
 document.getElementById("rojmelDateLabel").textContent = formatShortDate(iso);
+syncViewDateUI();
 const s = computeDaySummary(iso);
 const plusCol = document.getElementById("plusCol");
 const minusCol = document.getElementById("minusCol");
 plusCol.innerHTML = "";
 minusCol.innerHTML = "";
-const leftRows = [{ amt: s.silak.toFixed(1), name: "SILAK", isSilak: true }];
-s.plusItems.forEach(e => leftRows.push({ amt: Number(e.amount).toFixed(1), name: e.detail, _idx: e._idx }));
+const leftRows = [{ amt: formatINR(s.silak, false), name: "SILAK", isSilak: true }];
+s.plusItems.forEach(e => leftRows.push({ amt: formatINR(e.amount, false), name: e.detail, _idx: e._idx }));
 const rightRows = [{ amt: "", name: "" }];
-s.minusItems.forEach(e => rightRows.push({ amt: Number(e.amount).toFixed(1), name: e.detail, _idx: e._idx }));
+s.minusItems.forEach(e => rightRows.push({ amt: formatINR(e.amount, false), name: e.detail, _idx: e._idx }));
 const rowCount = Math.max(leftRows.length, rightRows.length, 8);
 for (let i = 0; i < rowCount; i++) {
 const l = leftRows[i] || { amt: "", name: "" };
@@ -1008,9 +1289,69 @@ rEl.innerHTML = `<div class="amt">${r.amt}</div><div class="name">${escapeHTML(r
 if (r._idx !== undefined) onDoubleTap(rEl, () => openEditEntry(r._idx, "viewScreen"));
 minusCol.appendChild(rEl);
 }
-document.getElementById("totalPlus").textContent = s.totalPlus.toFixed(1);
-document.getElementById("totalMinus").textContent = s.totalMinus.toFixed(1);
-document.getElementById("closingBalance").textContent = s.balance.toFixed(1);
+document.getElementById("totalPlus").textContent = formatINR(s.totalPlus, false);
+document.getElementById("totalMinus").textContent = formatINR(s.totalMinus, false);
+const cbEl = document.getElementById("closingBalance");
+cbEl.textContent = formatINR(s.balance, false);
+cbEl.style.color = s.balance > 0.005 ? "var(--plus)" : (s.balance < -0.005 ? "var(--minus)" : "#b45309");
+}
+function jumpRojmelToday() {
+const el = document.getElementById("viewDate");
+if (el) el.value = todayISO();
+renderRojmel();
+}
+function shareRojmelWhatsApp() {
+const iso = (document.getElementById("viewDate") && document.getElementById("viewDate").value) || todayISO();
+const s = computeDaySummary(iso);
+const bookLabel = isDefaultBook() ? "" : ` (${getActiveBook().name})`;
+const lines = [`*ROJMEL REPORT: ${formatShortDate(iso)}${bookLabel}*`, "", `Opening Silak: ${formatINR(s.silak)}`, ""];
+lines.push("*CASH IN (+)*");
+if (s.plusItems.length === 0) lines.push("No cash in entries");
+else s.plusItems.forEach(e => lines.push(`${normalizeName(e.detail)} : ${formatINR(e.amount)}`));
+lines.push(`Total (+): ${formatINR(s.totalPlus)}`, "");
+lines.push("*CASH OUT (-)*");
+if (s.minusItems.length === 0) lines.push("No cash out entries");
+else s.minusItems.forEach(e => lines.push(`${normalizeName(e.detail)} : ${formatINR(e.amount)}`));
+lines.push(`Total (-): ${formatINR(s.totalMinus)}`, "");
+lines.push(`*Closing Balance: ${formatINR(s.balance)}*`);
+window.open("https://wa.me/?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+}
+function downloadTextFile(filename, content, mimeType) {
+const blob = new Blob([content], { type: mimeType });
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = filename;
+document.body.appendChild(a);
+a.click();
+setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
+}
+function exportBookCSV() {
+const entries = getEntries().slice().sort(compareEntryOrder);
+const esc = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+const rows = [["Date", "Type", "Party / Detail", "Amount", "ID", "Timestamp"].map(esc).join(",")];
+entries.forEach(e => {
+rows.push([e.date || "", e.type === "-" ? "-" : "+", normalizeName(e.detail || ""), Number(e.amount) || 0, e.id || "", e.timestamp || ""].map(esc).join(","));
+});
+const safeName = (getActiveBook().name || "cash-book").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+downloadTextFile(`rojmel-${safeName}-${todayISO()}.csv`, rows.join("\n"), "text/csv;charset=utf-8");
+const st = document.getElementById("settingsStatus");
+if (st) st.textContent = `CSV exported (${entries.length} entries)!`;
+}
+function backupBookJSON() {
+const payload = {
+app: "Rojmel",
+exportedAt: new Date().toISOString(),
+book: getActiveBook(),
+openingSilak: getBaseSilak(),
+accounts: getAllAccounts(),
+entries: getEntries(),
+pendingSync: getPendingSyncQueue()
+};
+const safeName = (getActiveBook().name || "cash-book").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+downloadTextFile(`rojmel-backup-${safeName}-${todayISO()}.json`, JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+const st = document.getElementById("settingsStatus");
+if (st) st.textContent = `JSON backup saved (${payload.entries.length} entries)!`;
 }
 function saveSettings() {
 const url = document.getElementById("scriptUrlInput").value.trim();
@@ -1020,28 +1361,57 @@ localStorage.setItem(silakStorageKey(), silak || "0");
 document.getElementById("settingsStatus").textContent = "Setup save ho gaya!";
 updateHomeSummary();
 }
-async function syncFromSheet() {
+let isSyncingSheet = false;
+let lastAutoSyncAt = 0;
+function refreshVisibleScreenAfterSync() {
+updateHomeSummary();
+const activeId = typeof getActiveScreenId === "function" ? getActiveScreenId() : "homeScreen";
+if (activeId === "viewScreen" && typeof renderRojmel === "function") {
+renderRojmel();
+} else if (activeId === "accountsScreen" && typeof renderAccountsList === "function") {
+renderAccountsList();
+} else if (activeId === "ledgerScreen" && currentLedgerAccount && typeof openLedger === "function") {
+openLedger(currentLedgerAccount);
+}
+}
+async function syncFromSheet(silent = false) {
 const status = document.getElementById("settingsStatus");
 const url = getScriptUrl();
 if (!url) {
-status.textContent = "Pehle Apps Script URL daalein.";
+if (!silent && status) status.textContent = "Pehle Apps Script URL daalein.";
 return;
 }
+if (isSyncingSheet) return;
+isSyncingSheet = true;
 const sheetName = getActiveSheetName();
-status.textContent = "Sheet (" + sheetName + ") se data la rahe hain...";
+if (!silent && status) status.textContent = "Sheet (" + sheetName + ") se data la rahe hain...";
 try {
-const res = await fetch(url + "?action=list&sheet=" + encodeURIComponent(sheetName));
+const res = await fetch(url + "?action=list&sheet=" + encodeURIComponent(sheetName) + "&_t=" + Date.now(), { cache: "no-store" });
 const data = await res.json();
 if (Array.isArray(data.entries)) {
-setEntries(data.entries);
-rebuildAccountsFromEntries(data.entries);
-status.textContent = "Sync complete (" + sheetName + ")! " + data.entries.length + " entries mili.";
-updateHomeSummary();
+const pendingCount = getPendingSyncQueue().length;
+lastAutoSyncAt = Date.now();
+if (pendingCount > 0) {
+if (!silent && status) status.textContent = pendingCount + " local entry sync pending hai. Pehle retry ho rahi hai...";
+updatePendingSyncUI();
+flushPendingSyncQueue(false).catch(() => {});
+return;
+}
+const cleanEntries = data.entries.map((e) => ({ ...e, type: String(e.type || "").trim() === "-" ? "-" : "+" }));
+const changed = JSON.stringify(cleanEntries) !== JSON.stringify(getEntries());
+if (changed || !silent) {
+setEntries(cleanEntries);
+rebuildAccountsFromEntries(cleanEntries);
+if (status) status.textContent = "Sync complete (" + sheetName + ")! " + cleanEntries.length + " entries mili.";
+refreshVisibleScreenAfterSync();
+}
 } else {
-status.textContent = "Sheet response valid nahi hai.";
+if (!silent && status) status.textContent = "Sheet response valid nahi hai.";
 }
 } catch (e) {
-status.textContent = "Sync error: " + e.message;
+if (!silent && status) status.textContent = "Sync error: " + e.message;
+} finally {
+isSyncingSheet = false;
 }
 }
 document.getElementById("booksInlineInput").addEventListener("keydown", (e) => {
@@ -1053,9 +1423,34 @@ submitBookInlineForm();
 updateHeaderBookName();
 rebuildAccountsFromEntries(getEntries());
 updateHomeSummary();
-if (getScriptUrl() && getEntries().length === 0) {
-  syncFromSheet().catch(() => {});
+function triggerQuickSync() {
+  if (getPendingSyncQueue().length > 0) {
+    flushPendingSyncQueue(false).catch(() => {});
+    return;
+  }
+  if (getScriptUrl() && (Date.now() - lastAutoSyncAt > 2000)) {
+    syncFromSheet(true).catch(() => {});
+  }
 }
+if (getScriptUrl()) {
+  if (getPendingSyncQueue().length > 0) flushPendingSyncQueue(false).catch(() => {});
+  else syncFromSheet(getEntries().length > 0).catch(() => {});
+}
+window.addEventListener("online", () => {
+  if (getPendingSyncQueue().length > 0) flushPendingSyncQueue(true).catch(() => {});
+  else triggerQuickSync();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") triggerQuickSync();
+});
+window.addEventListener("pageshow", triggerQuickSync);
+window.addEventListener("focus", triggerQuickSync);
+setInterval(() => {
+  if (document.visibilityState === "visible" && getScriptUrl()) {
+    if (getPendingSyncQueue().length > 0) flushPendingSyncQueue(false).catch(() => {});
+    else syncFromSheet(true).catch(() => {});
+  }
+}, 8000);
 try { history.replaceState({ screen: "homeScreen", modal: false }, "", "#homeScreen"); } catch (e) {}
 
 (function setupKeyboardViewport() {
@@ -1267,11 +1662,58 @@ function convertSpokenIndianNumbers(input) {
   return s.replace(/\s+/g, " ").trim();
 }
 
+const HI_EN_DICT = {
+  // Common expenses & shop terms
+  "बिजली":"BIJLI","बिल":"BILL","बिजलीबिल":"BIJLI BILL","पानी":"PAANI","किराया":"KIRAYA","रेंट":"RENT","पेट्रोल":"PETROL","डीजल":"DIESEL",
+  "चाय":"CHAI","नाश्ता":"NASHTA","खाना":"KHANA","भोजन":"BHOJAN","दूध":"DOODH","दवा":"DAWA","दवाई":"DAWAI","मेडिकल":"MEDICAL",
+  "सब्जी":"SABJI","राशन":"RASHAN","किराना":"KIRANA","सैलरी":"SALARY","पगार":"PAGAR","वेतन":"VETAN","मजदूरी":"MAJDURI","दिहाड़ी":"DIHADI",
+  "भाड़ा":"BHADA","ट्रांसपोर्ट":"TRANSPORT","गाड़ी":"GADI","सर्विस":"SERVICE","रिपेयर":"REPAIR","मरम्मत":"MARAMMAT","पंचर":"PUNCTURE",
+  "टोल":"TOLL","पार्किंग":"PARKING","टैक्स":"TAX","जीएसटी":"GST","ब्याज":"BYAJ","लोन":"LOAN","किश्त":"KISHT","ईएमआई":"EMI",
+  "बैंक":"BANK","चेक":"CHEQUE","एटीएम":"ATM","यूपीआई":"UPI","ऑनलाइन":"ONLINE","नकद":"CASH","कैश":"CASH","उधार":"UDHAR",
+  "अडवांस":"ADVANCE","एडवांस":"ADVANCE","बकाया":"BAKAYA","हिसाब":"HISAB","खता":"KHATA","खाता":"KHATA","दुकान":"DUKAN","ऑफिस":"OFFICE",
+  "गोदाम":"GODOWN","माल":"MAAL","सामान":"SAMAN","स्टॉक":"STOCK","खरीद":"KHARID","खरीदी":"KHARIDI","बिक्री":"BIKRI","सेल":"SALE",
+  "कमीशन":"COMMISSION","दलाली":"DALALI","बट्टा":"BATTA","छूट":"DISCOUNT","हवाला":"HAVALA","वसूली":"VASULI","वसूल":"VASUL",
+  "खर्च":"KHARCH","खर्चा":"KHARCHA","इनाम":"INAM","दान":"DAAN","पूजा":"POOJA","प्रसाद":"PRASAD","गिफ्ट":"GIFT","शादी":"SHAADI",
+  "कपड़ा":"KAPDA","जूता":"JUTA","मोबाइल":"MOBILE","रिचार्ज":"RECHARGE","इंटरनेट":"INTERNET","वाईफाई":"WIFI","गैस":"GAS","सिलेंडर":"CYLINDER",
+  "सफाई":"SAFAI","झाड़ू":"JHADU","स्टेशनरी":"STATIONERY","पेपर":"PAPER","प्रिंट":"PRINT","पैकिंग":"PACKING","लेबर":"LABOUR","मजदूर":"MAZDOOR",
+  "मिस्त्री":"MISTRI","ड्राइवर":"DRIVER","मैनेजर":"MANAGER","स्टाफ":"STAFF","हेल्पर":"HELPER","सिक्योरिटी":"SECURITY","चौकीदार":"CHAUKIDAR",
+  "फीस":"FEES","स्कूल":"SCHOOL","कॉलेज":"COLLEGE","किताब":"KITAB","टिकट":"TICKET","होटल":"HOTEL","कमरा":"KAMRA","मकान":"MAKAN",
+  "घर":"GHAR","ऑटो":"AUTO","रिक्शा":"RICKSHAW","टैक्सी":"TAXI","बस":"BUS","ट्रेन":"TRAIN","फ्लाइट":"FLIGHT","कूरियर":"COURIER","डाक":"DAK",
+  // Common Indian names & titles
+  "भाई":"BHAI","जी":"JI","सर":"SIR","सेठ":"SETH","बाबू":"BABU","चाचा":"CHACHA","मामा":"MAMA","काका":"KAKA","पापा":"PAPA","मम्मी":"MUMMY",
+  "संजय":"SANJAY","रमेश":"RAMESH","सुरेश":"SURESH","महेश":"MAHESH","राजेश":"RAJESH","दिनेश":"DINESH","नरेश":"NARESH","मुकेश":"MUKESH",
+  "राकेश":"RAKESH","उमेश":"UMESH","कमलेश":"KAMLESH","योगेश":"YOGESH","हितेश":"HITESH","जितेश":"JITESH","नीलेश":"NILESH","निलेश":"NILESH",
+  "अमित":"AMIT","सुमित":"SUMIT","रोहित":"ROHIT","मोहित":"MOHIT","अंकित":"ANKIT","पुनीत":"PUNIT","सुनील":"SUNIL","अनिल":"ANIL",
+  "कपिल":"KAPIL","निखिल":"NIKHIL","अखिल":"AKHIL","राहुल":"RAHUL","अतुल":"ATUL","विपुल":"VIPUL","मेहुल":"MEHUL","केयूर":"KEYUR",
+  "नवीन":"NAVIN","प्रवीण":"PRAVEEN","प्रवीन":"PRAVIN","अरविंद":"ARVIND","गोविंद":"GOVIND","देवेंद्र":"DEVENDRA","राजेंद्र":"RAJENDRA","महेंद्र":"MAHENDRA",
+  "नरेंद्र":"NARENDRA","सुरेंद्र":"SURENDRA","रविंद्र":"RAVINDRA","जितेंद्र":"JITENDRA","विजेंद्र":"VIJENDRA","अजय":"AJAY","विजय":"VIJAY","उदय":"UDAY",
+  "विनय":"VINAY","सन्नी":"SUNNY","रवि":"RAVI","कवि":"KAVI","छवि":"CHHAVI","गौरव":"GAURAV","सौरभ":"SAURABH","आर्यन":"ARYAN","रोहन":"ROHAN",
+  "मोहन":"MOHAN","सोहन":"SOHAN","रोशन":"ROSHAN","कृष्ण":"KRISHNA","किशन":"KISHAN","विष्णु":"VISHNU","मनु":"MANU","सोनू":"SONU","मोनू":"MONU",
+  "राजू":"RAJU","संजू":"SANJU","बबलू":"BABLU","पिंटू":"PINTU","चिंटू":"CHINTU","रिंकू":"RINKU","टिंकू":"TINKU","पप्पू":"PAPPU","गुड्डू":"GUDDU",
+  "दीपक":"DEEPAK","दीपू":"DEEPU","प्रकाश":"PRAKASH","विकास":"VIKAS","आकाश":"AAKASH","सुभाष":"SUBHASH","अशोक":"ASHOK","मनोज":"MANOJ","विनोद":"VINOD",
+  "प्रमोद":"PRAMOD","संतोष":"SANTOSH","आशीष":"ASHISH","मनीष":"MANISH","हरीश":"HARISH","सतीश":"SATISH","गिरीश":"GIRISH","जगदीश":"JAGDISH",
+  "योगी":"YOGI","भूपेंद्र":"BHUPENDRA","हेमंत":"HEMANT","जयेश":"JAYESH","परेश":"PARESH","भावेश":"BHAVESH","किरण":"KIRAN",
+  "भरत":"BHARAT","शरद":"SHARAD","अर्जुन":"ARJUN","करण":"KARAN","तरुण":"TARUN","वरुण":"VARUN","अरुण":"ARUN","नितिन":"NITIN","सचिन":"SACHIN",
+  "जतिन":"JATIN","विपिन":"VIPIN","यतिन":"YATIN","ललित":"LALIT","हर्ष":"HARSH","हर्षद":"HARSHAD","प्रशांत":"PRASHANT","निशांत":"NISHANT","सुशांत":"SUSHANT",
+  "हेतल":"HETAL","सीतल":"SHEETAL","शीतल":"SHEETAL","कोमल":"KOMAL","पूजा":"POOJA","प्रिया":"PRIYA","नेहा":"NEHA","रेखा":"REKHA","सीमा":"SEEMA",
+  "रीना":"REENA","मीना":"MEENA","गीता":"GEETA","सीता":"SEETA","अनीता":"ANITA","सुनीता":"SUNITA","कविता":"KAVITA","सविता":"SAVITA","ममता":"MAMTA",
+  "राधा":"RADHA","लक्ष्मी":"LAXMI","आरती":"AARTI","भारती":"BHARTI","दिव्या":"DIVYA","अंजलि":"ANJALI","श्वेता":"SHWETA","ज्योति":"JYOTI","निशा":"NISHA",
+  // Common surnames / firms / places
+  "पटेल":"PATEL","शाह":"SHAH","मेहता":"MEHTA","जोशी":"JOSHI","देसाई":"DESAI","गांधी":"GANDHI","सोनी":"SONI","मोदी":"MODI","शर्मा":"SHARMA",
+  "वर्मा":"VERMA","गुप्ता":"GUPTA","अग्रवाल":"AGARWAL","जैन":"JAIN","सिंग":"SINGH","सिंह":"SINGH","यादव":"YADAV","मिश्रा":"MISHRA","तिवारी":"TIWARI",
+  "पांडे":"PANDEY","दुबे":"DUBEY","शुक्ला":"SHUKLA","त्रिवेदी":"TRIVEDI","पंड्या":"PANDYA","राठौड़":"RATHOD","राठोड़":"RATHOD","चौहान":"CHAUHAN",
+  "सोलंकी":"SOLANKI","गोहिल":"GOHIL","जाडेजा":"JADEJA","वाघेला":"VAGHELA","माली":"MALI","प्रजापति":"PRAJAPATI","सुथार":"SUTHAR","लोहार":"LOHAR",
+  "धोबी":"DHOBI","ठाकोर":"THAKOR","कुमार":"KUMAR","प्रसाद":"PRASAD","लाल":"LAL","दास":"DAS","साहू":"SAHU","रेड्डी":"REDDY","नायर":"NAIR",
+  "खान":"KHAN","शेख":"SHAIKH","अंसारी":"ANSARI","पठान":"PATHAN","सैयद":"SYED","मिर्जा":"MIRZA","कुरैशी":"QURESHI","मलिक":"MALIK",
+  "सतगुरु":"SATGURU","मंदसौर":"MANDSOUR","सूरत":"SURAT","राजकोट":"RAJKOT","भावनगर":"BHAVNAGAR","अहमदाबाद":"AHMEDABAD","वडोदरा":"VADODARA",
+  "बड़ौदा":"BARODA","मुंबई":"MUMBAI","पुणे":"PUNE","दिल्ली":"DELHI","जयपुर":"JAIPUR","उदयपुर":"UDAIPUR","इंदौर":"INDORE","भोपाल":"BHOPAL",
+  "नागपुर":"NAGPUR","जूनागढ़":"JUNAGADH","जामनगर":"JAMNAGAR","मोरबी":"MORBI","आनंद":"ANAND","नडियाद":"NADIAD","गांधीनगर":"GANDHINAGAR",
+  "सखी":"SAKHI","नदी":"NADI","ट्रेडर्स":"TRADERS","स्टोर":"STORE","फैशन":"FASHION","कलेक्शन":"COLLECTION","एंटरप्राइज":"ENTERPRISE",
+  "हार्डवेयर":"HARDWARE","इलेक्ट्रिक":"ELECTRIC","फर्नीचर":"FURNITURE","मोबाइल्स":"MOBILES","कपड़ा":"KAPDA","रेडीमेड":"READYMADE","साड़ी":"SAREE"
+};
+
 function transliterateDevanagari(text) {
-  const map = {
-    "अ":"a","आ":"a","इ":"i","ई":"i","उ":"u","ऊ":"u","ए":"e","ऐ":"ai","ओ":"o","औ":"au","ऋ":"ri",
-    "ा":"a","ि":"i","ी":"i","ु":"u","ू":"u","े":"e","ै":"ai","ो":"o","ौ":"au","ृ":"ri",
-    "ं":"n","ँ":"n","ः":"h","्":"",
+  const consonants = {
     "क":"k","ख":"kh","ग":"g","घ":"gh","ङ":"n",
     "च":"ch","छ":"chh","ज":"j","झ":"jh","ञ":"n",
     "ट":"t","ठ":"th","ड":"d","ढ":"dh","ण":"n",
@@ -1280,14 +1722,62 @@ function transliterateDevanagari(text) {
     "य":"y","र":"r","ल":"l","व":"v","श":"sh","ष":"sh","स":"s","ह":"h",
     "ड़":"r","ढ़":"rh","क़":"k","ख़":"kh","ग़":"g","ज़":"z","फ़":"f","ळ":"l"
   };
-  let out = "";
-  const s = String(text || "");
-  for (let i = 0; i < s.length; i++) {
-    const ch = s[i];
-    if (map[ch] !== undefined) out += map[ch];
-    else out += ch;
-  }
-  return out;
+  const indepVowels = {
+    "अ":"a","आ":"a","इ":"i","ई":"i","उ":"u","ऊ":"u","ए":"e","ऐ":"ai","ओ":"o","औ":"au","ऋ":"ri"
+  };
+  const matras = {
+    "ा":"a","ि":"i","ी":"i","ु":"u","ू":"u","े":"e","ै":"ai","ो":"o","ौ":"au","ृ":"ri"
+  };
+  const raw = String(text || "").trim();
+  if (!raw) return "";
+  return raw.split(/\s+/).map(word => {
+    const cleanW = word.replace(/^[.,;:!?'"()]+|[.,;:!?'"()]+$/g, "");
+    if (!cleanW) return "";
+    if (HI_EN_DICT[cleanW]) return HI_EN_DICT[cleanW];
+    // Skip dictionary lookup if already pure ASCII
+    if (/^[a-zA-Z0-9.&'-]+$/.test(cleanW)) return cleanW.toUpperCase();
+    let out = "";
+    const chars = Array.from(cleanW);
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      const next = chars[i + 1] || "";
+      if (consonants[ch] !== undefined) {
+        out += consonants[ch];
+        // Schwa-aware: add implicit 'a' unless followed by halant, matra, anusvara, or end of word
+        if (next === "्") {
+          i++; // skip halant
+        } else if (matras[next] !== undefined) {
+          out += matras[next];
+          i++;
+        } else if (next && next !== "ं" && next !== "ँ" && next !== "ः") {
+          // keep implicit 'a' between consonants, drop at word end (Ramesh not Ramesha)
+          if (i < chars.length - 1) out += "a";
+        }
+      } else if (indepVowels[ch] !== undefined) {
+        out += indepVowels[ch];
+      } else if (matras[ch] !== undefined) {
+        out += matras[ch];
+      } else if (ch === "ं" || ch === "ँ") {
+        out += "n";
+      } else if (ch === "ः") {
+        out += "h";
+      } else if (ch === "्" || ch === "़") {
+        // ignore standalone halant/nukta
+      } else {
+        out += ch;
+      }
+    }
+    return out;
+  }).filter(Boolean).join(" ");
+}
+
+function toEnglishUpper(text) {
+  const tr = transliterateDevanagari(text);
+  return String(tr || "")
+    .replace(/[^a-zA-Z0-9\s.&'-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toUpperCase();
 }
 
 function phoneticKey(text) {
@@ -1436,6 +1926,7 @@ function parseVoiceEntry(rawText, fallbackType) {
   let type = null;
   const outRe = /(?:^|\s)(cash\s*out|cashout|cash-out|कैश\s*आउट|कैशआउट|केस\s*आउट|खर्च|खर्चा|खर्चे|खर्ची|पेमेंट|भुगतान|दिया|दिए|दी|निकाला|निकाले|भेजा|भेजे|गया|गए|माइनस|डेबिट|उधार\s*दिया|kharch|kharcha|kharche|expense|expenses|debit|paid|payment|pay|diya|diye|nikala|nikale|spent|bheja|bheje|minus|gaya|gaye)(?=\s|$)/i;
   const inRe = /(?:^|\s)(cash\s*in|cashin|cash-in|कैश\s*इन|कैशइन|केस\s*इन|जमा|आया|आए|आई|मिला|मिले|मिली|प्लस|क्रेडिट|इनकम|वसूली|वसूल|रसीद|नकद\s*आया|पैसा\s*आया|jama|income|credit|receive|received|aaya|aaye|mila|mile|plus|deposit|vasuli|vasul)(?=\s|$)/i;
+  const billExpenseRe = /(?:बिजली\s*बिल|bijli\s*bill|electricity\s*bill|पानी\s*बिल|paani\s*bill|water\s*bill|किराया|kiraya|पेट्रोल|petrol|डीजल|diesel|नाश्ता|nashta|चाय|chai|राशन|rashan|सब्जी|sabji|दवा|दवाई|medicine|medical|रिचार्ज|recharge|भाड़ा|bhada)/i;
 
   if (outRe.test(s)) {
     type = "-";
@@ -1449,6 +1940,8 @@ function parseVoiceEntry(rawText, fallbackType) {
   } else if (/^\s*(in|इन)\s+/i.test(s)) {
     type = "+";
     s = s.replace(/^\s*(in|इन)\s+/i, " ");
+  } else if (billExpenseRe.test(s)) {
+    type = "-";
   } else if (fallbackType === "+" || fallbackType === "-") {
     type = fallbackType;
   }
@@ -1463,12 +1956,12 @@ function parseVoiceEntry(rawText, fallbackType) {
   s = s.replace(fillerRe, " ");
   s = s.replace(/[^a-zA-Z0-9\u0900-\u097F\s.&'-]/g, " ").replace(/\s+/g, " ").trim();
 
-  const rawDetail = normalizeName(s);
+  const rawDetail = toEnglishUpper(s);
   const matchedObj = matchExistingAccount(rawDetail);
   return {
     type,
     amount,
-    detail: matchedObj.name || rawDetail,
+    detail: toEnglishUpper(matchedObj.name || rawDetail),
     rawDetail,
     matched: matchedObj.matched,
     matchScore: matchedObj.score || 0,
@@ -1508,6 +2001,8 @@ function renderVoicePreviewPill(p) {
   const hasAny = p && (p.type || (!isNaN(p.amount) && p.amount > 0) || p.detail);
   if (!hasAny) {
     prev.classList.remove("show", "out", "confirm-mode");
+    const enPrev = document.getElementById("vpEnglishPreview");
+    if (enPrev) enPrev.classList.remove("show");
     return;
   }
   const typeEl = document.getElementById("vpType");
@@ -1517,9 +2012,18 @@ function renderVoicePreviewPill(p) {
   const isOut = p.type === "-";
   prev.classList.toggle("out", isOut);
   if (typeEl) typeEl.textContent = p.type ? (isOut ? "CASH OUT" : "CASH IN") : "TYPE?";
-  if (amtEl) amtEl.textContent = (!isNaN(p.amount) && p.amount > 0) ? ("₹" + p.amount) : "Amount?";
+  if (amtEl) amtEl.textContent = (!isNaN(p.amount) && p.amount > 0) ? formatINR(p.amount) : "Amount?";
   if (nameEl) nameEl.textContent = p.detail || "Name?";
   if (matchEl) matchEl.textContent = p.matched ? "✓ Saved A/c" : "";
+  const enPrev = document.getElementById("vpEnglishPreview");
+  if (enPrev) {
+    if (p.detail) {
+      enPrev.textContent = "English: " + p.detail + ((!isNaN(p.amount) && p.amount > 0) ? (" • " + formatINR(p.amount)) : "");
+      enPrev.classList.add("show");
+    } else {
+      enPrev.classList.remove("show");
+    }
+  }
   prev.classList.add("show");
 }
 
@@ -1655,7 +2159,10 @@ function prefillEntryFromParsed(parsed) {
   document.getElementById("deleteBtn").style.display = "none";
   resetSaveBtnState("Done / Save Entry");
   document.getElementById("saveBtn").textContent = "Done / Save Entry";
-  document.getElementById("entryDate").value = todayISO();
+  const prevDateEl = document.getElementById("entryDate");
+  const keepDate = (voiceSourceMode === "entry" && prevDateEl && prevDateEl.value) ? prevDateEl.value : todayISO();
+  document.getElementById("entryDate").value = keepDate;
+syncEntryDateUI();
   applyEntryTypeUI(parsed.type || currentType || "+", false);
   document.getElementById("entryAmount").value = (!isNaN(parsed.amount) && parsed.amount > 0) ? String(parsed.amount) : "";
   document.getElementById("entryName").value = parsed.detail || "";
@@ -1848,7 +2355,6 @@ function startVoiceEntry(source) {
 
   rec.onresult = (event) => {
     let interim = "";
-    finalAlts = [];
     for (let i = event.resultIndex; i < event.results.length; i++) {
       const res = event.results[i];
       const t = res[0].transcript;
@@ -1901,6 +2407,149 @@ function startVoiceEntry(source) {
     hideVoiceOverlay();
     if (statusEl) statusEl.textContent = "Mic start nahi hua: " + e.message;
   }
+}
+
+const CAL_MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const CAL_MONTH_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let calTargetId = "entryDate";
+let calViewYear = 2026;
+let calViewMonth = 0;
+
+function offsetISO(days) {
+  const now = new Date();
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + days);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function formatPrettyDate(iso, withYear) {
+  if (!iso || !iso.includes("-")) return iso || "";
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  const mon = CAL_MONTH_SHORT[m - 1] || "";
+  return withYear ? `${String(d).padStart(2, "0")} ${mon} ${y}` : `${String(d).padStart(2, "0")} ${mon}`;
+}
+
+function syncEntryDateUI() {
+  const el = document.getElementById("entryDate");
+  if (!el) return;
+  const val = el.value || todayISO();
+  el.value = val;
+  const t = todayISO();
+  const yest = offsetISO(-1);
+  const bToday = document.getElementById("entryQdToday");
+  const bYest = document.getElementById("entryQdYest");
+  const bCal = document.getElementById("entryDateBtn");
+  const lbl = document.getElementById("entryDateBtnLabel");
+  if (bToday) bToday.classList.toggle("active", val === t);
+  if (bYest) bYest.classList.toggle("active", val === yest);
+  if (bCal) bCal.classList.toggle("active", val !== t && val !== yest);
+  if (lbl) lbl.textContent = formatPrettyDate(val, false);
+}
+
+function setEntryQuickDate(offsetDays) {
+  const el = document.getElementById("entryDate");
+  if (!el) return;
+  el.value = offsetISO(offsetDays);
+  syncEntryDateUI();
+}
+
+function syncViewDateUI() {
+  const el = document.getElementById("viewDate");
+  if (!el) return;
+  const val = el.value || todayISO();
+  const lbl = document.getElementById("viewDateBtnLabel");
+  if (lbl) lbl.textContent = formatPrettyDate(val, true);
+  const todayBtn = document.querySelector(".today-jump-btn");
+  if (todayBtn) todayBtn.classList.toggle("active", val === todayISO());
+}
+
+function openCalendarModal(targetId) {
+  calTargetId = targetId || "entryDate";
+  const el = document.getElementById(calTargetId);
+  const cur = (el && el.value) || todayISO();
+  const parts = cur.split("-").map(Number);
+  if (parts.length === 3 && parts[0] && parts[1]) {
+    calViewYear = parts[0];
+    calViewMonth = parts[1] - 1;
+  } else {
+    const now = new Date();
+    calViewYear = now.getFullYear();
+    calViewMonth = now.getMonth();
+  }
+  renderCalendarGrid();
+  const overlay = document.getElementById("calOverlay");
+  if (overlay) overlay.classList.add("open");
+}
+
+function closeCalendarModal() {
+  const overlay = document.getElementById("calOverlay");
+  if (overlay) overlay.classList.remove("open");
+}
+
+function shiftCalendarMonth(delta) {
+  calViewMonth += delta;
+  if (calViewMonth < 0) {
+    calViewMonth = 11;
+    calViewYear -= 1;
+  } else if (calViewMonth > 11) {
+    calViewMonth = 0;
+    calViewYear += 1;
+  }
+  renderCalendarGrid();
+}
+
+function renderCalendarGrid() {
+  const titleEl = document.getElementById("calMonthTitle");
+  const grid = document.getElementById("calGrid");
+  if (!titleEl || !grid) return;
+  titleEl.textContent = `${CAL_MONTH_NAMES[calViewMonth]} ${calViewYear}`;
+  const targetEl = document.getElementById(calTargetId);
+  const selectedISO = (targetEl && targetEl.value) || todayISO();
+  const tISO = todayISO();
+  const activeDates = new Set();
+  try {
+    getEntries().forEach(e => { if (e && e.date) activeDates.add(e.date); });
+  } catch (e) {}
+  const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+  const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+  grid.innerHTML = "";
+  for (let i = 0; i < firstDay; i++) {
+    const empty = document.createElement("button");
+    empty.type = "button";
+    empty.className = "cal-day empty";
+    empty.disabled = true;
+    grid.appendChild(empty);
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = `${calViewYear}-${String(calViewMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cal-day";
+    btn.textContent = String(d);
+    if (iso === tISO) btn.classList.add("today");
+    if (iso === selectedISO) btn.classList.add("selected");
+    if (activeDates.has(iso)) btn.classList.add("has-data");
+    btn.onclick = () => selectCalendarDate(iso);
+    grid.appendChild(btn);
+  }
+}
+
+function selectCalendarDate(iso) {
+  const el = document.getElementById(calTargetId);
+  if (el) el.value = iso;
+  if (calTargetId === "viewDate") {
+    renderRojmel();
+  } else {
+    syncEntryDateUI();
+  }
+  closeCalendarModal();
+}
+
+function selectCalendarQuick(offsetDays) {
+  selectCalendarDate(offsetISO(offsetDays));
 }
 </script>
 </body></html>
