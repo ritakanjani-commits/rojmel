@@ -1049,11 +1049,14 @@ const res = await fetch(url + "?action=list&sheet=" + encodeURIComponent(sheetNa
 const data = await res.json();
 if (Array.isArray(data.entries)) {
 const cleanEntries = data.entries.map((e) => ({ ...e, type: String(e.type || "").trim() === "-" ? "-" : "+" }));
+const changed = JSON.stringify(cleanEntries) !== JSON.stringify(getEntries());
+lastAutoSyncAt = Date.now();
+if (changed || !silent) {
 setEntries(cleanEntries);
 rebuildAccountsFromEntries(cleanEntries);
-lastAutoSyncAt = Date.now();
 if (status) status.textContent = "Sync complete (" + sheetName + ")! " + cleanEntries.length + " entries mili.";
 refreshVisibleScreenAfterSync();
+}
 } else {
 if (!silent && status) status.textContent = "Sheet response valid nahi hai.";
 }
@@ -1072,19 +1075,24 @@ submitBookInlineForm();
 updateHeaderBookName();
 rebuildAccountsFromEntries(getEntries());
 updateHomeSummary();
+function triggerQuickSync() {
+  if (getScriptUrl() && (Date.now() - lastAutoSyncAt > 2000)) {
+    syncFromSheet(true).catch(() => {});
+  }
+}
 if (getScriptUrl()) {
   syncFromSheet(getEntries().length > 0).catch(() => {});
 }
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && getScriptUrl() && (Date.now() - lastAutoSyncAt > 10000)) {
+  if (document.visibilityState === "visible") triggerQuickSync();
+});
+window.addEventListener("pageshow", triggerQuickSync);
+window.addEventListener("focus", triggerQuickSync);
+setInterval(() => {
+  if (document.visibilityState === "visible" && getScriptUrl()) {
     syncFromSheet(true).catch(() => {});
   }
-});
-window.addEventListener("pageshow", () => {
-  if (getScriptUrl() && (Date.now() - lastAutoSyncAt > 10000)) {
-    syncFromSheet(true).catch(() => {});
-  }
-});
+}, 8000);
 try { history.replaceState({ screen: "homeScreen", modal: false }, "", "#homeScreen"); } catch (e) {}
 
 (function setupKeyboardViewport() {
