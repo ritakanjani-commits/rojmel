@@ -201,7 +201,53 @@ body.kb-open .qd-chip,body.kb-open .qd-cal-btn{height:32px;font-size:12px}
 .cal-foot button.cal-close-btn{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
 .cal-legend{text-align:center;font-size:11px;color:#64748b;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px}
 .cal-legend-dot{width:6px;height:6px;border-radius:50%;background:#0d9488;display:inline-block}
-</style></head><body><header><div class="header-left header-brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 8h6"/><path d="M9 12h4"/><path d="M15 12l2 2 3-3"/></svg></div><button class="book-switcher-btn" id="bookSwitcherBtn" type="button" onclick="openBooksModal()"><span id="activeBookName">Cash Book</span><span class="caret">&#9662;</span></button></div><div class="header-actions"><button class="icon-btn" id="backBtn" style="display:none" onclick="goBackInApp()">Back</button><button class="icon-btn" onclick="openScreen('settingsScreen')">Setup</button></div></header><main><!-- HOME SCREEN --><section id="homeScreen" class="screen active"><button type="button" class="pending-sync-pill" id="pendingSyncPill" onclick="retryPendingSync()"><span class="pending-dot"></span><span id="pendingSyncText">Sync pending &bull; Tap to retry</span></button><div class="hero-card"><div class="hero-top"><span class="hero-label">Aaj Ka Balance</span><span class="hero-pill balanced" id="homeStatusPill">BALANCED</span></div><div class="hero-balance is-balanced" id="homeBalance">&#8377;0</div><div class="hero-stats"><div class="hero-stat"><span>Opening Silak</span><strong id="homeSilak">&#8377;0</strong></div><div class="hero-stat"><span>Today In</span><strong class="in-val" id="homeTodayIn">&#8377;0</strong></div><div class="hero-stat"><span>Today Out</span><strong class="out-val" id="homeTodayOut">&#8377;0</strong></div></div></div><div class="home-buttons"><div class="home-row-2"><button class="tile-btn btn-plus" onclick="openEntry('+')"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></div><div><div class="label">CASH IN (+)</div><div class="sub">Cash aaya entry</div></div></button><button class="tile-btn btn-minus" onclick="openEntry('-')"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></div><div><div class="label">CASH OUT (&minus;)</div><div class="sub">Payment / kharch</div></div></button></div><button class="big-btn btn-view" onclick="openView()"><div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h2M14 14h2M8 18h2M14 18h2"/></svg></div><div><div class="label">EXPENSES VIEW</div><div class="sub">Daily Rojmel &amp; Cash Book</div></div></button><button class="big-btn btn-acct" onclick="openAccounts()"><div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="label">ACCOUNT</div><div class="sub">Party Search &amp; Ledger Balance</div></div></button><button class="voice-home-btn" type="button" onclick="startVoiceEntry('home')"><div class="mic-icon"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></div><div><div class="label">VOICE ENTRY (HI &rarr; EN)</div><div class="sub">Hindi me bolo, English CAPS me save hoga</div></div></button></div><div class="status-msg" id="syncStatus"></div></section><!-- ENTRY SCREEN --><section id="entryScreen" class="screen"><div class="card"><div class="entry-top-row"><span class="badge" id="entryBadge">CASH IN (+)</span><button type="button" class="entry-mic-btn" onclick="startVoiceEntry('entry')"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg>Speak</button></div><div class="type-toggle" id="editTypeToggle" style="display:none"><button type="button" id="togglePlusBtn" onclick="setEditType('+')">CASH IN (+)</button><button type="button" id="toggleMinusBtn" onclick="setEditType('-')">CASH OUT (-)</button></div><div class="entry-date-quick"><input type="hidden" id="entryDate"><button type="button" class="qd-chip" id="entryQdToday" onclick="setEntryQuickDate(0)">Today</button><button type="button" class="qd-chip" id="entryQdYest" onclick="setEntryQuickDate(-1)">Yesterday</button><button type="button" class="qd-cal-btn" id="entryDateBtn" onclick="openCalendarModal('entryDate')"><span>&#128197;</span><span id="entryDateBtnLabel">--/--</span></button></div><label for="entryAmount">1. Amount</label><input type="number" id="entryAmount" inputmode="decimal" placeholder="0.00" step="any"><label for="entryName">2. Party / Account Name</label><div class="autocomplete-wrap" id="acWrap"><input type="text" id="entryName" placeholder="Type name e.g. SANJAY" autocomplete="off" style="text-transform:uppercase"><div class="autocomplete-list" id="acList"></div></div><div class="ac-hint">Purane accounts A to Z list me aayenge. Naya naam likhne par alag account ban jayega.</div><button class="primary-btn" id="saveBtn" onclick="saveEntry()">Done / Save Entry</button><button class="danger-btn" id="deleteBtn" style="display:none" onclick="deleteEditingEntry()">Delete Entry</button><div class="status-msg" id="entryStatus"></div></div></section><!-- ACCOUNTS SEARCH SCREEN --><section id="accountsScreen" class="screen"><div class="card"><h3 style="margin-top:0;margin-bottom:8px">Account Search</h3><input type="text" id="accountSearch" placeholder="Account naam likhein..." oninput="renderAccountsList()" style="text-transform:uppercase"><div class="accounts-list-box" id="accountsListBox"></div><div class="status-msg" id="accountsCountMsg"></div></div></section><!-- ACCOUNT LEDGER SCREEN --><section id="ledgerScreen" class="screen"><div class="card"><div class="ledger-header"><div class="ledger-title" id="ledgerAccountTitle">ACCOUNT</div><button class="small-btn" onclick="openAccounts()">All Accounts</button></div><div class="ledger-sheet"><div class="ledger-top-head"><div class="inc-h">INCOME (+)</div><div class="exp-h">EXPENSE (&minus;)</div></div><div class="ledger-sub-head"><div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div><div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div></div><div class="ledger-cols"><div class="ledger-col" id="ledgerIncCol"></div><div class="ledger-col" id="ledgerExpCol"></div></div><div class="ledger-totals-row"><div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalInc" style="color:var(--plus)">0.0</div></div><div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalExp" style="color:var(--minus)">0.0</div></div></div></div><div class="edit-hint">Kisi bhi entry par tap karke Edit ya Delete karein</div><div class="ledger-diff-box"><div class="ledger-diff-line"><span>Total Income (+)</span><span id="ledgerSumInc" style="color:var(--plus)">0.0</span></div><div class="ledger-diff-line"><span>Total Expense (&minus;)</span><span id="ledgerSumExp" style="color:var(--minus)">0.0</span></div><div class="ledger-diff-line net"><span>Balance / Difference</span><span id="ledgerNetBal">0.0</span></div></div><div class="share-fab-wrap"><button class="share-wa-btn" onclick="shareLedgerWhatsApp()">&#128228; WhatsApp Share</button></div></div></section><!-- EXPENSES VIEW SCREEN --><section id="viewScreen" class="screen"><div class="date-bar"><button onclick="shiftDate(-1)">&lt;</button><input type="hidden" id="viewDate"><button type="button" class="date-display-btn" id="viewDateBtn" onclick="openCalendarModal('viewDate')"><span>&#128197;</span><span id="viewDateBtnLabel">--/--/--</span></button><button type="button" class="today-jump-btn" onclick="jumpRojmelToday()">Today</button><button onclick="shiftDate(1)">&gt;</button></div><div class="rojmel-sheet"><div class="rojmel-top"><div class="title">ROJMEL</div><div class="datelbl">DATE</div><div class="dateval" id="rojmelDateLabel">--/--/--</div></div><div class="rojmel-grid"><div class="rojmel-col" id="plusCol"></div><div class="rojmel-col" id="minusCol"></div></div><div class="rojmel-totals"><div class="tot-cell"><div class="amt" id="totalPlus">0.0</div><div class="lbl">TOTAL +</div></div><div class="tot-cell"><div class="amt" id="totalMinus">0.0</div><div class="lbl">TOTAL &minus;</div></div></div><div class="rojmel-balance"><div></div><div class="bal-box"><div class="amt" id="closingBalance">0.0</div><div class="lbl">BALANCE</div></div></div></div><div class="edit-hint">Kisi bhi entry par double tap karke Edit ya Delete karein</div><div class="rojmel-actions-bar"><button type="button" class="rojmel-share-btn" onclick="shareRojmelWhatsApp()">&#128228; Share Daily Report (WhatsApp)</button></div><div class="status-msg" id="viewStatus"></div></section><!-- SETUP SCREEN --><section id="settingsScreen" class="screen"><div class="card"><h3 style="margin-top:0">Setup (<span id="settingsBookLabel">Cash Book</span>)</h3><label for="scriptUrlInput">Apps Script Web App URL</label><input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec"><label for="openingSilakInput">Starting Opening Silak (Optional)</label><input type="number" id="openingSilakInput" inputmode="decimal" placeholder="0" step="any"><button class="primary-btn" onclick="saveSettings()">Save Setup</button><button class="primary-btn" style="background:#475569;margin-top:10px" onclick="syncFromSheet()">Refresh from Google Sheet</button><div class="backup-row"><button type="button" class="backup-btn" onclick="exportBookCSV()">Export CSV</button><button type="button" class="backup-btn" onclick="backupBookJSON()">Backup JSON</button></div><div class="status-msg" id="settingsStatus"></div></div></section></main><!-- ACCOUNTS (BOOKS) SWITCHER MODAL --><div class="modal-overlay" id="booksModalOverlay" onclick="if (event.target === this) closeBooksModal()"><div class="books-modal" role="dialog" aria-modal="true" aria-labelledby="booksModalTitle"><div class="books-modal-head"><div class="books-modal-title" id="booksModalTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v1a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9"/><path d="M5 12v8h14v-8"/><path d="M9 20v-4h6v4"/></svg><span>Accounts</span></div><button type="button" class="books-edit-btn" id="booksEditToggleBtn" onclick="toggleBooksEditMode()">&#9998; Edit</button></div><div class="books-search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" class="books-search-input" id="booksSearchInput" placeholder="Search account..." oninput="renderBooksList()"></div><div class="books-list" id="booksList"></div><div class="books-add-form" id="booksInlineForm"><input type="text" id="booksInlineInput" placeholder="Account name..." maxlength="40"><button type="button" class="save-acc-btn" onclick="submitBookInlineForm()">Save</button><button type="button" class="cancel-acc-btn" onclick="cancelBookInlineForm()">Cancel</button></div><button type="button" class="books-add-btn" id="booksAddBtn" onclick="showAddBookForm()">Add Account</button></div></div>
+
+/* === ACCOUNTS SILAK PANEL (EXPENSES VIEW) === */
+.books-silak-card{background:#fff;border:1px solid #d1fae5;border-radius:16px;margin-top:14px;padding:12px 14px;box-shadow:0 4px 14px rgba(4,47,46,0.06)}
+.books-silak-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #e2e8f0}
+.books-silak-title{font-size:12px;font-weight:800;letter-spacing:.6px;color:#042F2E;text-transform:uppercase}
+.books-silak-date{font-size:11px;font-weight:700;color:#0D9488;background:#f0fdfa;border:1px solid #99f6e4;border-radius:999px;padding:2px 8px}
+.books-silak-list{display:flex;flex-direction:column;gap:6px}
+.books-silak-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:11px;background:#f8fafc;border:1px solid #e2e8f0;cursor:pointer;transition:transform .12s,background .12s,border-color .12s}
+.books-silak-row:active{transform:scale(.99)}
+.books-silak-row.active{background:#f0fdfa;border-color:#0D9488}
+.books-silak-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.books-silak-dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1;flex-shrink:0}
+.books-silak-row.active .books-silak-dot{background:#0D9488}
+.books-silak-name{font-size:14px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.books-silak-pill{font-size:9px;font-weight:800;color:#0F766E;background:#ccfbf1;border-radius:999px;padding:2px 6px;flex-shrink:0;text-transform:uppercase;letter-spacing:.4px}
+.books-silak-bal{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.books-silak-bal.plus{color:var(--plus)}
+.books-silak-bal.minus{color:var(--minus)}
+.books-silak-bal.zero{color:#b45309}
+.books-silak-total{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:9px;border-top:1.5px dashed #cbd5e1;font-size:13px;font-weight:800;color:#042F2E}
+.books-silak-total .amt{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}
+.book-row-bal{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;margin-left:auto;padding-left:8px;white-space:nowrap}
+.book-row-bal.plus{color:var(--plus)}
+.book-row-bal.minus{color:var(--minus)}
+.book-row-bal.zero{color:#b45309}
+/* === FACE / BIOMETRIC LOCK === */
+.lock-card{margin-top:14px;border:1px solid #d1fae5}
+.lock-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lock-info h4{margin:0 0 3px;font-size:15px;color:#042F2E;display:flex;align-items:center;gap:6px}
+.lock-info p{margin:0;font-size:12px;color:#64748b;line-height:1.35}
+.lock-switch{position:relative;display:inline-block;width:50px;height:28px;flex-shrink:0}
+.lock-switch input{opacity:0;width:0;height:0}
+.lock-slider{position:absolute;cursor:pointer;inset:0;background:#cbd5e1;border-radius:999px;transition:.2s}
+.lock-slider:before{position:absolute;content:"";height:22px;width:22px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.lock-switch input:checked + .lock-slider{background:#0D9488}
+.lock-switch input:checked + .lock-slider:before{transform:translateX(22px)}
+.lock-status-line{margin-top:10px;font-size:12px;font-weight:600;color:#0F766E}
+.app-lock-overlay{position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#042F2E 0%,#064E3B 55%,#0F766E 100%);display:none;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff}
+.app-lock-overlay.open{display:flex}
+.app-lock-box{max-width:300px;width:100%}
+.app-lock-icon{width:76px;height:76px;border-radius:22px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.app-lock-box h2{margin:0 0 8px;font-size:22px;font-weight:800;letter-spacing:-.2px}
+.app-lock-box p{margin:0 0 22px;font-size:14px;color:rgba(255,255,255,.82);line-height:1.45}
+.app-lock-btn{width:100%;border:0;border-radius:14px;background:#F59E0B;color:#042F2E;font-size:16px;font-weight:800;padding:14px 18px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.app-lock-btn:active{transform:scale(.98)}
+.app-lock-msg{margin-top:12px;font-size:12px;color:#fde68a;min-height:16px}
+</style></head><body><header><div class="header-left header-brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 8h6"/><path d="M9 12h4"/><path d="M15 12l2 2 3-3"/></svg></div><button class="book-switcher-btn" id="bookSwitcherBtn" type="button" onclick="openBooksModal()"><span id="activeBookName">Cash Book</span><span class="caret">&#9662;</span></button></div><div class="header-actions"><button class="icon-btn" id="backBtn" style="display:none" onclick="goBackInApp()">Back</button><button class="icon-btn" onclick="openScreen('settingsScreen')">Setup</button></div></header><main><!-- HOME SCREEN --><section id="homeScreen" class="screen active"><button type="button" class="pending-sync-pill" id="pendingSyncPill" onclick="retryPendingSync()"><span class="pending-dot"></span><span id="pendingSyncText">Sync pending &bull; Tap to retry</span></button><div class="hero-card"><div class="hero-top"><span class="hero-label">Aaj Ka Balance</span><span class="hero-pill balanced" id="homeStatusPill">BALANCED</span></div><div class="hero-balance is-balanced" id="homeBalance">&#8377;0</div><div class="hero-stats"><div class="hero-stat"><span>Opening Silak</span><strong id="homeSilak">&#8377;0</strong></div><div class="hero-stat"><span>Today In</span><strong class="in-val" id="homeTodayIn">&#8377;0</strong></div><div class="hero-stat"><span>Today Out</span><strong class="out-val" id="homeTodayOut">&#8377;0</strong></div></div></div><div class="home-buttons"><div class="home-row-2"><button class="tile-btn btn-plus" onclick="openEntry('+')"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></div><div><div class="label">CASH IN (+)</div><div class="sub">Cash aaya entry</div></div></button><button class="tile-btn btn-minus" onclick="openEntry('-')"><div class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></div><div><div class="label">CASH OUT (&minus;)</div><div class="sub">Payment / kharch</div></div></button></div><button class="big-btn btn-view" onclick="openView()"><div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h2M14 14h2M8 18h2M14 18h2"/></svg></div><div><div class="label">EXPENSES VIEW</div><div class="sub">Daily Rojmel &amp; Cash Book</div></div></button><button class="big-btn btn-acct" onclick="openAccounts()"><div class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="label">ACCOUNT</div><div class="sub">Party Search &amp; Ledger Balance</div></div></button><button class="voice-home-btn" type="button" onclick="startVoiceEntry('home')"><div class="mic-icon"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></div><div><div class="label">VOICE ENTRY (HI &rarr; EN)</div><div class="sub">Hindi me bolo, English CAPS me save hoga</div></div></button></div><div class="status-msg" id="syncStatus"></div></section><!-- ENTRY SCREEN --><section id="entryScreen" class="screen"><div class="card"><div class="entry-top-row"><span class="badge" id="entryBadge">CASH IN (+)</span><button type="button" class="entry-mic-btn" onclick="startVoiceEntry('entry')"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg>Speak</button></div><div class="type-toggle" id="editTypeToggle" style="display:none"><button type="button" id="togglePlusBtn" onclick="setEditType('+')">CASH IN (+)</button><button type="button" id="toggleMinusBtn" onclick="setEditType('-')">CASH OUT (-)</button></div><div class="entry-date-quick"><input type="hidden" id="entryDate"><button type="button" class="qd-chip" id="entryQdToday" onclick="setEntryQuickDate(0)">Today</button><button type="button" class="qd-chip" id="entryQdYest" onclick="setEntryQuickDate(-1)">Yesterday</button><button type="button" class="qd-cal-btn" id="entryDateBtn" onclick="openCalendarModal('entryDate')"><span>&#128197;</span><span id="entryDateBtnLabel">--/--</span></button></div><label for="entryAmount">1. Amount</label><input type="number" id="entryAmount" inputmode="decimal" placeholder="0.00" step="any"><label for="entryName">2. Party / Account Name</label><div class="autocomplete-wrap" id="acWrap"><input type="text" id="entryName" placeholder="Type name e.g. SANJAY" autocomplete="off" style="text-transform:uppercase"><div class="autocomplete-list" id="acList"></div></div><div class="ac-hint">Purane accounts A to Z list me aayenge. Naya naam likhne par alag account ban jayega.</div><button class="primary-btn" id="saveBtn" onclick="saveEntry()">Done / Save Entry</button><button class="danger-btn" id="deleteBtn" style="display:none" onclick="deleteEditingEntry()">Delete Entry</button><div class="status-msg" id="entryStatus"></div></div></section><!-- ACCOUNTS SEARCH SCREEN --><section id="accountsScreen" class="screen"><div class="card"><h3 style="margin-top:0;margin-bottom:8px">Account Search</h3><input type="text" id="accountSearch" placeholder="Account naam likhein..." oninput="renderAccountsList()" style="text-transform:uppercase"><div class="accounts-list-box" id="accountsListBox"></div><div class="status-msg" id="accountsCountMsg"></div></div></section><!-- ACCOUNT LEDGER SCREEN --><section id="ledgerScreen" class="screen"><div class="card"><div class="ledger-header"><div class="ledger-title" id="ledgerAccountTitle">ACCOUNT</div><button class="small-btn" onclick="openAccounts()">All Accounts</button></div><div class="ledger-sheet"><div class="ledger-top-head"><div class="inc-h">INCOME (+)</div><div class="exp-h">EXPENSE (&minus;)</div></div><div class="ledger-sub-head"><div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div><div class="ledger-sub-cell"><div>Date</div><div>Amount</div></div></div><div class="ledger-cols"><div class="ledger-col" id="ledgerIncCol"></div><div class="ledger-col" id="ledgerExpCol"></div></div><div class="ledger-totals-row"><div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalInc" style="color:var(--plus)">0.0</div></div><div class="ledger-tot-cell"><div>TOTAL</div><div id="ledgerTotalExp" style="color:var(--minus)">0.0</div></div></div></div><div class="edit-hint">Kisi bhi entry par tap karke Edit ya Delete karein</div><div class="ledger-diff-box"><div class="ledger-diff-line"><span>Total Income (+)</span><span id="ledgerSumInc" style="color:var(--plus)">0.0</span></div><div class="ledger-diff-line"><span>Total Expense (&minus;)</span><span id="ledgerSumExp" style="color:var(--minus)">0.0</span></div><div class="ledger-diff-line net"><span>Balance / Difference</span><span id="ledgerNetBal">0.0</span></div></div><div class="share-fab-wrap"><button class="share-wa-btn" onclick="shareLedgerWhatsApp()">&#128228; WhatsApp Share</button></div></div></section><!-- EXPENSES VIEW SCREEN --><section id="viewScreen" class="screen"><div class="date-bar"><button onclick="shiftDate(-1)">&lt;</button><input type="hidden" id="viewDate"><button type="button" class="date-display-btn" id="viewDateBtn" onclick="openCalendarModal('viewDate')"><span>&#128197;</span><span id="viewDateBtnLabel">--/--/--</span></button><button type="button" class="today-jump-btn" onclick="jumpRojmelToday()">Today</button><button onclick="shiftDate(1)">&gt;</button></div><div class="rojmel-sheet"><div class="rojmel-top"><div class="title">ROJMEL</div><div class="datelbl">DATE</div><div class="dateval" id="rojmelDateLabel">--/--/--</div></div><div class="rojmel-grid"><div class="rojmel-col" id="plusCol"></div><div class="rojmel-col" id="minusCol"></div></div><div class="rojmel-totals"><div class="tot-cell"><div class="amt" id="totalPlus">0.0</div><div class="lbl">TOTAL +</div></div><div class="tot-cell"><div class="amt" id="totalMinus">0.0</div><div class="lbl">TOTAL &minus;</div></div></div><div class="rojmel-balance"><div></div><div class="bal-box"><div class="amt" id="closingBalance">0.0</div><div class="lbl">BALANCE</div></div></div></div><div class="edit-hint">Kisi bhi entry par double tap karke Edit ya Delete karein</div><div class="rojmel-actions-bar"><button type="button" class="rojmel-share-btn" onclick="shareRojmelWhatsApp()">&#128228; Share Daily Report (WhatsApp)</button></div><div class="status-msg" id="viewStatus"></div><div class="books-silak-card" id="viewBooksSilakCard"></div></section><!-- SETUP SCREEN --><section id="settingsScreen" class="screen"><div class="card"><h3 style="margin-top:0">Setup (<span id="settingsBookLabel">Cash Book</span>)</h3><label for="scriptUrlInput">Apps Script Web App URL</label><input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec"><label for="openingSilakInput">Starting Opening Silak (Optional)</label><input type="number" id="openingSilakInput" inputmode="decimal" placeholder="0" step="any"><button class="primary-btn" onclick="saveSettings()">Save Setup</button><button class="primary-btn" style="background:#475569;margin-top:10px" onclick="syncFromSheet()">Refresh from Google Sheet</button><div class="backup-row"><button type="button" class="backup-btn" onclick="exportBookCSV()">Export CSV</button><button type="button" class="backup-btn" onclick="backupBookJSON()">Backup JSON</button></div><div class="status-msg" id="settingsStatus"></div></div><div class="card lock-card"><div class="lock-row"><div class="lock-info"><h4>&#128274; Face Lock</h4><p id="appLockDesc">App kholne par Face / Fingerprint / Screen Lock maangega</p></div><label class="lock-switch" aria-label="Face Lock toggle"><input type="checkbox" id="appLockToggle" onchange="toggleAppLock(this.checked)"><span class="lock-slider"></span></label></div><div class="lock-status-line" id="appLockStatus"></div><button type="button" class="primary-btn" id="appLockTestBtn" style="display:none;background:#0F766E;margin-top:10px" onclick="requestAppUnlock()">Lock Test Karein</button></div></section></main><!-- ACCOUNTS (BOOKS) SWITCHER MODAL --><div class="modal-overlay" id="booksModalOverlay" onclick="if (event.target === this) closeBooksModal()"><div class="books-modal" role="dialog" aria-modal="true" aria-labelledby="booksModalTitle"><div class="books-modal-head"><div class="books-modal-title" id="booksModalTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v1a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9"/><path d="M5 12v8h14v-8"/><path d="M9 20v-4h6v4"/></svg><span>Accounts</span></div><button type="button" class="books-edit-btn" id="booksEditToggleBtn" onclick="toggleBooksEditMode()">&#9998; Edit</button></div><div class="books-search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" class="books-search-input" id="booksSearchInput" placeholder="Search account..." oninput="renderBooksList()"></div><div class="books-list" id="booksList"></div><div class="books-add-form" id="booksInlineForm"><input type="text" id="booksInlineInput" placeholder="Account name..." maxlength="40"><button type="button" class="save-acc-btn" onclick="submitBookInlineForm()">Save</button><button type="button" class="cancel-acc-btn" onclick="cancelBookInlineForm()">Cancel</button></div><button type="button" class="books-add-btn" id="booksAddBtn" onclick="showAddBookForm()">Add Account</button></div></div>
 <div class="done-overlay" id="doneOverlay" aria-live="polite"><div class="done-card"><div class="done-circle"><svg viewBox="0 0 36 36"><path d="M8 19l6.5 6.5L28 11"/></svg></div><div class="done-text" id="doneOverlayText">Done!</div></div></div><div class="voice-overlay" id="voiceOverlay" aria-live="polite"><div class="voice-card"><div class="voice-handle"></div><div class="voice-lang-row"><button type="button" class="voice-lang-btn active" id="vLangHi" onclick="setVoiceLang('hi-IN', true)">हिंदी / Hinglish</button><button type="button" class="voice-lang-btn" id="vLangEn" onclick="setVoiceLang('en-IN', true)">English (IN)</button></div><div class="voice-orb-wrap"><div class="voice-eq" id="voiceEqL"><span></span><span></span><span></span></div><div class="voice-pulse" onclick="retryVoiceFromConfirm()" title="Dubara Bolo"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 1 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/></svg></div><div class="voice-eq" id="voiceEqR"><span></span><span></span><span></span></div></div><div class="voice-title" id="voiceTitle">Sun raha hu...</div><div class="voice-sub" id="voiceSub">Bolo: "5000 cash in Ramesh" ya "500 petrol kharch"</div><div class="voice-heard" id="voiceHeard">Boliye...</div><div class="voice-en-preview" id="vpEnglishPreview"></div><div class="voice-preview" id="voicePreview" onclick="toggleVoicePendingType()"><span class="vp-pill" id="vpType">CASH IN</span><span id="vpAmt">₹0</span><span id="vpName">Party</span><span class="vp-match" id="vpMatch"></span></div><div class="voice-confirm-hint" id="voiceConfirmHint">Sahi hai to Save dabayein (ya green/red badge tap karke IN/OUT badlein)</div><div class="voice-alts" id="voiceAlts"></div><a class="voice-apk-btn" id="voiceApkBtn" href="https://github.com/ritakanjani-commits/rojmel/releases/download/expenses-book-latest/ExpensesBook.apk">Naya APK Download Karein</a><div class="voice-actions"><button type="button" class="voice-cancel-btn" id="voiceCloseBtn" onclick="stopVoiceEntry()">Cancel</button><button type="button" class="voice-retry-btn" id="voiceRetryBtn" onclick="retryVoiceFromConfirm()">Dubara Bolo</button><button type="button" class="voice-edit-btn" id="voiceEditBtn" onclick="editVoicePending()">Edit</button><button type="button" class="voice-save-btn" id="voiceSaveBtn" onclick="confirmVoicePendingSave()">Save</button><button type="button" class="voice-done-btn" id="voiceDoneBtn" onclick="finishVoiceEntry()">Stop &amp; Done</button></div></div></div><div class="cal-overlay" id="calOverlay" onclick="if(event.target===this)closeCalendarModal()"><div class="cal-modal" role="dialog" aria-modal="true" aria-label="Select Date"><div class="cal-head"><button type="button" class="cal-nav-btn" onclick="shiftCalendarMonth(-1)" aria-label="Previous month">&lsaquo;</button><div class="cal-month-title" id="calMonthTitle">Month Year</div><button type="button" class="cal-nav-btn" onclick="shiftCalendarMonth(1)" aria-label="Next month">&rsaquo;</button></div><div class="cal-weekdays"><div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div></div><div class="cal-grid" id="calGrid"></div><div class="cal-legend"><span class="cal-legend-dot"></span><span>Dot = entries saved on that day</span></div><div class="cal-foot"><button type="button" onclick="selectCalendarQuick(-1)">Yesterday</button><button type="button" class="cal-today-btn" onclick="selectCalendarQuick(0)">Today</button><button type="button" class="cal-close-btn" onclick="closeCalendarModal()">Close</button></div></div></div><script>
 const STORAGE_KEY = "expenses_book_entries_v1";
 const ACCOUNTS_KEY = "expenses_book_accounts_v1";
@@ -475,6 +521,7 @@ return true;
 return false;
 }
 window.handleAppBack = function () {
+if (document.getElementById("appLockOverlay")?.classList.contains("open")) return false;
 return goBackInApp();
 };
 window.addEventListener("popstate", (e) => {
@@ -559,6 +606,13 @@ const nameSpan = document.createElement("span");
 nameSpan.className = "book-row-name";
 nameSpan.textContent = book.name;
 row.appendChild(nameSpan);
+if (!booksEditMode) {
+const balVal = computeBookBalanceUpTo(book.id, todayISO());
+const balSpan = document.createElement("span");
+balSpan.className = "book-row-bal " + (balVal > 0.005 ? "plus" : (balVal < -0.005 ? "minus" : "zero"));
+balSpan.textContent = formatINR(balVal);
+row.appendChild(balSpan);
+}
 if (booksEditMode) {
 const actions = document.createElement("div");
 actions.className = "book-row-actions";
@@ -1294,6 +1348,7 @@ document.getElementById("totalMinus").textContent = formatINR(s.totalMinus, fals
 const cbEl = document.getElementById("closingBalance");
 cbEl.textContent = formatINR(s.balance, false);
 cbEl.style.color = s.balance > 0.005 ? "var(--plus)" : (s.balance < -0.005 ? "var(--minus)" : "#b45309");
+renderBooksSilakPanel(iso);
 }
 function jumpRojmelToday() {
 const el = document.getElementById("viewDate");
@@ -2636,5 +2691,173 @@ function selectCalendarDate(iso) {
 function selectCalendarQuick(offsetDays) {
   selectCalendarDate(offsetISO(offsetDays));
 }
+
+/* === MULTI-BOOK SILAK PANEL (EXPENSES VIEW) === */
+function bookEntriesKeyById(bookId) {
+  return bookId === DEFAULT_BOOK_ID ? STORAGE_KEY : `${STORAGE_KEY}_${bookId}`;
+}
+function bookSilakKeyById(bookId) {
+  return bookId === DEFAULT_BOOK_ID ? SILAK_KEY : `${SILAK_KEY}_${bookId}`;
+}
+function computeBookBalanceUpTo(bookId, targetIso) {
+  const iso = targetIso || todayISO();
+  let bal = parseFloat(localStorage.getItem(bookSilakKeyById(bookId)) || "0") || 0;
+  let list = [];
+  try {
+    const raw = JSON.parse(localStorage.getItem(bookEntriesKeyById(bookId)) || "[]");
+    if (Array.isArray(raw)) list = raw;
+  } catch (e) {}
+  for (let i = 0; i < list.length; i++) {
+    const e = list[i];
+    if (!e || !e.date || e.date > iso) continue;
+    const amt = Number(e.amount) || 0;
+    bal += e.type === "-" ? -amt : amt;
+  }
+  return bal;
+}
+function switchBookFromView(bookId) {
+  const currentIso = (document.getElementById("viewDate") && document.getElementById("viewDate").value) || todayISO();
+  if (bookId === getActiveBookId()) return;
+  localStorage.setItem(ACTIVE_BOOK_KEY, bookId);
+  updateHeaderBookName();
+  currentLedgerAccount = "";
+  const vd = document.getElementById("viewDate");
+  if (vd) vd.value = currentIso;
+  updateHomeSummary();
+  renderRojmel();
+  triggerHaptic(18);
+}
+function renderBooksSilakPanel(targetIso) {
+  const card = document.getElementById("viewBooksSilakCard");
+  if (!card) return;
+  const iso = targetIso || (document.getElementById("viewDate") && document.getElementById("viewDate").value) || todayISO();
+  const books = getBooks();
+  const activeId = getActiveBookId();
+  let totalBal = 0;
+  const rowsHtml = books.map(book => {
+    const bal = computeBookBalanceUpTo(book.id, iso);
+    totalBal += bal;
+    const cls = bal > 0.005 ? "plus" : (bal < -0.005 ? "minus" : "zero");
+    const isAct = book.id === activeId;
+    const safeId = escapeHTML(book.id).replace(/'/g, "\\'");
+    return `<div class="books-silak-row${isAct ? " active" : ""}" onclick="switchBookFromView('${safeId}')">` +
+      `<div class="books-silak-left">` +
+      `<span class="books-silak-dot"></span>` +
+      `<span class="books-silak-name">${escapeHTML(book.name)}</span>` +
+      (isAct ? `<span class="books-silak-pill">Active</span>` : ``) +
+      `</div>` +
+      `<span class="books-silak-bal ${cls}">${formatINR(bal)}</span>` +
+      `</div>`;
+  }).join("");
+  const totalCls = totalBal > 0.005 ? "plus" : (totalBal < -0.005 ? "minus" : "zero");
+  const totalHtml = books.length > 1
+    ? `<div class="books-silak-total"><span>TOTAL SILAK (${books.length} Accounts)</span><span class="amt books-silak-bal ${totalCls}">${formatINR(totalBal)}</span></div>`
+    : ``;
+  card.innerHTML =
+    `<div class="books-silak-head">` +
+    `<span class="books-silak-title">Accounts Silak</span>` +
+    `<span class="books-silak-date">${formatShortDate(iso)}</span>` +
+    `</div>` +
+    `<div class="books-silak-list">${rowsHtml}</div>` +
+    totalHtml;
+}
+
+/* === FACE / BIOMETRIC APP LOCK === */
+const APP_LOCK_KEY = "expenses_book_app_lock_v1";
+function hasNativeLock() {
+  try {
+    return !!(window.RojmelNative && typeof window.RojmelNative.setAppLockEnabled === "function");
+  } catch (e) {
+    return false;
+  }
+}
+function isAppLockEnabled() {
+  if (hasNativeLock()) {
+    try { return !!window.RojmelNative.isAppLockEnabled(); } catch (e) {}
+  }
+  return localStorage.getItem(APP_LOCK_KEY) === "1";
+}
+function refreshAppLockUI(msg) {
+  const toggle = document.getElementById("appLockToggle");
+  const statusEl = document.getElementById("appLockStatus");
+  const testBtn = document.getElementById("appLockTestBtn");
+  const descEl = document.getElementById("appLockDesc");
+  const enabled = isAppLockEnabled();
+  if (toggle) toggle.checked = enabled;
+  if (!hasNativeLock()) {
+    if (toggle) {
+      toggle.checked = false;
+      toggle.disabled = true;
+    }
+    if (descEl) descEl.textContent = "Face / Fingerprint Lock Android APK me available hai";
+    if (statusEl) statusEl.textContent = msg || "Browser mode me Face Lock supported nahi hai. ExpensesBook.apk update karein.";
+    if (testBtn) testBtn.style.display = "none";
+    return;
+  }
+  if (toggle) toggle.disabled = false;
+  let avail = true;
+  try {
+    if (typeof window.RojmelNative.hasBiometricLock === "function") {
+      avail = !!window.RojmelNative.hasBiometricLock();
+    }
+  } catch (e) {}
+  if (descEl) {
+    descEl.textContent = avail
+      ? "App kholne par Face / Fingerprint / Screen Lock maangega"
+      : "Pehle phone Settings me Face Lock ya Screen Lock set karein";
+  }
+  if (statusEl) {
+    if (msg) statusEl.textContent = msg;
+    else statusEl.textContent = enabled ? "ON — App safe hai (Face / Screen Lock active)" : "OFF — Abhi koi lock nahi laga hai";
+  }
+  if (testBtn) testBtn.style.display = enabled ? "block" : "none";
+}
+function setAppLockOverlay(locked, msg) {
+  const ov = document.getElementById("appLockOverlay");
+  const msgEl = document.getElementById("appLockMsg");
+  if (ov) ov.classList.toggle("open", !!locked);
+  if (msgEl) msgEl.textContent = msg || "";
+}
+function requestAppUnlock() {
+  if (!hasNativeLock()) return;
+  try {
+    window.RojmelNative.requestUnlock();
+  } catch (e) {
+    setAppLockOverlay(true, "Unlock prompt start nahi ho paya.");
+  }
+}
+function toggleAppLock(wantEnable) {
+  if (!hasNativeLock()) {
+    refreshAppLockUI("Face Lock sirf Android APK me chalta hai.");
+    return;
+  }
+  try {
+    window.RojmelNative.setAppLockEnabled(!!wantEnable);
+  } catch (e) {
+    refreshAppLockUI("Lock setting update nahi ho payi.");
+  }
+}
+window.onNativeLockState = function (locked, msg) {
+  setAppLockOverlay(!!locked, msg || "");
+};
+window.onNativeLockSetting = function (enabled, msg) {
+  localStorage.setItem(APP_LOCK_KEY, enabled ? "1" : "0");
+  refreshAppLockUI(msg || "");
+};
+(function initAppLockAndSilak() {
+  try {
+    refreshAppLockUI();
+    if (hasNativeLock() && typeof window.RojmelNative.isAppLocked === "function") {
+      if (window.RojmelNative.isAppLocked()) {
+        setAppLockOverlay(true, "");
+      }
+    }
+  } catch (e) {}
+  try {
+    if (document.getElementById("viewBooksSilakCard")) {
+      renderBooksSilakPanel((document.getElementById("viewDate") && document.getElementById("viewDate").value) || todayISO());
+    }
+  } catch (e) {}
+})();
 </script>
-</body></html>
+<div class="app-lock-overlay" id="appLockOverlay" role="dialog" aria-modal="true" aria-label="App Locked"><div class="app-lock-box"><div class="app-lock-icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FDE68A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h2>Expenses Book Locked</h2><p>Continue karne ke liye Face, Fingerprint ya Screen Lock se unlock karein</p><button type="button" class="app-lock-btn" onclick="requestAppUnlock()">Unlock with Face</button><div class="app-lock-msg" id="appLockMsg"></div></div></div></body></html>
