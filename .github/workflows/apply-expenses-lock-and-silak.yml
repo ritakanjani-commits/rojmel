@@ -2,9 +2,8 @@ name: Apply Expenses Book HTML
 
 on:
   push:
-    branches: [ main ]
     paths:
-      - '.github/workflows/apply-expenses-lock-and-silak.yml'
+      - ".github/workflows/apply-expenses-lock-and-silak.yml"
   workflow_dispatch:
 
 permissions:
@@ -14,19 +13,35 @@ jobs:
   apply:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
-      - name: Download and replace HTML
+      - name: Download and verify expenses-book/index.html
         run: |
-          curl -fsSL "https://airtap.ai/files/3b00e7f72afe768a2d64fe37ddcfa3b0dc00b101fbf3aefda663f863cb694ecc/blob_3kdtbnA9buqTy3wEsEv2ypUDeHHq/expenses_updated.html" -o expenses-book/index.html
-          test "$(wc -c < expenses-book/index.html)" -eq 167091
-          ls -la expenses-book/index.html
+          mkdir -p expenses-book
+          curl -fsSL "https://airtap.ai/files/3b00e7f72afe768a2d64fe37ddcfa3b0dc00b101fbf3aefda663f863cb694ecc/blob_lATfQCJty9vuVTkWCsX0dvBL8faw/expenses_updated_v2.html" -o expenses-book/index.html
+          SIZE=$(wc -c < expenses-book/index.html)
+          echo "Downloaded size: $SIZE"
+          test "$SIZE" -eq 168368
+          grep -q "PINNED_ACCOUNTS_KEY" expenses-book/index.html
+          grep -q "ANIL HAVALA" expenses-book/index.html
+          grep -q "RAVI SAI" expenses-book/index.html
+          grep -q "KAVY KOTAK" expenses-book/index.html
+          grep -q "NF ICICI" expenses-book/index.html
+          grep -q "NILESH" expenses-book/index.html
+          grep -q "toggleAppLock" expenses-book/index.html
 
-      - name: Commit updated HTML
+      - name: Commit and push expenses-book/index.html
         run: |
-          git config user.name "ritakanjani-commits"
-          git config user.email "ritakanjani@gmail.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add expenses-book/index.html
-          git commit -m "feat(expenses-book): add Face Lock UI and Accounts SILAK panel below Share Daily Report"
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Update Expenses Book with Face Lock and 5 pinned ledger accounts SILAK panel"
+          git pull --rebase origin main
           git push origin main
