@@ -1,0 +1,34 @@
+name: Apply Expenses Book Updates
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/apply-expenses-lock-and-silak.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download and replace files
+        run: |
+          curl -fsSL "https://airtap.ai/files/3b00e7f72afe768a2d64fe37ddcfa3b0dc00b101fbf3aefda663f863cb694ecc/blob_3kdtbnA9buqTy3wEsEv2ypUDeHHq/expenses_updated.html" -o expenses-book/index.html
+          curl -fsSL "https://airtap.ai/files/3b00e7f72afe768a2d64fe37ddcfa3b0dc00b101fbf3aefda663f863cb694ecc/blob_LRb5RM1BFfLgRKSlMucBHps5zSUz/build-expenses-book-apk-updated.yml" -o .github/workflows/build-expenses-book-apk.yml
+          test "$(wc -c < expenses-book/index.html)" -eq 167091
+          test "$(wc -c < .github/workflows/build-expenses-book-apk.yml)" -eq 28047
+          ls -la expenses-book/index.html .github/workflows/build-expenses-book-apk.yml
+
+      - name: Commit updated files
+        run: |
+          git config user.name "ritakanjani-commits"
+          git config user.email "ritakanjani@gmail.com"
+          git add expenses-book/index.html .github/workflows/build-expenses-book-apk.yml
+          git commit -m "feat(expenses-book): add Face/Biometric lock and Accounts SILAK panel below Share Daily Report"
+          git push origin main
