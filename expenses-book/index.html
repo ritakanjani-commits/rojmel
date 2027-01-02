@@ -2727,32 +2727,66 @@ function switchBookFromView(bookId) {
   renderRojmel();
   triggerHaptic(18);
 }
+const PINNED_ACCOUNTS_KEY = "expenses_book_pinned_accounts_v1";
+const DEFAULT_PINNED_ACCOUNTS = [
+  "ANIL HAVALA",
+  "RAVI SAI",
+  "KAVY KOTAK",
+  "NF ICICI",
+  "NILESH"
+];
+function getPinnedAccounts() {
+  try {
+    const raw = localStorage.getItem(PINNED_ACCOUNTS_KEY);
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr) && arr.length > 0) {
+        return arr.map(a => normalizeName(a)).filter(Boolean);
+      }
+    }
+  } catch (e) {}
+  return DEFAULT_PINNED_ACCOUNTS.slice();
+}
 function renderBooksSilakPanel(targetIso) {
   const card = document.getElementById("viewBooksSilakCard");
   if (!card) return;
   const iso = targetIso || (document.getElementById("viewDate") && document.getElementById("viewDate").value) || todayISO();
-  const books = getBooks();
-  const activeId = getActiveBookId();
+  const pinned = getPinnedAccounts();
+  const allEntries = getEntries();
+  const statsMap = {};
+  for (let i = 0; i < allEntries.length; i++) {
+    const e = allEntries[i];
+    if (!e) continue;
+    if (e.date && e.date > iso) continue;
+    const k = normalizeName(e.detail);
+    if (!k) continue;
+    if (!statsMap[k]) statsMap[k] = { count: 0, net: 0 };
+    statsMap[k].count += 1;
+    const amt = Number(e.amount) || 0;
+    statsMap[k].net += (e.type === "-" ? -amt : amt);
+  }
   let totalBal = 0;
-  const rowsHtml = books.map(book => {
-    const bal = computeBookBalanceUpTo(book.id, iso);
-    totalBal += bal;
-    const cls = bal > 0.005 ? "plus" : (bal < -0.005 ? "minus" : "zero");
-    const isAct = book.id === activeId;
-    const safeId = escapeHTML(book.id).replace(/'/g, "\\'");
-    return `<div class="books-silak-row${isAct ? " active" : ""}" onclick="switchBookFromView('${safeId}')">` +
+  const rowsHtml = pinned.map(accName => {
+    const st = statsMap[normalizeName(accName)] || { count: 0, net: 0 };
+    totalBal += st.net;
+    const cls = st.net > 0.005 ? "plus" : (st.net < -0.005 ? "minus" : "zero");
+    const balTxt = (st.net > 0.005 ? "+" : "") + formatINR(st.net);
+    const metaTxt = `${st.count} ${st.count === 1 ? "entry" : "entries"}`;
+    const safeAcc = escapeHTML(accName).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    return `<div class="books-silak-row" onclick="openLedger('${safeAcc}')">` +
       `<div class="books-silak-left">` +
-      `<span class="books-silak-dot"></span>` +
-      `<span class="books-silak-name">${escapeHTML(book.name)}</span>` +
-      (isAct ? `<span class="books-silak-pill">Active</span>` : ``) +
+      `<span class="books-silak-dot" style="background:${st.net > 0.005 ? 'var(--plus)' : (st.net < -0.005 ? 'var(--minus)' : '#cbd5e1')}"></span>` +
+      `<div style="min-width:0;display:flex;flex-direction:column">` +
+      `<span class="books-silak-name">${escapeHTML(accName)}</span>` +
+      `<span style="font-size:10px;font-weight:600;color:#64748b">${metaTxt}</span>` +
       `</div>` +
-      `<span class="books-silak-bal ${cls}">${formatINR(bal)}</span>` +
+      `</div>` +
+      `<span class="books-silak-bal ${cls}">${balTxt}</span>` +
       `</div>`;
   }).join("");
   const totalCls = totalBal > 0.005 ? "plus" : (totalBal < -0.005 ? "minus" : "zero");
-  const totalHtml = books.length > 1
-    ? `<div class="books-silak-total"><span>TOTAL SILAK (${books.length} Accounts)</span><span class="amt books-silak-bal ${totalCls}">${formatINR(totalBal)}</span></div>`
-    : ``;
+  const totalTxt = (totalBal > 0.005 ? "+" : "") + formatINR(totalBal);
+  const totalHtml = `<div class="books-silak-total"><span>TOTAL SILAK (${pinned.length} Accounts)</span><span class="amt books-silak-bal ${totalCls}">${totalTxt}</span></div>`;
   card.innerHTML =
     `<div class="books-silak-head">` +
     `<span class="books-silak-title">Accounts Silak</span>` +
@@ -2761,7 +2795,6 @@ function renderBooksSilakPanel(targetIso) {
     `<div class="books-silak-list">${rowsHtml}</div>` +
     totalHtml;
 }
-
 /* === FACE / BIOMETRIC APP LOCK === */
 const APP_LOCK_KEY = "expenses_book_app_lock_v1";
 function hasNativeLock() {
